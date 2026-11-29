@@ -21,6 +21,12 @@ For Taiwan Stock Exchange trading information provided through this service, **S
 1. Users must comply with the TWSE Regulations Governing the Use of Trading Information and other applicable rules on trading information.
 2. All information is subject to the data announced by the Taiwan Stock Exchange.
 
+### Taipei Exchange Trading Information
+
+For Taipei Exchange trading information provided through this service, **Source: Taipei Exchange (TPEx)**; this information is processed and provided by **芬麥數據股份有限公司 (FinMind)**.
+
+Users must comply with the Taipei Exchange Rules Governing Use of Trading Information on TPEx Securities Transactions and other relevant bylaws, circular letters, and public announcements of TPEx.
+
 ## 2. Attribution
 
 In accordance with the attribution requirements of the Open Government Data License, FinMind identifies the original providing agency of each dataset in its user documentation.
