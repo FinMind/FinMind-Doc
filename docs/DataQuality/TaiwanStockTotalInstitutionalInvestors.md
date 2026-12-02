@@ -1,23 +1,23 @@
-# TaiwanStockTotalInstitutionalInvestors 資料品質報告（2026-11）
+# TaiwanStockTotalInstitutionalInvestors 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 2004-04-07 ～ 2026-11-13 |
-| 本期驗證規模 | 查詢 160 次、檢查 499 列 |
+| 資料期間 | 2004-04-07 ～ 2026-12-02 |
+| 本期驗證規模 | 查詢 162 次、檢查 511 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-11-13，與最近交易日同步 |
-| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 74 個交易日，有資料 74（100.0%） |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-02，與最近交易日同步 |
+| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 76 個交易日，有資料 76（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--pass">通過</span> | 期間內 23 個週六補行交易日全數查核，有資料 23（100.0%） |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-10-01、2026-10-15、2026-10-30、2021-10-15、2016-10-17，逐筆對照官方公開資料：交叉核對 29 筆，一致 29 筆（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11-02、2026-11-16、2026-11-30、2021-11-15、2016-11-15，逐筆對照官方公開資料：交叉核對 29 筆，一致 29 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 36 筆，一致 36 筆（100.00%）：個股法人 × 市場合計 36/36 |
 
 ## 其他檢查
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 499 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 511 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockTotalInstitutionalInvestors&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockTotalInstitutionalInvestors&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

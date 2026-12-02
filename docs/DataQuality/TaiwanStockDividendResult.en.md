@@ -1,11 +1,11 @@
-# TaiwanStockDividendResult Data Quality Report (2026-11)
+# TaiwanStockDividendResult Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Event-based |
 | Data period | 2003-07-07 to 2026-09-16 |
 | Scope of this run | 25 queries, 263 rows checked |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-09-16 |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10; 2021-10; 2016-10 — compared row by row with official public data: 2120 of 2120 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11; 2021-11; 2016-11 — compared row by row with official public data: 1832 of 1832 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 9,700 of 9,700 match (100.00%): Adjusted prices × dividends 9,700/9,700 |
 
 ## Additional checks

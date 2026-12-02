@@ -1,23 +1,23 @@
-# TaiwanStockDayTradingSuspension Data Quality Report (2026-11)
+# TaiwanStockDayTradingSuspension Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Event-based |
-| Data period | 2014-06-24 to 2026-11-13 |
-| Scope of this run | 33 queries, 37,451 rows checked |
+| Data period | 2014-06-24 to 2026-12-03 |
+| Scope of this run | 33 queries, 37,533 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-11-13 |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-12-03 |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10; 2021-10 — compared row by row with official public data: 518 of 518 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11; 2021-11 — compared row by row with official public data: 488 of 488 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 37,451 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 37,533 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 
 ## Coverage notes
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockDayTradingSuspension&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockDayTradingSuspension&start_date=2026-12-03&end_date=2026-12-03
 ```
 
 ---

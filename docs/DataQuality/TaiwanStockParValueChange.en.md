@@ -1,11 +1,11 @@
-# TaiwanStockParValueChange Data Quality Report (2026-11)
+# TaiwanStockParValueChange Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Reference list |
 | Data period | 2019-09-09 to 2026-09-07 |
 | Scope of this run | 2 queries, 24 rows checked |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | 24 rows, recently updated |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-01~2026-10; 2021-01~2021-12; 2016-01~2016-12 — compared row by row with official public data: 40 of 40 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-01~2026-11; 2021-01~2021-12; 2016-01~2016-12 — compared row by row with official public data: 40 of 40 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks

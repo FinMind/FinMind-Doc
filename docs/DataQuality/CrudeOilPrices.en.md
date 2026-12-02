@@ -1,23 +1,23 @@
-# CrudeOilPrices Data Quality Report (2026-11)
+# CrudeOilPrices Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Time series |
-| Data period | 1990-01-02 to 2026-11-11 |
-| Scope of this run | 18 queries, 18,622 rows checked |
+| Data period | 1990-01-02 to 2026-11-24 |
+| Scope of this run | 18 queries, 18,634 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-11 |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | No fixed trading calendar; checked by date gaps |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-24 |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked day by day against the source's published dates: 20,331 id-days, 20,331 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10; 2021-10; 2016-10 — compared row by row with official public data: 128 of 128 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full history (1986-01-02 to 2026-12-01) compared row by row with official public data: 20,331 of 20,331 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 18,622 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 18,634 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 
 ## Coverage notes
 
-No coverage notes for this dataset in this edition.
+- For some dates between 1986 and 2019, crude oil spot prices are no longer listed on the data source's current history page; this dataset keeps the values the source published at the time, and the cross-check uses those originally published values.
 
 ## Data maintenance log
 
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=CrudeOilPrices&start_date=2026-11-11&end_date=2026-11-11
+dataset=CrudeOilPrices&start_date=2026-11-24&end_date=2026-11-24
 ```
 
 ---

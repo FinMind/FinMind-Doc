@@ -1,23 +1,23 @@
-# TaiwanStockEvery5SecondsIndex Data Quality Report (2026-11)
+# TaiwanStockEvery5SecondsIndex Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Daily (trading days) |
-| Data period | 2005-01-03 to 2026-11-13 |
-| Scope of this run | 117 queries, 5,986,538 rows checked |
+| Data period | 2005-01-03 to 2026-12-02 |
+| Scope of this run | 116 queries, 5,986,538 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 30 trading days sampled, 30 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 23 Saturday make-up trading days checked, 23 with data (100.0%) |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10-01; 2026-10-30; 2021-10-15; 2016-10-17 — compared row by row with official public data: 38892 of 38892 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-30; 2021-11-15; 2016-11-15 — compared row by row with official public data: 38892 of 38892 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -44,7 +44,7 @@ No coverage notes for this dataset in this edition.
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockEvery5SecondsIndex&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockEvery5SecondsIndex&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

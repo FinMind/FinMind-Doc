@@ -1,23 +1,23 @@
-# TaiwanFuturesInstitutionalInvestors Data Quality Report (2026-11)
+# TaiwanFuturesInstitutionalInvestors Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Daily (trading days) |
-| Data period | 2018-06-05 to 2026-11-13 |
+| Data period | 2018-06-05 to 2026-12-02 |
 | Scope of this run | 97 queries, 3,129 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 48 trading days sampled, 48 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 1 Saturday make-up trading days checked, 1 with data (100.0%) |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10-28; 2026-10-29; 2026-10-30; 2025-10-31; 2024-10-30 — compared row by row with official public data: 342 of 342 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-26; 2026-11-27; 2026-11-30; 2025-11-28; 2024-11-29 — compared row by row with official public data: 342 of 342 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 1,488 of 1,488 match (100.00%): Futures institutional × combined table 1,488/1,488 |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanFuturesInstitutionalInvestors&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanFuturesInstitutionalInvestors&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

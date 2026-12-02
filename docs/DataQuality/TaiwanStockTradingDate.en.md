@@ -1,13 +1,13 @@
-# TaiwanStockTradingDate Data Quality Report (2026-11)
+# TaiwanStockTradingDate Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Reference list |
-| Data period | 1999-01-05 to 2026-11-13 |
+| Data period | 1999-01-05 to 2026-12-03 |
 | Scope of this run | 2 queries, 7,177 rows checked |
 
 ## Key indicators
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | 7,177 rows, recently updated |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked against the Taiwan trading calendar |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10; 2021-10; 2016-10; 2006-10 — compared row by row with official public data: 79 of 79 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11; 2021-11; 2016-11; 2006-11 — compared row by row with official public data: 87 of 87 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockTradingDate&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockTradingDate&start_date=2026-12-03&end_date=2026-12-03
 ```
 
 ---

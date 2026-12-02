@@ -1,23 +1,23 @@
-# TaiwanAssetSwapFixedIncomeDaily 資料品質報告（2026-11）
+# TaiwanAssetSwapFixedIncomeDaily 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 2011-05-03 ～ 2026-11-12 |
-| 本期驗證規模 | 查詢 119 次、檢查 689 列 |
+| 資料期間 | 2011-05-03 ～ 2026-12-01 |
+| 本期驗證規模 | 查詢 120 次、檢查 659 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-11-12，依發布週期更新 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-01，依發布週期更新 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 59 個交易日，有資料 59（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--pass">通過</span> | 期間內 14 個週六補行交易日全數查核，有資料 14（100.0%） |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 上個月最後 3 個交易日；5、10 年前同月最後交易日，逐筆對照官方公開資料：交叉核對 50 筆，一致 50 筆（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 上個月最後 3 個交易日；5、10 年前同月最後交易日，逐筆對照官方公開資料：交叉核對 42 筆，一致 42 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入跨資料集交叉核對 |
 
 ## 其他檢查
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 689 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 659 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanAssetSwapFixedIncomeDaily&start_date=2026-11-12&end_date=2026-11-12
+dataset=TaiwanAssetSwapFixedIncomeDaily&start_date=2026-12-01&end_date=2026-12-01
 ```
 
 ---

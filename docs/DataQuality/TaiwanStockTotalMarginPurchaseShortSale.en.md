@@ -1,23 +1,23 @@
-# TaiwanStockTotalMarginPurchaseShortSale Data Quality Report (2026-11)
+# TaiwanStockTotalMarginPurchaseShortSale Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Daily (trading days) |
-| Data period | 2001-01-03 to 2026-11-13 |
-| Scope of this run | 168 queries, 309 rows checked |
+| Data period | 2001-01-03 to 2026-12-02 |
+| Scope of this run | 167 queries, 309 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 80 trading days sampled, 80 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 23 Saturday make-up trading days checked, 23 with data (100.0%) |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10-01; 2026-10-15; 2026-10-30; 2021-10-15; 2016-10-17 — compared row by row with official public data: 15 of 15 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-16; 2026-11-30; 2021-11-15; 2016-11-15 — compared row by row with official public data: 15 of 15 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 30 of 30 match (100.00%): Per-stock margin × market total 30/30 |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockTotalMarginPurchaseShortSale&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockTotalMarginPurchaseShortSale&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

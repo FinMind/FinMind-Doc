@@ -1,23 +1,23 @@
-# TaiwanOptionFinalSettlementPrice 資料品質報告（2026-11）
+# TaiwanOptionFinalSettlementPrice 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 事件日 |
-| 資料期間 | 2002-01-17 ～ 2026-11-13 |
-| 本期驗證規模 | 查詢 18 次、檢查 1,440 列 |
+| 資料期間 | 2002-01-17 ～ 2026-12-02 |
+| 本期驗證規模 | 查詢 18 次、檢查 1,447 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-11-13 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-02 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-10、2021-10、2016-10、2001 起，逐筆對照官方公開資料：交叉核對 1941 筆，一致 1941 筆（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11、2021-11、2016-11、2001 起，逐筆對照官方公開資料：交叉核對 1946 筆，一致 1946 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入跨資料集交叉核對 |
 
 ## 其他檢查
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 1,440 列，符合下方資料特性說明 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 1,447 列，符合下方資料特性說明 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 
 ## 資料特性說明
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanOptionFinalSettlementPrice&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanOptionFinalSettlementPrice&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

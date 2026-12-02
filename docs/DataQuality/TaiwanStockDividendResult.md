@@ -1,11 +1,11 @@
-# TaiwanStockDividendResult 資料品質報告（2026-11）
+# TaiwanStockDividendResult 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 事件日 |
 | 資料期間 | 2003-07-07 ～ 2026-09-16 |
 | 本期驗證規模 | 查詢 25 次、檢查 263 列 |
@@ -17,7 +17,7 @@
 | 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-09-16 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-10、2021-10、2016-10，逐筆對照官方公開資料：交叉核對 2120 筆，一致 2120 筆（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11、2021-11、2016-11，逐筆對照官方公開資料：交叉核對 1832 筆，一致 1832 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 9,700 筆，一致 9,700 筆（100.00%）：還原股價 × 除權息 9,700/9,700 |
 
 ## 其他檢查

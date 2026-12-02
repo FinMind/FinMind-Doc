@@ -1,24 +1,24 @@
-# TaiwanStockWeekPrice 資料品質報告（2026-11）
+# TaiwanStockWeekPrice 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 週／月／季頻 |
-| 資料期間 | 1999-12-20 ～ 2026-11-09 |
-| 本期驗證規模 | 查詢 72 次、檢查 1,220,319 列 |
+| 資料期間 | 1999-12-20 ～ 2026-11-23 |
+| 本期驗證規模 | 查詢 74 次、檢查 1,231,802 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新期別 2026-11-09，依發布週期更新 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新期別 2026-11-23，依發布週期更新 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 53 期，有資料 53（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-10；5、10 年前同月，以官方公開資料重算後逐筆核對：交叉核對 55 筆，一致 55 筆（100.00%） |
-| 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 294 筆，一致 294 筆（100.00%）：週 K × 日 K 294/294 |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11；5、10 年前同月，以官方公開資料重算後逐筆核對：交叉核對 55 筆，一致 55 筆（100.00%） |
+| 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 336 筆，一致 336 筆（100.00%）：週 K × 日 K 336/336 |
 
 ## 其他檢查
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 1,220,319 列，符合下方資料特性說明 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 1,231,802 列，符合下方資料特性說明 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -43,7 +43,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockWeekPrice&start_date=2026-11-09&end_date=2026-11-09
+dataset=TaiwanStockWeekPrice&start_date=2026-11-23&end_date=2026-11-23
 ```
 
 ---

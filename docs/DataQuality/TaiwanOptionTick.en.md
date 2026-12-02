@@ -1,24 +1,24 @@
-# TaiwanOptionTick Data Quality Report (2026-11)
+# TaiwanOptionTick Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Tick / minute |
-| Data period | 2011-01-03 to 2026-11-12 |
-| Scope of this run | 133 queries, 15,492 rows checked |
+| Data period | 2011-01-03 to 2026-12-01 |
+| Scope of this run | 135 queries, 15,122 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-12, updated on the publication schedule |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-01, updated on the publication schedule |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 78 id-days sampled, 78 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked by data characteristics |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10-29; 2026-10-30 — compared row by row with official public data: 107 of 107 match (100.00%) |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 270 of 270 match (100.00%): Options daily × ticks 270/270 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-27; 2026-11-30 — compared row by row with official public data: 123 of 123 match (100.00%) |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 325 of 325 match (100.00%): Options daily × ticks 325/325 |
 
 ## Additional checks
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 15,492 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 15,122 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -43,7 +43,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanOptionTick&start_date=2026-11-12&end_date=2026-11-12
+dataset=TaiwanOptionTick&start_date=2026-12-01&end_date=2026-12-01
 ```
 
 ---

@@ -1,24 +1,24 @@
-# TaiwanStockPriceTick Data Quality Report (2026-11)
+# TaiwanStockPriceTick Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Tick / minute |
-| Data period | 2018-12-07 to 2026-11-13 |
-| Scope of this run | 115 queries, 873,088 rows checked |
+| Data period | 2018-12-07 to 2026-12-02 |
+| Scope of this run | 124 queries, 853,536 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13, in sync with the most recent trading day |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 81 id-days sampled, 81 with data (100.0%) |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 84 id-days sampled, 84 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--note">Coverage note</span> | Checked by data characteristics; see coverage notes below |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10-01; 2026-10-30; 2021-10-15 — compared row by row with official public data: 9 of 9 match (100.00%) |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 431 of 431 match (100.00%): Daily bars × ticks 144/144; Ticks × after-hours fixed-price trades 47/47; Minute bars × daily bars × ticks 240/240 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-30; 2021-11-15 — compared row by row with official public data: 9 of 9 match (100.00%) |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 432 of 432 match (100.00%): Daily bars × ticks 144/144; Ticks × after-hours fixed-price trades 48/48; Minute bars × daily bars × ticks 240/240 |
 
 ## Additional checks
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 873,088 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 853,536 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -39,6 +39,7 @@
 
 ## Data maintenance log
 
+- 2026-12-02: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-12-02))
 - 2026-10-19: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-10-19))
 - 2026-10-17: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-10-17))
 - 2026-10-10: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-10-10))
@@ -54,7 +55,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockPriceTick&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockPriceTick&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

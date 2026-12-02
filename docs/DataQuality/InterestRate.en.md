@@ -1,11 +1,11 @@
-# InterestRate Data Quality Report (2026-11)
+# InterestRate Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Time series |
 | Data period | 1990-07-13 to 2026-09-17 |
 | Scope of this run | 18 queries, 509 rows checked |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-09-17 |
 | Trading-day coverage | <span class="dq-pill dq-pill--note">Coverage note</span> | No fixed trading calendar; checked by date gaps; see coverage notes below |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled since 2016 — compared row by row with official public data: 340 of 340 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled since 2003 — compared row by row with official public data: 610 of 610 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
