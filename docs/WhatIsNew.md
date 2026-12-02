@@ -1,3 +1,9 @@
+#### 2026-12-02
+* **資料校正公告**：[台灣股價歷史逐筆資料表 TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor)：部分個股收盤時段無成交時，13:30:00 多出一筆與最後一筆盤中成交相同的重複紀錄，已移除並重新產製（API 與整日下載檔皆已更新），分 K 同步重新計算。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
+    * **2020-02-27 ~ 2020-07-14** 共 15 個交易日：02-27、03-06、03-09 ~ 03-13、03-16 ~ 03-20、03-25、04-24、07-14
+    * **2022-07-20 ~ 2022-10-18** 每個交易日（例：6021 2022-08-22；為 2026-10-04 同期間校正的補充）
+    * **2024-08-06**：6534
+
 #### 2026-11-28
 * [台股即時資訊 taiwan_stock_tick_snapshot](https://finmind.github.io/tutor/TaiwanMarket/RealTime/#taiwan_stock_tick_snapshot-sponsor) Sponsor Pro 會員新增上市櫃盤中零股報價（09:00 ~ 13:30）13 個欄位 `odd_lot_*`：零股最近成交時間、開盤／最高／最低／成交價、漲跌、漲跌幅、累計成交量、最佳一檔委買委賣價量、是否為零股試撮（零股量單位為股；興櫃股票為 null）；13:40 後含盤後零股（成交價、時間、最佳一檔委買委賣價為盤後零股，累計成交量為盤中＋盤後合計）
 

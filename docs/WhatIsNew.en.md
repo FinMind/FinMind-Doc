@@ -1,3 +1,9 @@
+#### 2026-12-02
+* **Data correction notice**: [Taiwan Stock Historical Tick Data Table TaiwanStockPriceTick](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-historical-tick-data-table-taiwanstockpricetick-available-only-to-backer-sponsor-members), [Taiwan Stock Minute K Table TaiwanStockKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-minute-k-table-taiwanstockkbar-available-only-to-sponsor-members): when some stocks had no trade in the closing session, an extra 13:30:00 record duplicating the last intraday trade appeared; it has been removed and the data regenerated (both the API and whole-day download files are updated), and the minute K was recalculated. **If you downloaded or queried data for the dates below, please fetch it again**
+    * **2020-02-27 ~ 2020-07-14**, 15 trading days: 02-27, 03-06, 03-09 ~ 03-13, 03-16 ~ 03-20, 03-25, 04-24, 07-14
+    * **2022-07-20 ~ 2022-10-18**, every trading day (e.g. 6021 on 2022-08-22; supplements the correction for the same period announced on 2026-10-04)
+    * **2024-08-06**: 6534
+
 #### 2026-11-28
 * [Taiwan Stock Real-Time Information taiwan_stock_tick_snapshot](https://finmind.github.io/en/tutor/TaiwanMarket/RealTime/#taiwan-stock-real-time-information-taiwan_stock_tick_snapshot-only-available-to-sponsor-members): Sponsor Pro members now receive intraday odd-lot quotes for TWSE / TPEx stocks (09:00 ~ 13:30) in 13 `odd_lot_*` fields: odd-lot last trade time, open / high / low / last price, price change, price change (%), cumulative volume, best bid / ask price and volume, and odd-lot trial matching flag (odd-lot volumes are in shares; null for emerging-market stocks); from 13:40 the values include after-hours odd-lot trading (last price, time and best bid/ask become after-hours values; total volume is intraday + after-hours)
 
