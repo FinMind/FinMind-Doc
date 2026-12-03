@@ -1,23 +1,23 @@
-# USStockPrice Data Quality Report (2026-11)
+# USStockPrice Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Overseas daily |
-| Data period | 1990-01-02 to 2026-11-13 |
-| Scope of this run | 84 queries, 394,662 rows checked |
+| Data period | 1990-01-02 to 2026-12-01 |
+| Scope of this run | 84 queries, 388,145 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13, in sync with the most recent trading day |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 57 trading days sampled, 57 with data (100.0%) |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-01, updated on the publication schedule |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 56 trading days sampled, 56 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10; 2021-10; 2016-10 — compared row by row with the original values from the data source: 320 of 320 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11; 2021-11; 2016-11 — compared row by row with the original values from the data source: 310 of 310 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 394,662 rows checked, consistent with the coverage notes below |
+| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 388,145 rows checked, consistent with the coverage notes below |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -44,7 +44,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=USStockPrice&start_date=2026-11-13&end_date=2026-11-13
+dataset=USStockPrice&start_date=2026-12-01&end_date=2026-12-01
 ```
 
 ---

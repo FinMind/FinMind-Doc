@@ -1,14 +1,14 @@
-# TaiwanStockBalanceSheet Data Quality Report (2026-11)
+# TaiwanStockBalanceSheet Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Weekly / monthly / quarterly |
 | Data period | 2011-12-31 to 2026-09-30 |
-| Scope of this run | 50 queries, 3,520,679 rows checked |
+| Scope of this run | 50 queries, 3,655,982 rows checked |
 
 ## Key indicators
 
@@ -17,8 +17,8 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest period 2026-09-30, updated on the publication schedule |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 23 periods sampled, 23 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026 Q2; 2021/2016 (same quarter) — compared row by row with official public data: 49618 of 49618 match (100.00%) |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 14,782 of 14,782 match (100.00%): Balance-sheet identities 14,782/14,782 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026 Q3; 2021/2016 (same quarter) — compared row by row with official public data: 48422 of 48422 match (100.00%) |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 15,321 of 15,321 match (100.00%): Balance-sheet identities 15,321/15,321 |
 
 ## Additional checks
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 3,520,679 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 3,655,982 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes

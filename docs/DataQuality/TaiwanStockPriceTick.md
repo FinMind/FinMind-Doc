@@ -1,24 +1,24 @@
-# TaiwanStockPriceTick 資料品質報告（2026-11）
+# TaiwanStockPriceTick 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 逐筆／分鐘 |
-| 資料期間 | 2018-12-07 ～ 2026-11-13 |
-| 本期驗證規模 | 查詢 115 次、檢查 873,088 列 |
+| 資料期間 | 2018-12-07 ～ 2026-12-02 |
+| 本期驗證規模 | 查詢 124 次、檢查 853,536 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-11-13，與最近交易日同步 |
-| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 81 個代號-交易日，有資料 81（100.0%） |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-02，與最近交易日同步 |
+| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 84 個代號-交易日，有資料 84（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 依資料特性查核；差異日期屬資料特性，見下方說明 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-10-01、2026-10-30、2021-10-15，逐筆對照官方公開資料：交叉核對 9 筆，一致 9 筆（100.00%） |
-| 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 431 筆，一致 431 筆（100.00%）：日 K × 逐筆 144/144；逐筆 × 盤後定價 47/47；分 K × 日 K × 逐筆 240/240 |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11-02、2026-11-30、2021-11-15，逐筆對照官方公開資料：交叉核對 9 筆，一致 9 筆（100.00%） |
+| 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 432 筆，一致 432 筆（100.00%）：日 K × 逐筆 144/144；逐筆 × 盤後定價 48/48；分 K × 日 K × 逐筆 240/240 |
 
 ## 其他檢查
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 873,088 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 853,536 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -39,6 +39,7 @@
 
 ## 資料維護紀錄
 
+- 2026-12-02：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-12-02)）
 - 2026-10-19：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-10-19)）
 - 2026-10-17：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-10-17)）
 - 2026-10-10：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-10-10)）
@@ -54,7 +55,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockPriceTick&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanStockPriceTick&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

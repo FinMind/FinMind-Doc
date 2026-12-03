@@ -1,23 +1,23 @@
-# GovernmentBondsYield 資料品質報告（2026-11）
+# GovernmentBondsYield 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
-| 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-11-14 |
+| 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 時間序列 |
-| 資料期間 | 1990-01-02 ～ 2026-11-12 |
-| 本期驗證規模 | 查詢 18 次、檢查 15,688 列 |
+| 資料期間 | 1990-01-02 ～ 2026-12-01 |
+| 本期驗證規模 | 查詢 126 次、檢查 100,244 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-11-12 |
-| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 無固定交易日曆，以資料間隔查核 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-01 |
+| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 對照來源公布日期逐日查核 100,244 個代號-日期，有資料 100,244（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-10、2021-10、2016-10，逐筆對照官方公開資料：交叉核對 244 筆，一致 244 筆（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 全歷史（1990-01-02～2026-12-01）逐筆對照官方公開資料：交叉核對 100,244 筆，一致 100,244 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入跨資料集交叉核對 |
 
 ## 其他檢查
@@ -26,12 +26,12 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 15,688 列，符合下方資料特性說明 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 100,244 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 
 ## 資料特性說明
 
-- 來源當日未公布某期別殖利率時（例如 1 個月期公債於 2001-07-31 才開始發行、美國債市休市日），該筆數值以 -1 表示。
+本資料集本期沒有需要特別說明的資料特性。
 
 ## 資料維護紀錄
 
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=GovernmentBondsYield&start_date=2026-11-12&end_date=2026-11-12
+dataset=GovernmentBondsYield&start_date=2026-12-01&end_date=2026-12-01
 ```
 
 ---

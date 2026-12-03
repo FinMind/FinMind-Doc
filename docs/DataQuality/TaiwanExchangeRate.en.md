@@ -1,23 +1,23 @@
-# TaiwanExchangeRate Data Quality Report (2026-11)
+# TaiwanExchangeRate Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Time series |
-| Data period | 2006-01-02 to 2026-11-13 |
-| Scope of this run | 18 queries, 10,378 rows checked |
+| Data period | 2006-01-02 to 2026-12-03 |
+| Scope of this run | 19 queries, 10,428 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13 |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked against the Taiwan trading calendar |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-03 |
+| Trading-day coverage | <span class="dq-pill dq-pill--note">Coverage note</span> | Checked day by day against the source's published dates: 69,783 id-days, 69,747 with data (99.9%); see coverage notes below |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked by data characteristics |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10; 2026-10-30 — compared row by row with official public data: 285 of 285 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--note">Coverage note</span> | Full history (2006-01-02 to 2026-11-30) compared row by row with official public data: 69,702 of 69,783 match (99.88%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,12 +26,14 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 10,378 rows checked, consistent with the coverage notes below |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 10,428 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 
 ## Coverage notes
 
-- When the source provides no cash or spot rate for a currency on a given day, that field is -1.
+- When the source provides no cash or spot rate for a currency on a given day, that field is 0.
+- Board rates are the bank's posted rates for the day and differ in timing and market from closing reference rates: during periods of sharp market moves (2007-07 to 2009-02, 2015-08 to 2016-01) the board midpoint of some currencies differs from the closing reference rate by more than 1%; in 2007-2008 the onshore and offshore Thai baht rates diverged, so the board rate and the closing reference rate are on different bases; on 2006-12-27 to 12-29 and 2007-12-27, 12-28 and 12-31 the official board did not quote KRW, CNY, IDR, MYR, PHP or VND, so these six currencies have no data on those dates; in historical board rates before 2008-11, cash and spot rates were recorded separately and on a few days were taken from different postings within the day, so the JPY cash selling rate can be slightly below the spot selling rate (by about 0.2% or less).
+- On 2006-12-27 to 12-29 and 2007-12-27, 12-28 and 12-31 the official board did not quote KRW, CNY, IDR, MYR, PHP or VND, so these six currencies have no data on those dates.
 
 ## Data maintenance log
 
@@ -42,7 +44,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanExchangeRate&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanExchangeRate&start_date=2026-12-03&end_date=2026-12-03
 ```
 
 ---

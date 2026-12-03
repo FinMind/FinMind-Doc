@@ -1,11 +1,11 @@
-# TaiwanSecuritiesTraderInfo 資料品質報告（2026-11）
+# TaiwanSecuritiesTraderInfo 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 清單型 |
 | 資料期間 | 1961-12-08 ～ 2026-11-11 |
 | 本期驗證規模 | 查詢 2 次、檢查 1,050 列 |
@@ -17,7 +17,7 @@
 | 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 清單共 1,050 列，近期已更新 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 現行清單全數，逐筆對照官方公開資料：交叉核對 1348 筆，一致 1348 筆（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 現行清單全數，逐筆對照官方公開資料：交叉核對 1344 筆，一致 1344 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入跨資料集交叉核對 |
 
 ## 其他檢查

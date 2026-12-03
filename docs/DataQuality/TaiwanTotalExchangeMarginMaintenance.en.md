@@ -1,23 +1,23 @@
-# TaiwanTotalExchangeMarginMaintenance Data Quality Report (2026-11)
+# TaiwanTotalExchangeMarginMaintenance Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Daily (trading days) |
-| Data period | 2002-11-26 to 2026-11-13 |
-| Scope of this run | 165 queries, 103 rows checked |
+| Data period | 2002-11-26 to 2026-12-02 |
+| Scope of this run | 166 queries, 103 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-11-13, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 80 trading days sampled, 80 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 23 Saturday make-up trading days checked, 23 with data (100.0%) |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10-28; 2026-10-29; 2026-10-30; 2021-10-29 — recomputed from official public data and compared row by row: 4 of 4 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-26; 2026-11-27; 2026-11-30; 2021-11-30 — recomputed from official public data and compared row by row: 4 of 4 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanTotalExchangeMarginMaintenance&start_date=2026-11-13&end_date=2026-11-13
+dataset=TaiwanTotalExchangeMarginMaintenance&start_date=2026-12-02&end_date=2026-12-02
 ```
 
 ---

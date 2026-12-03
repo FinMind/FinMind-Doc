@@ -1,14 +1,14 @@
-# TaiwanStockConvertibleBondMonthlyAnalysis Data Quality Report (2026-11)
+# TaiwanStockConvertibleBondMonthlyAnalysis Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Weekly / monthly / quarterly |
 | Data period | 2026-05-01 to 2026-10-01 |
-| Scope of this run | 31 queries, 2,292 rows checked |
+| Scope of this run | 32 queries, 2,292 rows checked |
 
 ## Key indicators
 

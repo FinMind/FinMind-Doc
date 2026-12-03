@@ -1,14 +1,14 @@
-# TaiwanStockFinancialStatements Data Quality Report (2026-11)
+# TaiwanStockFinancialStatements Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Weekly / monthly / quarterly |
 | Data period | 1990-03-31 to 2026-09-30 |
-| Scope of this run | 62 queries, 1,036,300 rows checked |
+| Scope of this run | 62 queries, 1,092,250 rows checked |
 
 ## Key indicators
 
@@ -17,8 +17,8 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest period 2026-09-30, updated on the publication schedule |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 44 periods sampled, 44 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026 Q2; 2021/2016 Q1 — compared row by row with official public data: 49507 of 49507 match (100.00%) |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 18,044 of 18,044 match (100.00%): Income-statement identities 18,044/18,044 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026 Q3; 2021/2016 Q1 — compared row by row with official public data: 49518 of 49518 match (100.00%) |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 18,652 of 18,652 match (100.00%): Income-statement identities 18,652/18,652 |
 
 ## Additional checks
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 1,036,300 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 1,092,250 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes

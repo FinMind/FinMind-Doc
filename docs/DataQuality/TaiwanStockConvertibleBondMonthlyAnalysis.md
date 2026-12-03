@@ -1,14 +1,14 @@
-# TaiwanStockConvertibleBondMonthlyAnalysis 資料品質報告（2026-11）
+# TaiwanStockConvertibleBondMonthlyAnalysis 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 週／月／季頻 |
 | 資料期間 | 2026-05-01 ～ 2026-10-01 |
-| 本期驗證規模 | 查詢 31 次、檢查 2,292 列 |
+| 本期驗證規模 | 查詢 32 次、檢查 2,292 列 |
 
 ## 主要指標
 

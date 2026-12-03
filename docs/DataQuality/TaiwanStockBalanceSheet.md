@@ -1,14 +1,14 @@
-# TaiwanStockBalanceSheet 資料品質報告（2026-11）
+# TaiwanStockBalanceSheet 資料品質報告（2026-12）
 
 [← 回資料品質總覽](index.md)　｜　[檢測方法](Methodology.md)
 
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-11-14 |
+| 檢測日期 | 2026-12-03 |
 | 資料類型 | 週／月／季頻 |
 | 資料期間 | 2011-12-31 ～ 2026-09-30 |
-| 本期驗證規模 | 查詢 50 次、檢查 3,520,679 列 |
+| 本期驗證規模 | 查詢 50 次、檢查 3,655,982 列 |
 
 ## 主要指標
 
@@ -17,8 +17,8 @@
 | 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新期別 2026-09-30，依發布週期更新 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 23 期，有資料 23（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026 年第 2 季；2021、2016 年同季，逐筆對照官方公開資料：交叉核對 49618 筆，一致 49618 筆（100.00%） |
-| 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 14,782 筆，一致 14,782 筆（100.00%）：資產負債表勾稽 14,782/14,782 |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026 年第 3 季；2021、2016 年同季，逐筆對照官方公開資料：交叉核對 48422 筆，一致 48422 筆（100.00%） |
+| 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 15,321 筆，一致 15,321 筆（100.00%）：資產負債表勾稽 15,321/15,321 |
 
 ## 其他檢查
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 3,520,679 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 3,655,982 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明

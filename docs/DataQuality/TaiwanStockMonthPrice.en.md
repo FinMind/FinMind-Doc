@@ -1,23 +1,23 @@
-# TaiwanStockMonthPrice Data Quality Report (2026-11)
+# TaiwanStockMonthPrice Data Quality Report (2026-12)
 
 [← Back to overview](index.md)　|　[Methodology](Methodology.md)
 
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-11-14 |
+| Check date | 2026-12-03 |
 | Data type | Weekly / monthly / quarterly |
-| Data period | 1999-12-01 to 2026-10-01 |
+| Data period | 1999-12-01 to 2026-11-01 |
 | Scope of this run | 81 queries, 1,527,346 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest period 2026-10-01, updated on the publication schedule |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest period 2026-11-01, updated on the publication schedule |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 50 periods sampled, 50 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-01~2026-10; full year 5 and 10 years earlier — compared row by row with official public data: 98 of 98 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-01~2026-11; full year 5 and 10 years earlier — compared row by row with official public data: 103 of 103 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 84 of 84 match (100.00%): Monthly bars × daily bars 84/84 |
 
 ## Additional checks
@@ -43,7 +43,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockMonthPrice&start_date=2026-10-01&end_date=2026-10-01
+dataset=TaiwanStockMonthPrice&start_date=2026-11-01&end_date=2026-11-01
 ```
 
 ---
