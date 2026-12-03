@@ -4,7 +4,7 @@ FinMind 每月對資料集進行一次全面品質驗證：與官方公開資料
 
 <div class="dq-stats" markdown>
 <div class="dq-stat"><b>105</b><span>本期公開驗證報告</span></div>
-<div class="dq-stat"><b>104</b><span>與官方公開資料或資料來源原始值逐筆比對</span></div>
+<div class="dq-stat"><b>105</b><span>與官方公開資料或資料來源原始值逐筆比對</span></div>
 <div class="dq-stat"><b>9,512</b><span>抽樣查詢次數</span></div>
 <div class="dq-stat"><b>46.6M</b><span>檢查資料列數</span></div>
 <div class="dq-stat"><b>9</b><span>檢測項目</span></div>

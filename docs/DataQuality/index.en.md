@@ -4,7 +4,7 @@ Every month FinMind runs a full quality validation of its datasets: cross-checks
 
 <div class="dq-stats" markdown>
 <div class="dq-stat"><b>105</b><span>datasets reported</span></div>
-<div class="dq-stat"><b>104</b><span>compared record by record with official public data or original source values</span></div>
+<div class="dq-stat"><b>105</b><span>compared record by record with official public data or original source values</span></div>
 <div class="dq-stat"><b>9,512</b><span>sample queries</span></div>
 <div class="dq-stat"><b>46.6M</b><span>rows checked</span></div>
 <div class="dq-stat"><b>9</b><span>checks per dataset</span></div>
