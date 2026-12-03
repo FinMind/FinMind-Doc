@@ -1,3 +1,8 @@
+#### 2026-12-03
+* **資料校正公告**：[外幣對台幣資料表 TaiwanExchangeRate](https://finmind.github.io/tutor/ExchangeRate/#taiwanexchangerate)：全期與銀行牌告逐日比對，以下日期已重新取得（API 已更新）。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
+    * **2009-03-11 ~ 2019-12-10** 共 56 個交易日：現金、即期買賣價更新為與牌告一致；其中 CNY 2013-01-02 ~ 2013-02-05 即期買賣價更新為 0（當時牌告未提供人民幣即期報價）
+    * **ZAR**：補上 2017-03-24 ~ 2019-12-31 原本缺少的交易日，以及 2012-01-02、2021-08-19、2021-09-17、2021-09-23
+
 #### 2026-12-02
 * **資料校正公告**：[台灣股價歷史逐筆資料表 TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor)：部分個股收盤時段無成交時，13:30:00 多出一筆與最後一筆盤中成交相同的重複紀錄，已移除並重新產製（API 與整日下載檔皆已更新），分 K 同步重新計算。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **2020-02-27 ~ 2020-07-14** 共 15 個交易日：02-27、03-06、03-09 ~ 03-13、03-16 ~ 03-20、03-25、04-24、07-14
