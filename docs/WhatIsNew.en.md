@@ -1,3 +1,8 @@
+#### 2026-12-03
+* **Data correction notice**: [Foreign Currency to TWD Exchange Rate Table TaiwanExchangeRate](https://finmind.github.io/en/tutor/ExchangeRate/#foreign-currency-to-twd-exchange-rate-table-taiwanexchangerate): after a day-by-day comparison of the full history against the bank's posted rates, the dates below have been re-fetched (the API is updated). **If you downloaded or queried data for the dates below, please fetch it again**
+    * **2009-03-11 ~ 2019-12-10**, 56 trading days: cash and spot buy/sell rates now match the posted rates; for CNY on 2013-01-02 ~ 2013-02-05 the spot buy/sell rates are now 0 (no CNY spot rate was posted at the time)
+    * **ZAR**: fills in previously missing trading days for 2017-03-24 ~ 2019-12-31, plus 2012-01-02, 2021-08-19, 2021-09-17 and 2021-09-23
+
 #### 2026-12-02
 * **Data correction notice**: [Taiwan Stock Historical Tick Data Table TaiwanStockPriceTick](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-historical-tick-data-table-taiwanstockpricetick-available-only-to-backer-sponsor-members), [Taiwan Stock Minute K Table TaiwanStockKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-minute-k-table-taiwanstockkbar-available-only-to-sponsor-members): when some stocks had no trade in the closing session, an extra 13:30:00 record duplicating the last intraday trade appeared; it has been removed and the data regenerated (both the API and whole-day download files are updated), and the minute K was recalculated. **If you downloaded or queried data for the dates below, please fetch it again**
     * **2020-02-27 ~ 2020-07-14**, 15 trading days: 02-27, 03-06, 03-09 ~ 03-13, 03-16 ~ 03-20, 03-25, 04-24, 07-14
