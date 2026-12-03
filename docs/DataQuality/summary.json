@@ -2,7 +2,7 @@
  "schema": 1,
  "edition": "2026-12",
  "run_date": "2026-12-03",
- "generated_at": "2026-12-02T21:48:27Z",
+ "generated_at": "2026-12-03T02:13:35Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -325,6 +325,27 @@
    "run_date": "2026-12-03"
   },
   {
+   "dataset": "TaiwanFuturesDaily",
+   "group": "derivative",
+   "overall": "validated_notes",
+   "checks": {
+    "D9": "pass",
+    "D2cal": "pass",
+    "D2sat": "pass",
+    "OFF": "pass",
+    "XCHK": "pass",
+    "D6": "pass",
+    "D5": "note",
+    "D8": "pass",
+    "D3": "pass"
+   },
+   "official_match_rate": 1.0,
+   "cross_dataset_match_rate": 1.0,
+   "first_date": "1999-01-05",
+   "last_date": "2026-12-02",
+   "run_date": "2026-12-03"
+  },
+  {
    "dataset": "TaiwanFuturesDealerTradingVolumeDaily",
    "group": "derivative",
    "overall": "validated",
@@ -409,6 +430,27 @@
    "run_date": "2026-12-03"
   },
   {
+   "dataset": "TaiwanFuturesKBar",
+   "group": "derivative",
+   "overall": "validated",
+   "checks": {
+    "D9": "pass",
+    "D2cal": "pass",
+    "D2sat": "pass",
+    "OFF": "pass",
+    "XCHK": "pass",
+    "D6": "pass",
+    "D5": "pass",
+    "D8": "pass",
+    "D3": "pass"
+   },
+   "official_match_rate": 1.0,
+   "cross_dataset_match_rate": 1.0,
+   "first_date": "2011-01-03",
+   "last_date": "2026-12-02",
+   "run_date": "2026-12-03"
+  },
+  {
    "dataset": "TaiwanFuturesOpenInterestLargeTraders",
    "group": "derivative",
    "overall": "validated",
@@ -468,6 +510,27 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2007-10-08",
+   "last_date": "2026-12-02",
+   "run_date": "2026-12-03"
+  },
+  {
+   "dataset": "TaiwanFuturesTick",
+   "group": "derivative",
+   "overall": "validated",
+   "checks": {
+    "D9": "pass",
+    "D2cal": "pass",
+    "D2sat": "pass",
+    "OFF": "pass",
+    "XCHK": "pass",
+    "D6": "pass",
+    "D5": "pass",
+    "D8": "pass",
+    "D3": "pass"
+   },
+   "official_match_rate": 1.0,
+   "cross_dataset_match_rate": 1.0,
+   "first_date": "2011-01-03",
    "last_date": "2026-12-02",
    "run_date": "2026-12-03"
   },
@@ -1204,6 +1267,27 @@
    "cross_dataset_match_rate": null,
    "first_date": "2005-01-03",
    "last_date": "2026-12-02",
+   "run_date": "2026-12-03"
+  },
+  {
+   "dataset": "TaiwanStockFinancialStatements",
+   "group": "stock",
+   "overall": "validated_notes",
+   "checks": {
+    "D9": "pass",
+    "D2cal": "pass",
+    "D2sat": "na",
+    "OFF": "pass",
+    "XCHK": "pass",
+    "D6": "pass",
+    "D5": "note",
+    "D8": "pass",
+    "D3": "pass"
+   },
+   "official_match_rate": 1.0,
+   "cross_dataset_match_rate": 1.0,
+   "first_date": "1990-03-31",
+   "last_date": "2026-09-30",
    "run_date": "2026-12-03"
   },
   {
