@@ -1,4 +1,4 @@
-在台灣金融市場，我們擁有 95 種資料集，如下:
+在台灣金融市場，我們擁有 96 種資料集，如下:
 
 #### 技術面 Technical
 
@@ -55,6 +55,7 @@
 - [公布處置有價證券表 TaiwanStockDispositionSecuritiesPeriod](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdispositionsecuritiesperiod-backersponsor)
 - [現股當日沖銷券差借券費率 TaiwanStockDayTradingBorrowingFeeRate](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdaytradingborrowingfeerate-backersponsor)
 - [每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor)
+- [董監事持股餘額明細表 TaiwanStockDirectorShareholding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdirectorshareholding-backersponsor)
 
 #### 基本面 Fundamental
 
