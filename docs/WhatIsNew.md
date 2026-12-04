@@ -1,3 +1,6 @@
+#### 2026-12-04
+* 新增[董監事持股餘額明細表 TaiwanStockDirectorShareholding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdirectorshareholding-backersponsor)，資料來源為公開資訊觀測站（MOPS），資料區間 2013-01 ~ now，每月更新。包含每位董監事的選任時持股、目前持股、設質股數與比例、關係人持股與設質資訊（限 backer、sponsor 會員使用）
+
 #### 2026-12-03
 * **資料校正公告**：[外幣對台幣資料表 TaiwanExchangeRate](https://finmind.github.io/tutor/ExchangeRate/#taiwanexchangerate)：全期與銀行牌告逐日比對，以下日期已重新取得（API 已更新）。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **2009-03-11 ~ 2019-12-10** 共 56 個交易日：現金、即期買賣價更新為與牌告一致；其中 CNY 2013-01-02 ~ 2013-02-05 即期買賣價更新為 0（當時牌告未提供人民幣即期報價）

@@ -1,4 +1,4 @@
-In Taiwan stock chip data, we have 27 datasets as follows:
+In Taiwan stock chip data, we have 28 datasets as follows:
 
 
 - [Individual Stock Margin Purchase / Short Sale TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#individual-stock-margin-purchase-short-sale-taiwanstockmarginpurchaseshortsale)
@@ -30,6 +30,7 @@ In Taiwan stock chip data, we have 27 datasets as follows:
 - [Disposition Securities Period TaiwanStockDispositionSecuritiesPeriod](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#disposition-securities-period-taiwanstockdispositionsecuritiesperiod-only-available-for-backer-sponsor-members)
 - [Day Trading Borrowing Fee Rate TaiwanStockDayTradingBorrowingFeeRate](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#day-trading-borrowing-fee-rate-taiwanstockdaytradingborrowingfeerate-only-available-for-backer-sponsor-members)
 - [Daily Stock Broker Concentration TaiwanStockBrokerDailyConcentration](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#daily-stock-broker-concentration-taiwanstockbrokerdailyconcentration-only-available-for-sponsor-members)
+- [Director Shareholding Balance TaiwanStockDirectorShareholding](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#director-shareholding-balance-taiwanstockdirectorshareholding-only-available-for-backer-sponsor-members)
 
 
 ----------------------------------
@@ -3707,5 +3708,79 @@ In Taiwan stock chip data, we have 27 datasets as follows:
             top_k: int, # top K (currently fixed at 15)
             top_buy_volume: int, # total net buy volume of the top_k net-buying brokers (shares)
             top_sell_volume: int, # total net sell volume of the top_k net-selling brokers (shares, positive value)
+        }
+        ```
+
+-----------------------------------
+#### Director Shareholding Balance TaiwanStockDirectorShareholding (only available for [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+- Data range: 2013-01 ~ now
+- Update frequency: **Monthly**
+- Source: MOPS (Market Observation Post System) Director/Supervisor Shareholding Balance Report
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to get the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockDirectorShareholding",
+            "data_id": "2330",
+            "start_date": "2025-01-01",
+            "end_date": "2025-10-31",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to get the token
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockDirectorShareholding",
+                data_id= "2330",
+                start_date= "2025-01-01",
+                end_date="2025-10-31"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date       | stock_id   | title              | name   |   shares_at_appointment |   shares_current |   shares_pledged |   pledge_ratio |   related_party_shares |   related_party_pledged |   related_party_pledge_ratio |
+        |---:|:-----------|:-----------|:-------------------|:-------|------------------------:|-----------------:|-----------------:|---------------:|-----------------------:|------------------------:|-----------------------------:|
+        |  0 | 2025-10-31 | 2330       | Chairman           | Wei    |                       0 |                0 |                0 |              0 |                      0 |                       0 |                            0 |
+        |  1 | 2025-10-31 | 2330       | Vice Chairman      | Tseng  |                       0 |                0 |                0 |              0 |                      0 |                       0 |                            0 |
+    === "Schema"
+        ```
+        {
+            date: str, # date (end of month)
+            stock_id: str, # stock ID
+            title: str, # title (e.g. Chairman, Independent Director)
+            name: str, # name
+            shares_at_appointment: int, # shares held at time of appointment
+            shares_current: int, # current shares held
+            shares_pledged: int, # shares pledged
+            pledge_ratio: float, # pledge ratio (%)
+            related_party_shares: int, # related party total shares
+            related_party_pledged: int, # related party pledged shares
+            related_party_pledge_ratio: float, # related party pledge ratio (%)
         }
         ```

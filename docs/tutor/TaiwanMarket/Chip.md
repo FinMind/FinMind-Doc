@@ -1,4 +1,4 @@
-在台股籌碼面，我們擁有 27 種資料集，如下:
+在台股籌碼面，我們擁有 28 種資料集，如下:
 
 
 - [個股融資融劵表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)
@@ -30,6 +30,7 @@
 - [公布處置有價證券表 TaiwanStockDispositionSecuritiesPeriod](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdispositionsecuritiesperiod-backersponsor)
 - [現股當日沖銷券差借券費率 TaiwanStockDayTradingBorrowingFeeRate](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdaytradingborrowingfeerate-backersponsor)
 - [每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor)
+- [董監事持股餘額明細表 TaiwanStockDirectorShareholding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdirectorshareholding-backersponsor)
 
 
 ----------------------------------
@@ -3705,5 +3706,79 @@
             top_k: int, # 前 K 大（目前固定為 15）
             top_buy_volume: int, # 前 top_k 大買超券商買超股數總和（股）
             top_sell_volume: int, # 前 top_k 大賣超券商賣超股數總和（股，正值）
+        }
+        ```
+
+-----------------------------------
+#### 董監事持股餘額明細表 TaiwanStockDirectorShareholding(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
+
+- 資料區間：2013-01 ~ now
+- 資料更新時間 **每月**，實際更新時間以 API 資料為主
+- 資料來源：公開資訊觀測站（MOPS）董監事持股餘額明細表
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockDirectorShareholding",
+            "data_id": "2330",
+            "start_date": "2025-01-01",
+            "end_date": "2025-10-31",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockDirectorShareholding",
+                data_id= "2330",
+                start_date= "2025-01-01",
+                end_date="2025-10-31"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date       | stock_id   | title        | name   |   shares_at_appointment |   shares_current |   shares_pledged |   pledge_ratio |   related_party_shares |   related_party_pledged |   related_party_pledge_ratio |
+        |---:|:-----------|:-----------|:-------------|:-------|------------------------:|-----------------:|-----------------:|---------------:|-----------------------:|------------------------:|-----------------------------:|
+        |  0 | 2025-10-31 | 2330       | 董事長本人   | 魏哲家 |                       0 |                0 |                0 |              0 |                      0 |                       0 |                            0 |
+        |  1 | 2025-10-31 | 2330       | 副董事長本人 | 曾繁城 |                       0 |                0 |                0 |              0 |                      0 |                       0 |                            0 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期（月底）
+            stock_id: str, # 股票代碼
+            title: str, # 職稱（如 董事長本人、獨立董事本人）
+            name: str, # 姓名
+            shares_at_appointment: int, # 選任時持股（股）
+            shares_current: int, # 目前持股（股）
+            shares_pledged: int, # 設質股數（股）
+            pledge_ratio: float, # 設質比例（%）
+            related_party_shares: int, # 關係人持股合計（股）
+            related_party_pledged: int, # 關係人設質股數（股）
+            related_party_pledge_ratio: float, # 關係人設質比例（%）
         }
         ```
