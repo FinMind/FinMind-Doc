@@ -1,3 +1,8 @@
+#### 2026-12-07
+* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期的上市分點已更新並重新產製（API 與整日下載檔皆已更新）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor)、[台股八大行庫買賣表 TaiwanStockGovernmentBankBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockgovernmentbankbuysell-sponsor) 同步更新。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
+    * **2022-04-20**：部分上市股票的分點明細更新為當日資料（例：2002、1605），並補上少數股票的分點（例：1702）
+    * **2022-03-22 ~ 2022-04-21**：補上受益證券、ETN、存託憑證的分點（例：01002T、020020、9105）
+
 #### 2026-12-04
 * 新增[董監事持股餘額明細表 TaiwanStockDirectorShareholding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockdirectorshareholding-backersponsor)，資料來源為公開資訊觀測站（MOPS），資料區間 2013-01 ~ now，每月更新。包含每位董監事的選任時持股、目前持股、設質股數與比例、關係人持股與設質資訊（限 backer、sponsor 會員使用）
 
