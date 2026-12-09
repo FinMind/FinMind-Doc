@@ -1,3 +1,8 @@
+#### 2026-12-09
+* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期已於 2026-10-27 修正並重新產製（API 與整日下載檔皆已更新），補充 2026-10-23 公告；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新（當日卷商分點統計表在這次修正中，只有 2024-05-17、2024-07-15、2024-07-16、2024-09-12、2024-11-18 有變動）。**2026-10-27 以前曾下載或查詢過以下日期資料的使用者請重新取得資料**
+    * **2021-06-28 ~ 2025-01-09**：2026-10-23 公告之外，另有部分股票的分點明細整檔或部分重複收錄（多集中在 2024-04 ~ 2025-01；例：2753 2021-06-28），重複已移除
+    * **2024-09-12、2024-11-18**：部分股票混入隔日的分點資料（例：3062 2024-09-12），已移除
+
 #### 2026-12-07
 * **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期的上市分點已更新並重新產製（API 與整日下載檔皆已更新）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor)、[台股八大行庫買賣表 TaiwanStockGovernmentBankBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockgovernmentbankbuysell-sponsor) 同步更新。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **2022-04-20**：部分上市股票的分點明細更新為當日資料（例：2002、1605），並補上少數股票的分點（例：1702）
