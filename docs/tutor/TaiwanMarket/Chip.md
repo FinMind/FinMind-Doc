@@ -3200,7 +3200,7 @@
 #### 主動式ETF清單 TaiwanStockActiveETFInfo
 
 - 這張資料表列出台灣掛牌的主動式 ETF（上市 TWSE + 上櫃 TPEX）清單與基本資料，包含 ETF 代號、名稱、ETF 分類與市場別！
-- `category` 為 ETF 分類：`domestic`（國內投資）／`foreign`（跨國投資）
+- `category` 為 ETF 分類：`domestic`（國內投資）／`foreign`（跨國投資）／`bfIncome`（債券／收益型）；上櫃（`tpex`）ETF 為空字串
 - `type` 為市場別：`twse`（上市）／`tpex`（上櫃）
 
 !!! example
@@ -3262,7 +3262,7 @@
             date: str, # 日期
             stock_id: str, # ETF 代號
             stock_name: str, # ETF 名稱
-            category: str, # ETF 分類（domestic 國內／foreign 跨國）
+            category: str, # ETF 分類（domestic 國內／foreign 跨國／bfIncome 債券／收益型；上櫃為空字串）
             type: str # 市場別（twse 上市／tpex 上櫃）
         }
         ```
