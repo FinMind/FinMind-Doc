@@ -491,7 +491,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Tier: Free
 - Params: dataset=TaiwanStockActiveETFInfo
 - Columns: date (str), stock_id (str), stock_name (str), category (str), type (str)
-- Note: List / basic info of Taiwan-listed active ETFs (TWSE-listed + TPEx OTC). category is the ETF category (domestic / foreign); type is the market type (twse / tpex). No data_id needed — the whole list is returned.
+- Note: List / basic info of Taiwan-listed active ETFs (TWSE-listed + TPEx OTC). category is the ETF category (domestic / foreign / bfIncome = bond / income; empty string for TPEx ETFs); type is the market type (twse / tpex). No data_id needed — the whole list is returned.
 
 ### TaiwanStockActiveETFHolding (主動式ETF每日持股明細)
 - Tier: Sponsor
