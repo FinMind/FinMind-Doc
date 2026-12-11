@@ -1,4 +1,4 @@
-在台股籌碼面，我們擁有 28 種資料集，如下:
+在台股籌碼面，我們擁有 29 種資料集，如下:
 
 
 - [個股融資融劵表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)
@@ -6,6 +6,7 @@
 - [個股三大法人買賣表 TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysell)
 - [個股三大法人買賣表（寬表）TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysellwide)
 - [整體市場三大法人買賣表 TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalinstitutionalinvestors)
+- [上櫃整體市場三大法人買賣表 TaiwanStockTotalInstitutionalInvestorsTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalinstitutionalinvestorstpex)
 - [外資持股表 TaiwanStockShareholding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockshareholding)
 - [股權持股分級表 TaiwanStockHoldingSharesPer](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockholdingsharesper-backersponsor)
 - [借券成交明細 TaiwanStockSecuritiesLending](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocksecuritieslending)
@@ -698,6 +699,97 @@
             date: str, # 日期
             name: str, # 種類
             sell: int64 # 賣出
+        }
+        ```
+
+----------------------------------
+#### 上櫃整體市場三大法人買賣表 TaiwanStockTotalInstitutionalInvestorsTPEx
+
+- 資料區間：2007-01-02 ~ now
+- 資料更新時間 **星期一至五 16:00**，實際更新時間以 API 資料為主
+- 統計範圍為上櫃有價證券，包含上櫃股票、權證、ETF、ETN、TDR、受益證券，不含可轉換公司債
+- 欄位與 `name` 值和 [台灣市場整體法人買賣表 TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalinstitutionalinvestors)（上市）相同，兩表可直接合併使用
+- `buy`、`sell` 單位為元
+
+??? note "法人別分類的新舊制差異（查不到 `Dealer` 請先看這裡）"
+    三大法人的分類方式歷年有調整，**某一分類在尚未實施的年代不會有對應的列**，並非資料缺漏：
+
+    | `name` | 中文 | 提供年代 |
+    |--------|------|----------|
+    | `Foreign_Investor` | 外資及陸資（不含外資自營商） | 全期間 |
+    | `Foreign_Dealer_Self` | 外資自營商 | 2018-01-15 起 |
+    | `Investment_Trust` | 投信 | 全期間 |
+    | `Dealer` | 自營商（合併） | 2007-01-02 ~ 2014-11-28 |
+    | `Dealer_self` | 自營商（自行買賣） | 2014-12-01 起 |
+    | `Dealer_Hedging` | 自營商（避險） | 2014-12-01 起 |
+    | `total` | 合計 | 全期間 |
+
+    - 2007-01-02 ~ 2014-11-28：`Foreign_Investor`、`Investment_Trust`、`Dealer`、`total`。
+    - 自營商自 **2014-12-01** 起由合併的 `Dealer` 拆成 `Dealer_self`（自行買賣）與 `Dealer_Hedging`（避險），此後**不再有 `Dealer` 這一列**。
+    - 外資自 **2018-01-15** 起再拆出 `Foreign_Dealer_Self`（外資自營商）；在此之前 `Foreign_Investor` 為外資合計。
+    - `total` **不含** `Foreign_Dealer_Self`：外資自營商的買賣已計入自營商，若再加入會重複計算。
+    - 若需要跨年代連續的「自營商合計」，請自行加總 `Dealer + Dealer_self + Dealer_Hedging`（任一年代只有其中一組有值，相加不會重複計算）。
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockTotalInstitutionalInvestorsTPEx",
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-10",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockTotalInstitutionalInvestorsTPEx",
+                start_date= "2026-12-10",
+                end_date='2026-12-10'
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | name                |         buy |        sell | date       |
+        |---:|:--------------------|------------:|------------:|:-----------|
+        |  0 | Foreign_Investor    | 50408348730 | 49130747676 | 2026-12-10 |
+        |  1 | Foreign_Dealer_Self |           0 |           0 | 2026-12-10 |
+        |  2 | Investment_Trust    |  4936621360 |  2905620957 | 2026-12-10 |
+        |  3 | Dealer_self         |  1141027711 |  1174400097 | 2026-12-10 |
+        |  4 | Dealer_Hedging      |  3709424495 |  3112910866 | 2026-12-10 |
+        |  5 | total               | 60195422296 | 56323679596 | 2026-12-10 |
+    === "Schema"
+        ```
+        {
+            name: str, # 種類
+            buy: int64, # 買進（元）
+            sell: int64, # 賣出（元）
+            date: str # 日期
         }
         ```
 
