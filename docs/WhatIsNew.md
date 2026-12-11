@@ -1,3 +1,6 @@
+#### 2026-12-12
+* 新增 [上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsaletpex)，資料區間 2003-08-01 ~ now
+
 #### 2026-12-09
 * **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期已於 2026-10-27 修正並重新產製（API 與整日下載檔皆已更新），補充 2026-10-23 公告；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新（當日卷商分點統計表在這次修正中，只有 2024-05-17、2024-07-15、2024-07-16、2024-09-12、2024-11-18 有變動）。**2026-10-27 以前曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **2021-06-28 ~ 2025-01-09**：2026-10-23 公告之外，另有部分股票的分點明細整檔或部分重複收錄（多集中在 2024-04 ~ 2025-01；例：2753 2021-06-28），重複已移除

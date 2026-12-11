@@ -1,4 +1,4 @@
-In the Taiwan financial market, we have 95 datasets, as listed below:
+In the Taiwan financial market, we have 96 datasets, as listed below:
 
 #### Technical
 
@@ -28,6 +28,7 @@ In the Taiwan financial market, we have 95 datasets, as listed below:
 
 - [Per-Stock Margin Purchase / Short Sale Table TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#individual-stock-margin-purchase-short-sale-taiwanstockmarginpurchaseshortsale)
 - [Total Market Margin Purchase / Short Sale Table TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsale)
+- [TPEx (OTC) Total Market Margin Purchase / Short Sale Table TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-otc-tpex-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsaletpex)
 - [Per-Stock Institutional Investors Buy/Sell Table TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#institutional-investors-buysell-taiwanstockinstitutionalinvestorsbuysell)
 - [Per-Stock Institutional Investors Buy/Sell Table (Wide) TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#institutional-investors-buysell-wide-taiwanstockinstitutionalinvestorsbuysellwide)
 - [Total Market Institutional Investors Buy/Sell Table TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestors)

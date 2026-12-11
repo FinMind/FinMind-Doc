@@ -1,8 +1,9 @@
-In Taiwan stock chip data, we have 28 datasets as follows:
+In Taiwan stock chip data, we have 29 datasets as follows:
 
 
 - [Individual Stock Margin Purchase / Short Sale TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#individual-stock-margin-purchase-short-sale-taiwanstockmarginpurchaseshortsale)
 - [Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsale)
+- [Taiwan OTC (TPEx) Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-otc-tpex-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsaletpex)
 - [Individual Stock Institutional Investors Buy/Sell TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#institutional-investors-buysell-taiwanstockinstitutionalinvestorsbuysell)
 - [Individual Stock Institutional Investors Buy/Sell (Wide) TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#institutional-investors-buysell-wide-taiwanstockinstitutionalinvestorsbuysellwide)
 - [Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestors)
@@ -297,6 +298,91 @@ In Taiwan stock chip data, we have 28 datasets as follows:
         |  2 |         541704 |       556742 |      57266 | 2020-04-01 | ShortSale           |      6151 |      48379 |
         |  3 |         535401 |       541704 |      50779 | 2020-04-06 | ShortSale           |      3700 |      48176 |
         |  4 |    93198509000 |  91965082000 | 6440842000 | 2020-04-06 | MarginPurchaseMoney |  71638000 | 5135777000 |
+    === "Schema"
+        ```
+        {
+            TodayBalance: int64, # today balance
+            YesBalance: int64, # yesterday balance
+            buy: int64, # buy
+            date: str, # date
+            name: str, # category
+            Return: int64, # cash/securities repayment
+            sell: int64 # sell
+        }
+        ```
+
+----------------------------------
+#### Taiwan OTC (TPEx) Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSaleTPEx
+
+- Data range: 2003-08-01 ~ now
+- Data update time **Monday to Friday 21:00**, the actual update time is based on the API data.
+
+??? note "Coverage and units"
+    - This table is the market-wide margin purchase / short sale total of the **TPEx (OTC)** market, covering all TPEx-listed securities (including ETFs, ETNs and other margin-eligible securities). Values are the total row of the official TPEx margin purchase / short sale balance report.
+    - For the TWSE-listed market, use [Taiwan Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsale); both tables share the same columns and can be combined directly.
+    - `name` categories: `MarginPurchase` (margin purchase, unit: lots), `ShortSale` (short sale, unit: lots), `MarginPurchaseMoney` (margin purchase amount, unit: TWD).
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_margin_purchase_short_sale_total_tpex(
+            start_date='2026-12-10',
+            end_date='2026-12-10',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the API key
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockTotalMarginPurchaseShortSaleTPEx",
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-10",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to obtain the API key
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockTotalMarginPurchaseShortSaleTPEx",
+                start_date= "2026-12-10",
+                end_date= "2026-12-10"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    |   TodayBalance |   YesBalance |        buy | date       | name                |    Return |       sell |
+        |---:|---------------:|-------------:|-----------:|:-----------|:--------------------|----------:|-----------:|
+        |  0 |        1905679 |      1903331 |      43262 | 2026-12-10 | MarginPurchase      |      2681 |      38233 |
+        |  1 |          26180 |        25732 |       2647 | 2026-12-10 | ShortSale           |       452 |       3547 |
+        |  2 |  134277793000 | 133566904000 | 4589784000 | 2026-12-10 | MarginPurchaseMoney | 164102000 | 3714793000 |
     === "Schema"
         ```
         {

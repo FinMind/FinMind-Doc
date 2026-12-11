@@ -60,6 +60,7 @@ paths:
             TaiwanStockInfoWithWarrant, TaiwanStockInfoWithWarrantSummary,
             TaiwanStockSuspended, TaiwanStockDayTradingSuspension, TaiwanStockPriceLimit.
             Taiwan Chip: TaiwanStockMarginPurchaseShortSale, TaiwanStockTotalMarginPurchaseShortSale,
+            TaiwanStockTotalMarginPurchaseShortSaleTPEx,
             TaiwanStockInstitutionalInvestorsBuySell, TaiwanStockTotalInstitutionalInvestors,
             TaiwanStockShareholding, TaiwanStockHoldingSharesPer, TaiwanStockSecuritiesLending,
             TaiwanStockMarginShortSaleSuspension, TaiwanDailyShortSaleBalances,
