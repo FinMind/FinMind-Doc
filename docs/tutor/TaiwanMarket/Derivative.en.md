@@ -279,6 +279,7 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
 - Data update time: **Monday to Friday 16:30**. The actual update time is based on the API data.
 - Only one day of data can be queried at a time.
 - data_id (futures code) is required. To get all futures products for a day at once, use [Fetch all data for a specific date at once](#taiwanfutureskbar-sponsorpro).
+- Add the `period` parameter to get 5 / 10 / 15 / 30 / 60-minute K; see [Multi-period minute K](#taiwanfutureskbar-period).
 
 !!! example
     === "Package"
@@ -346,6 +347,89 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
             futures_id: str, # futures code
             contract_date: str, # contract month
             minute: str, # minute time
+            open: float32, # open price
+            high: float32, # high price
+            low: float32, # low price
+            close: float32, # close price
+            volume: int64, # trading volume
+        }
+        ```
+
+#### Multi-period minute K: 5 / 10 / 15 / 30 / 60-minute K (`period` parameter) (available only to [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members) { #taiwanfutureskbar-period }
+
+- Add the `period` parameter when querying `TaiwanFuturesKBar` to get multi-period K bars built from the 1-minute K.
+- Allowed values of `period`: `1min` (default), `5min`, `10min`, `15min`, `30min`, `60min`. Without `period`, or with `1min`, the result is exactly the same as the original 1-minute K.
+- Membership tier, data range and request counting are the same as the 1-minute K (one day per request, data_id required, each request counts as 1); the columns are the same as the 1-minute K.
+- A `period` value outside the list above returns 400 and is not counted: `parameter period must be one of 1min, 5min, 10min, 15min, 30min, 60min.`
+
+??? note "How multi-period K bars are built"
+    - `minute` is the **start time** of the bar; `open` is the first trade in the interval, `high` the highest, `low` the lowest, `close` the last, and `volume` the sum over the interval.
+    - Bars never span days, products or contract months (`contract_date`); an interval without trades produces no bar (no filler bars).
+    - From 08:45 to 14:59 intervals are aligned from 08:45, e.g. the 60-minute K of index futures has five bars in the regular session: 08:45, 09:45, 10:45, 11:45 and 12:45; **the 13:45 closing minute is merged into the previous bar**.
+    - From 15:00 (including the night session) intervals are aligned from 15:00 and the same grid continues past midnight; **the 05:00 closing minute is merged into the previous bar**.
+    - For products whose regular session runs until 16:15 (some FX and commodity futures), the 13:45 rule does not apply and 13:45 is an ordinary minute.
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesKBar",
+            "data_id": "TX",
+            "start_date": "2026-12-11",
+            "period": "15min",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = pd.DataFrame(resp.json()["data"])
+        # Keep the regular session of the nearest contract month
+        data = data[
+            (data["contract_date"] == "202612")
+            & (data["minute"] >= "08:45:00")
+            & (data["minute"] <= "13:45:00")
+        ].sort_values("minute").reset_index(drop=True)
+        print(data.head(3))
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        token = "" # Refer to login to obtain the token
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesKBar",
+                data_id="TX",
+                start_date="2026-12-11",
+                period="15min"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = response %>% content
+        df = do.call('rbind', lapply(data$data, as.data.frame)) %>% data.table
+        df = df[contract_date == "202612" & minute >= "08:45:00" & minute <= "13:45:00"][order(minute)]
+        head(df, 3)
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date       | futures_id | contract_date | minute   |  open |  high |   low | close | volume |
+        |---:|:-----------|:-----------|:--------------|:---------|------:|------:|------:|------:|-------:|
+        |  0 | 2026-12-11 | TX         | 202612        | 08:45:00 | 37500 | 37584 | 37321 | 37439 |   9546 |
+        |  1 | 2026-12-11 | TX         | 202612        | 09:00:00 | 37442 | 37550 | 37117 | 37239 |  17824 |
+        |  2 | 2026-12-11 | TX         | 202612        | 09:15:00 | 37238 | 37326 | 37026 | 37032 |   9656 |
+    === "Schema"
+        ```
+        {
+            date: str, # date
+            futures_id: str, # futures code
+            contract_date: str, # contract month
+            minute: str, # bar start time
             open: float32, # open price
             high: float32, # high price
             low: float32, # low price

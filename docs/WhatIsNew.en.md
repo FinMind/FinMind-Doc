@@ -1,3 +1,6 @@
+#### 2026-12-12
+* [Taiwan Stock Minute K Table TaiwanStockKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period), [Futures Minute KBar TaiwanFuturesKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#taiwanfutureskbar-period) now support the `period` parameter for 5, 10, 15, 30 and 60-minute K bars (built from the 1-minute K, with the same membership tier and request counting as the 1-minute K; unchanged when omitted)
+
 #### 2026-12-11
 * [Active ETF Daily Holding TaiwanStockActiveETFHolding](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#active-etf-daily-holding-taiwanstockactiveetfholding-only-available-for-sponsor-members), [Active ETF Daily Holding Change TaiwanStockActiveETFHoldingChange](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#active-etf-daily-holding-change-taiwanstockactiveetfholdingchange-only-available-for-sponsor-members) now cover 10 more active ETFs: 00412A, 00413A, 00415A, 00416A, 00418A, 00420A, 00421A, 00422A, 00423A and 00425A, with historical data backfilled from each ETF's inception
 
