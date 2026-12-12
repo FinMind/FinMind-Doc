@@ -2277,6 +2277,7 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
 - Some data is missing on these dates: 2018-12-22, 2019-02-20, 2019-02-21, 2019-02-22 (only the TAIEX index minute K is available on these four days; there is no individual-stock data). In addition, on 2019-05-16 only a small number of ETFs have individual-stock data.
 - Ticks of TWSE-listed stocks are missing in some periods and cannot be filled in: several periods after the open on 2022-03-01 ~ 2022-03-10 (up to about 2 minutes), 2024-07-02 09:38:25 ~ 09:38:40, 2024-07-03 09:00:11 ~ 09:00:22, 2024-07-18 12:12:32 ~ 12:12:45, 2026-03-10 11:19:45 ~ 11:19:55.
 - Enabling Async significantly reduces the data update time. In a Colab test, downloading 2,175 stocks took only 2 minutes 31 seconds.
+- Add the `period` parameter to get 5 / 10 / 15 / 30 / 60-minute K; see [Multi-period minute K](#taiwanstockkbar-period).
 
 ??? note "This table also provides the TAIEX index minute K"
     Besides individual stocks, passing `TAIEX` as `data_id` returns the **minute K of the Taiwan Capitalization Weighted Stock Index**:
@@ -2410,6 +2411,118 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
         {
             date: str, # date
             minute: str, # minute
+            stock_id: str, # stock code
+            open: float64, # open price
+            high: float64, # high price
+            low: float64, # low price
+            close: float64, # close price
+            volume: float32 # trading volume
+        }
+        ```
+
+#### Multi-period minute K: 5 / 10 / 15 / 30 / 60-minute K (`period` parameter) (available only to [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members) { #taiwanstockkbar-period }
+(Due to the large data volume, each request only provides one day's data.)
+
+- Add the `period` parameter when querying `TaiwanStockKBar` to get multi-period K bars built from the 1-minute K.
+- Allowed values of `period`: `1min` (default), `5min`, `10min`, `15min`, `30min`, `60min`. Without `period`, or with `1min`, the result is exactly the same as the original 1-minute K.
+- Membership tier, data range and request counting are the same as the 1-minute K (each request counts as 1); the columns are the same as the 1-minute K.
+- A `period` value outside the list above returns 400 and is not counted: `parameter period must be one of 1min, 5min, 10min, 15min, 30min, 60min.`
+
+??? note "How multi-period K bars are built"
+    - `minute` is the **start time** of the bar; `open` is the first trade in the interval, `high` the highest, `low` the lowest, `close` the last, and `volume` the sum over the interval.
+    - Bars never span days or stocks; an interval without trades produces no bar (no filler bars).
+    - Intervals are aligned from 09:00; **the 13:30 closing minute is merged into the last bar**, e.g. the 60-minute K has five bars: 09:00, 10:00, 11:00, 12:00 and 13:00.
+    - After-hours fixed-price trading at 14:30 is **a separate bar** (`minute` is 14:30:00).
+    - Emerging stocks trade until 15:00: when there are trades between 13:31 and 14:59 (other than 14:30) on that day, the grid continues to 15:00 and the last bars follow the same grid.
+
+??? note "Using the FinMind package (2.1.5 or later)"
+    `taiwan_stock_kbar` has a new `period` argument (default `"1min"`, same behavior as before):
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`: the bars are fetched already built by the API.
+    - Any other number of minutes (e.g. `45` or `"2h"`): the package fetches the 1-minute K and builds the bars locally with the same rules.
+    - With `use_object=True` (whole-day, whole-market file), `period` also works and the bars are built locally.
+    - 1-minute K you already downloaded can be converted with `resample_kbar`:
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_stock_kbar(stock_id="2330", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    An invalid `period` (e.g. `0`, `"5s"`, `"1d"`) raises `ValueError` before any request is sent. Upgrade with `pip install -U FinMind`; older versions do not recognize `period`.
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_kbar(
+            stock_id="2330",
+            date="2026-12-11",
+            period="60min",
+        )
+        print(df)
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockKBar",
+            "data_id": "2330",
+            "start_date": "2026-12-11",
+            "period": "60min",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data)
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to obtain the token
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockKBar",
+                data_id= "2330",
+                start_date= "2026-12-11",
+                period= "60min"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        df
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date       | minute   |   stock_id |   open |   high |   low |   close |   volume |
+        |---:|:-----------|:---------|-----------:|-------:|-------:|------:|--------:|---------:|
+        |  0 | 2026-12-11 | 09:00:00 |       2330 |   2010 |   2030 |  2000 |    2005 |    13974 |
+        |  1 | 2026-12-11 | 10:00:00 |       2330 |   2005 |   2015 |  2000 |    2015 |     4546 |
+        |  2 | 2026-12-11 | 11:00:00 |       2330 |   2015 |   2020 |  2005 |    2010 |     2982 |
+        |  3 | 2026-12-11 | 12:00:00 |       2330 |   2015 |   2035 |  2005 |    2015 |     4982 |
+        |  4 | 2026-12-11 | 13:00:00 |       2330 |   2020 |   2025 |  2010 |    2010 |     6174 |
+        |  5 | 2026-12-11 | 14:30:00 |       2330 |   2010 |   2010 |  2010 |    2010 |       55 |
+    === "Schema"
+        ```
+        {
+            date: str, # date
+            minute: str, # bar start time
             stock_id: str, # stock code
             open: float64, # open price
             high: float64, # high price

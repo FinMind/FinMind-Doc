@@ -279,6 +279,7 @@
 - 資料更新時間 **星期一至五 16:30**，實際更新時間以 API 資料為主
 - 一次只能查詢一天的資料
 - 必須帶 data_id（期貨代碼）；如需一次取得當日所有期貨商品，請使用 [一次拿特定日期，所有資料](#taiwanfutureskbar-sponsorpro)
+- 可加 `period` 參數取得 5 / 10 / 15 / 30 / 60 分 K，請見 [多週期分 K](#taiwanfutureskbar-period)
 
 !!! example
     === "Package"
@@ -346,6 +347,124 @@
             futures_id: str, # 期貨代碼
             contract_date: str, # 到期月份
             minute: str, # 分鐘時間
+            open: float32, # 開盤價
+            high: float32, # 最高價
+            low: float32, # 最低價
+            close: float32, # 收盤價
+            volume: int64, # 成交量
+        }
+        ```
+
+#### 多週期分 K：5 / 10 / 15 / 30 / 60 分 K（period 參數） (只限 [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用) { #taiwanfutureskbar-period }
+
+- 查詢 `TaiwanFuturesKBar` 時加上 `period` 參數，即可直接取得由 1 分 K 合成的多週期 K 棒。
+- `period` 可用值：`1min`（預設）、`5min`、`10min`、`15min`、`30min`、`60min`；不帶 `period` 或帶 `1min` 時，回傳結果與原本的 1 分 K 完全相同。
+- 會員等級、資料區間與計次方式同 1 分 K（一次查詢一天、必須帶 data_id、每個 request 計 1 次）；欄位與 1 分 K 相同。
+- `period` 不在上述清單時回傳 400 且不計次：`parameter period must be one of 1min, 5min, 10min, 15min, 30min, 60min.`
+
+??? note "多週期 K 棒的合成規則"
+    - `minute` 為該根 K 棒的**起始時間**；`open` 為區間內第一筆、`high` 為最高、`low` 為最低、`close` 為最後一筆，`volume` 為區間加總。
+    - 不跨日、不跨商品、不跨合約月份（`contract_date`）；區間內沒有成交就不產生該根 K 棒（不補棒）。
+    - 08:45 ~ 14:59 從 08:45 起對齊切分，例如指數期貨 60 分 K 的一般交易時段為 08:45、09:45、10:45、11:45、12:45 五根；**13:45 收盤那一分鐘併入前一根**。
+    - 15:00 起（含夜盤）從 15:00 起對齊切分，跨午夜接續同一網格；**05:00 收盤那一分鐘併入前一根**。
+    - 一般交易時段到 16:15 的商品（部分匯率、商品期貨）不受 13:45 規則影響，13:45 視為一般分鐘。
+
+??? note "使用 FinMind 套件（需 2.1.5 以上）"
+    `taiwan_futures_kbar` 新增 `period` 參數（預設 `"1min"`，行為與原本相同）：
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`：直接向 API 取得合成好的 K 棒。
+    - 其他分鐘數（例如 `45` 或 `"2h"`）：套件會抓 1 分 K，在本機依相同規則合成。
+    - 已下載的 1 分 K 也可以用 `resample_kbar` 自行轉換週期：
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_futures_kbar(futures_id="TX", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    `period` 不合法（例如 `0`、`"5s"`、`"1d"`）時，會在送出 request 前就丟出 `ValueError`。請以 `pip install -U FinMind` 更新套件；舊版套件不認得 `period`。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_futures_kbar(
+            futures_id="TX",
+            date="2026-12-11",
+            period="15min",
+        )
+        # 取近月合約的一般交易時段
+        df = df[
+            (df["contract_date"] == "202612")
+            & (df["minute"] >= "08:45:00")
+            & (df["minute"] <= "13:45:00")
+        ].sort_values("minute").reset_index(drop=True)
+        print(df.head(3))
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesKBar",
+            "data_id": "TX",
+            "start_date": "2026-12-11",
+            "period": "15min",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = pd.DataFrame(resp.json()["data"])
+        # 取近月合約的一般交易時段
+        data = data[
+            (data["contract_date"] == "202612")
+            & (data["minute"] >= "08:45:00")
+            & (data["minute"] <= "13:45:00")
+        ].sort_values("minute").reset_index(drop=True)
+        print(data.head(3))
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        token = "" # 參考登入，獲取金鑰
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesKBar",
+                data_id="TX",
+                start_date="2026-12-11",
+                period="15min"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = response %>% content
+        df = do.call('rbind', lapply(data$data, as.data.frame)) %>% data.table
+        df = df[contract_date == "202612" & minute >= "08:45:00" & minute <= "13:45:00"][order(minute)]
+        head(df, 3)
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date       | futures_id | contract_date | minute   |  open |  high |   low | close | volume |
+        |---:|:-----------|:-----------|:--------------|:---------|------:|------:|------:|------:|-------:|
+        |  0 | 2026-12-11 | TX         | 202612        | 08:45:00 | 37500 | 37584 | 37321 | 37439 |   9546 |
+        |  1 | 2026-12-11 | TX         | 202612        | 09:00:00 | 37442 | 37550 | 37117 | 37239 |  17824 |
+        |  2 | 2026-12-11 | TX         | 202612        | 09:15:00 | 37238 | 37326 | 37026 | 37032 |   9656 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期
+            futures_id: str, # 期貨代碼
+            contract_date: str, # 到期月份
+            minute: str, # K 棒起始時間
             open: float32, # 開盤價
             high: float32, # 最高價
             low: float32, # 最低價

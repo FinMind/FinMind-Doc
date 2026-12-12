@@ -1,3 +1,6 @@
+#### 2026-12-12
+* [台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)、[期貨分K TaiwanFuturesKBar](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfutureskbar-period) 新增 `period` 參數，可直接取得 5、10、15、30、60 分 K（由 1 分 K 合成，會員等級與計次同 1 分 K；不帶時與原本相同）
+
 #### 2026-12-11
 * [主動式ETF每日持股明細 TaiwanStockActiveETFHolding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#etf-taiwanstockactiveetfholding-sponsor)、[主動式ETF每日持股異動（買賣）TaiwanStockActiveETFHoldingChange](https://finmind.github.io/tutor/TaiwanMarket/Chip/#etftaiwanstockactiveetfholdingchange-sponsor) 新增 10 檔主動式ETF：00412A 主動安聯亞半導體、00413A 主動玉山關鍵科技、00415A 主動群益核心50、00416A 主動台新臺灣中小、00418A 主動復華台灣新星、00420A 主動野村亞洲科技、00421A 主動摩根日本鑫收、00422A 主動摩根歐洲鑫收、00423A 主動聯博全球高息、00425A 主動聯博未來龍頭，歷史資料已回補至各檔建倉日
 
