@@ -369,7 +369,42 @@
     - 15:00 起（含夜盤）從 15:00 起對齊切分，跨午夜接續同一網格；**05:00 收盤那一分鐘併入前一根**。
     - 一般交易時段到 16:15 的商品（部分匯率、商品期貨）不受 13:45 規則影響，13:45 視為一般分鐘。
 
+??? note "使用 FinMind 套件（需 2.1.5 以上）"
+    `taiwan_futures_kbar` 新增 `period` 參數（預設 `"1min"`，行為與原本相同）：
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`：直接向 API 取得合成好的 K 棒。
+    - 其他分鐘數（例如 `45` 或 `"2h"`）：套件會抓 1 分 K，在本機依相同規則合成。
+    - 已下載的 1 分 K 也可以用 `resample_kbar` 自行轉換週期：
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_futures_kbar(futures_id="TX", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    `period` 不合法（例如 `0`、`"5s"`、`"1d"`）時，會在送出 request 前就丟出 `ValueError`。請以 `pip install -U FinMind` 更新套件；舊版套件不認得 `period`。
+
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_futures_kbar(
+            futures_id="TX",
+            date="2026-12-11",
+            period="15min",
+        )
+        # 取近月合約的一般交易時段
+        df = df[
+            (df["contract_date"] == "202612")
+            & (df["minute"] >= "08:45:00")
+            & (df["minute"] <= "13:45:00")
+        ].sort_values("minute").reset_index(drop=True)
+        print(df.head(3))
+        ```
     === "Python-request"
         ```python
         import requests

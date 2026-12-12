@@ -369,7 +369,42 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
     - From 15:00 (including the night session) intervals are aligned from 15:00 and the same grid continues past midnight; **the 05:00 closing minute is merged into the previous bar**.
     - For products whose regular session runs until 16:15 (some FX and commodity futures), the 13:45 rule does not apply and 13:45 is an ordinary minute.
 
+??? note "Using the FinMind package (2.1.5 or later)"
+    `taiwan_futures_kbar` has a new `period` argument (default `"1min"`, same behavior as before):
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`: the bars are fetched already built by the API.
+    - Any other number of minutes (e.g. `45` or `"2h"`): the package fetches the 1-minute K and builds the bars locally with the same rules.
+    - 1-minute K you already downloaded can be converted with `resample_kbar`:
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_futures_kbar(futures_id="TX", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    An invalid `period` (e.g. `0`, `"5s"`, `"1d"`) raises `ValueError` before any request is sent. Upgrade with `pip install -U FinMind`; older versions do not recognize `period`.
+
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_futures_kbar(
+            futures_id="TX",
+            date="2026-12-11",
+            period="15min",
+        )
+        # Nearest-month contract, regular session
+        df = df[
+            (df["contract_date"] == "202612")
+            & (df["minute"] >= "08:45:00")
+            & (df["minute"] <= "13:45:00")
+        ].sort_values("minute").reset_index(drop=True)
+        print(df.head(3))
+        ```
     === "Python-request"
         ```python
         import requests

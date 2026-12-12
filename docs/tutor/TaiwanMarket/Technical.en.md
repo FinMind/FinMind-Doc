@@ -2435,7 +2435,37 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
     - After-hours fixed-price trading at 14:30 is **a separate bar** (`minute` is 14:30:00).
     - Emerging stocks trade until 15:00: when there are trades between 13:31 and 14:59 (other than 14:30) on that day, the grid continues to 15:00 and the last bars follow the same grid.
 
+??? note "Using the FinMind package (2.1.5 or later)"
+    `taiwan_stock_kbar` has a new `period` argument (default `"1min"`, same behavior as before):
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`: the bars are fetched already built by the API.
+    - Any other number of minutes (e.g. `45` or `"2h"`): the package fetches the 1-minute K and builds the bars locally with the same rules.
+    - With `use_object=True` (whole-day, whole-market file), `period` also works and the bars are built locally.
+    - 1-minute K you already downloaded can be converted with `resample_kbar`:
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_stock_kbar(stock_id="2330", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    An invalid `period` (e.g. `0`, `"5s"`, `"1d"`) raises `ValueError` before any request is sent. Upgrade with `pip install -U FinMind`; older versions do not recognize `period`.
+
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_kbar(
+            stock_id="2330",
+            date="2026-12-11",
+            period="60min",
+        )
+        print(df)
+        ```
     === "Python-request"
         ```python
         import requests

@@ -2435,7 +2435,37 @@
     - 14:30 的盤後定價交易**獨立一根**（`minute` 為 14:30:00）。
     - 興櫃股票交易至 15:00：當天 13:31 ~ 14:59 有成交（14:30 以外）時，切分會延續到 15:00，最後一根依同樣網格切出。
 
+??? note "使用 FinMind 套件（需 2.1.5 以上）"
+    `taiwan_stock_kbar` 新增 `period` 參數（預設 `"1min"`，行為與原本相同）：
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`：直接向 API 取得合成好的 K 棒。
+    - 其他分鐘數（例如 `45` 或 `"2h"`）：套件會抓 1 分 K，在本機依相同規則合成。
+    - 搭配 `use_object=True` 下載整日全市場分 K 時，同樣可帶 `period`，在本機合成。
+    - 已下載的 1 分 K 也可以用 `resample_kbar` 自行轉換週期：
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_stock_kbar(stock_id="2330", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    `period` 不合法（例如 `0`、`"5s"`、`"1d"`）時，會在送出 request 前就丟出 `ValueError`。請以 `pip install -U FinMind` 更新套件；舊版套件不認得 `period`。
+
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_kbar(
+            stock_id="2330",
+            date="2026-12-11",
+            period="60min",
+        )
+        print(df)
+        ```
     === "Python-request"
         ```python
         import requests
