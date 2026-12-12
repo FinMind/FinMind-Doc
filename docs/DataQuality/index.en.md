@@ -5,7 +5,7 @@ Every month FinMind runs a full quality validation of its datasets: cross-checks
 <div class="dq-stats" markdown>
 <div class="dq-stat"><b>107</b><span>datasets reported</span></div>
 <div class="dq-stat"><b>107</b><span>compared record by record with official public data or original source values</span></div>
-<div class="dq-stat"><b>9,553</b><span>sample queries</span></div>
+<div class="dq-stat"><b>9,582</b><span>sample queries</span></div>
 <div class="dq-stat"><b>46.6M</b><span>rows checked</span></div>
 <div class="dq-stat"><b>9</b><span>checks per dataset</span></div>
 </div>
@@ -75,7 +75,7 @@ Every dataset below is <span class="dq-pill dq-pill--ok">Validated</span> in thi
 | [TaiwanStockTotalInstitutionalInvestors](TaiwanStockTotalInstitutionalInvestors.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> |
 | [TaiwanStockTotalInstitutionalInvestorsTPEx](TaiwanStockTotalInstitutionalInvestorsTPEx.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--planned">Planned</span> |
 | [TaiwanStockTotalMarginPurchaseShortSale](TaiwanStockTotalMarginPurchaseShortSale.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> |
-| [TaiwanStockTotalMarginPurchaseShortSaleTPEx](TaiwanStockTotalMarginPurchaseShortSaleTPEx.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--note">Coverage note</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--planned">Planned</span> |
+| [TaiwanStockTotalMarginPurchaseShortSaleTPEx](TaiwanStockTotalMarginPurchaseShortSaleTPEx.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--planned">Planned</span> |
 | [TaiwanStockTotalReturnIndex](TaiwanStockTotalReturnIndex.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--planned">Planned</span> |
 | [TaiwanStockTradingDailyReport](TaiwanStockTradingDailyReport.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--na">N/A</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--planned">Planned</span> |
 | [TaiwanStockTradingDailyReportSecIdAgg](TaiwanStockTradingDailyReportSecIdAgg.md) | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--na">N/A</span> | <span class="dq-pill dq-pill--pass">Passed</span> | <span class="dq-pill dq-pill--pass">Passed</span> |

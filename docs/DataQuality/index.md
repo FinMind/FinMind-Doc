@@ -5,7 +5,7 @@ FinMind 每月對資料集進行一次全面品質驗證：與官方公開資料
 <div class="dq-stats" markdown>
 <div class="dq-stat"><b>107</b><span>本期公開驗證報告</span></div>
 <div class="dq-stat"><b>107</b><span>與官方公開資料或資料來源原始值逐筆比對</span></div>
-<div class="dq-stat"><b>9,553</b><span>抽樣查詢次數</span></div>
+<div class="dq-stat"><b>9,582</b><span>抽樣查詢次數</span></div>
 <div class="dq-stat"><b>46.6M</b><span>檢查資料列數</span></div>
 <div class="dq-stat"><b>9</b><span>檢測項目</span></div>
 </div>
@@ -75,7 +75,7 @@ FinMind 每月對資料集進行一次全面品質驗證：與官方公開資料
 | [TaiwanStockTotalInstitutionalInvestors](TaiwanStockTotalInstitutionalInvestors.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> |
 | [TaiwanStockTotalInstitutionalInvestorsTPEx](TaiwanStockTotalInstitutionalInvestorsTPEx.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--planned">規劃中</span> |
 | [TaiwanStockTotalMarginPurchaseShortSale](TaiwanStockTotalMarginPurchaseShortSale.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> |
-| [TaiwanStockTotalMarginPurchaseShortSaleTPEx](TaiwanStockTotalMarginPurchaseShortSaleTPEx.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--note">資料特性說明</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--planned">規劃中</span> |
+| [TaiwanStockTotalMarginPurchaseShortSaleTPEx](TaiwanStockTotalMarginPurchaseShortSaleTPEx.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--planned">規劃中</span> |
 | [TaiwanStockTotalReturnIndex](TaiwanStockTotalReturnIndex.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--planned">規劃中</span> |
 | [TaiwanStockTradingDailyReport](TaiwanStockTradingDailyReport.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--na">不適用</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--planned">規劃中</span> |
 | [TaiwanStockTradingDailyReportSecIdAgg](TaiwanStockTradingDailyReportSecIdAgg.md) | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--na">不適用</span> | <span class="dq-pill dq-pill--pass">通過</span> | <span class="dq-pill dq-pill--pass">通過</span> |

@@ -1951,7 +1951,7 @@
     "D2sat": "pass",
     "OFF": "pass",
     "XCHK": "planned",
-    "D6": "planned",
+    "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "pass"
@@ -1989,14 +1989,14 @@
    "overall": "validated_notes",
    "checks": {
     "D9": "pass",
-    "D2cal": "note",
+    "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
     "XCHK": "planned",
-    "D6": "planned",
+    "D6": "pass",
     "D5": "pass",
     "D8": "note",
-    "D3": "note"
+    "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
