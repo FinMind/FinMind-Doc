@@ -731,6 +731,17 @@
     - 若需要跨年代連續的「自營商合計」，請自行加總 `Dealer + Dealer_self + Dealer_Hedging`（任一年代只有其中一組有值，相加不會重複計算）。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_institutional_investors_total_tpex(
+            start_date='2026-12-10',
+            end_date='2026-12-10',
+        )
+        ```
     === "Python-request"
         ```python
         import requests

@@ -731,6 +731,17 @@ In Taiwan stock chip data, we have 29 datasets as follows:
     - For a continuous "dealer total" across eras, sum `Dealer + Dealer_self + Dealer_Hedging` (only one group has values in any era, so there is no double counting).
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_institutional_investors_total_tpex(
+            start_date='2026-12-10',
+            end_date='2026-12-10',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
