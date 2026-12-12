@@ -3286,7 +3286,7 @@ In Taiwan stock chip data, we have 29 datasets as follows:
 #### Taiwan Active ETF List TaiwanStockActiveETFInfo
 
 - This table lists Taiwan-listed active ETFs (TWSE-listed + TPEx OTC), including the ETF code, name, ETF category, and market type!
-- `category` is the ETF category: `domestic` (invests domestically) / `foreign` (invests cross-border)
+- `category` is the ETF category: `domestic` (invests domestically) / `foreign` (invests cross-border) / `bfIncome` (bond / income); empty string for TPEx (`tpex`) ETFs
 - `type` is the market type: `twse` (listed) / `tpex` (OTC)
 
 !!! example
@@ -3348,7 +3348,7 @@ In Taiwan stock chip data, we have 29 datasets as follows:
             date: str, # date
             stock_id: str, # ETF code
             stock_name: str, # ETF name
-            category: str, # ETF category (domestic / foreign)
+            category: str, # ETF category (domestic / foreign / bfIncome; empty for tpex)
             type: str # market type (twse / tpex)
         }
         ```

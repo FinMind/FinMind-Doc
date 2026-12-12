@@ -273,6 +273,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Note: the TAIEX index minute K is in this same dataset — use data_id=TAIEX. Range 2005-01-03 ~ now (longer than the 2018-12-07 start for individual stocks), 271 rows per trading day covering 09:00:00-13:30:00, one row per minute; `volume` is always 0 because an index has no trading volume. Make-up trading Saturdays are covered.
 - Missing dates: 2018-12-22, 2019-02-20, 2019-02-21, 2019-02-22 have no individual-stock minute K (only TAIEX is available); on 2019-05-16 only a small number of ETFs have data.
 - Missing periods (TWSE-listed stocks, cannot be filled in): several periods after the open on 2022-03-01 ~ 2022-03-10 (up to about 2 minutes), 2024-07-02 09:38:25 ~ 09:38:40, 2024-07-03 09:00:11 ~ 09:00:22, 2024-07-18 12:12:32 ~ 12:12:45, 2026-03-10 11:19:45 ~ 11:19:55.
+- Multi-period K: add `period` = 1min (default) / 5min / 10min / 15min / 30min / 60min (e.g. dataset=TaiwanStockKBar, data_id=2330, start_date=2026-12-11, period=60min) to get bars built from the 1-minute K; same tier, columns and request counting as 1min. `minute` is the bar start time; open=first, high=max, low=min, close=last, volume=sum; no bars across days or stocks and no filler bars for intervals without trades. Grid starts at 09:00; the 13:30 closing minute is merged into the last bar (60min = 09/10/11/12/13, five bars); 14:30 after-hours fixed-price trading is a separate bar. For emerging stocks with trades between 13:31 and 14:59 (other than 14:30), the grid extends to 15:00. Invalid period returns 400 (not counted).
 - Bulk download (sponsorpro): `GET /api/v4/storage_objects?dataset=TaiwanStockKBar&date=2026-01-02` returns whole-day parquet via signed URL, ignores data_id. Available from 2018-12-07 onwards. Python SDK: `api.taiwan_stock_kbar(date='2026-01-02', use_object=True)`.
 
 ### TaiwanStockWeekPrice (台股週K資料表)
@@ -500,7 +501,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Tier: Free
 - Params: dataset=TaiwanStockActiveETFInfo
 - Columns: date (str), stock_id (str), stock_name (str), category (str), type (str)
-- Note: List / basic info of Taiwan-listed active ETFs (TWSE-listed + TPEx OTC). category is the ETF category (domestic / foreign); type is the market type (twse / tpex). No data_id needed — the whole list is returned.
+- Note: List / basic info of Taiwan-listed active ETFs (TWSE-listed + TPEx OTC). category is the ETF category (domestic / foreign / bfIncome = bond / income; empty string for TPEx ETFs); type is the market type (twse / tpex). No data_id needed — the whole list is returned.
 
 ### TaiwanStockActiveETFHolding (主動式ETF每日持股明細)
 - Tier: Sponsor
@@ -685,6 +686,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Data range: 2011-01-03 ~ now
 - Update: Monday-Friday 16:30
 - Params: dataset=TaiwanFuturesKBar, data_id=TX, start_date=2024-01-02 (single day only; data_id is required)
+- Multi-period K: add `period` = 1min (default) / 5min / 10min / 15min / 30min / 60min to get bars built from the 1-minute K; same tier, columns and request counting as 1min. `minute` is the bar start time; no bars across days, products or contract months; no filler bars. 08:45-14:59 is aligned from 08:45 (index futures 60min regular session = 08:45, 09:45, 10:45, 11:45, 12:45); from 15:00 including the night session it is aligned from 15:00 and continues past midnight; the 13:45 and 05:00 closing minutes are merged into the previous bar (products whose regular session ends at 16:15 treat 13:45 as an ordinary minute). Invalid period returns 400 (not counted).
 - Bulk download (sponsorpro): `GET /api/v4/storage_objects?dataset=TaiwanFuturesKBar&date=2024-01-02` returns whole-day parquet (all futures products) via signed URL. Available from 2011-01-03 onwards.
 - Columns: date, futures_id, contract_date, minute, open, high, low, close, volume
 
