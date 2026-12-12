@@ -62,6 +62,7 @@ paths:
             Taiwan Chip: TaiwanStockMarginPurchaseShortSale, TaiwanStockTotalMarginPurchaseShortSale,
             TaiwanStockTotalMarginPurchaseShortSaleTPEx,
             TaiwanStockInstitutionalInvestorsBuySell, TaiwanStockTotalInstitutionalInvestors,
+            TaiwanStockTotalInstitutionalInvestorsTPEx,
             TaiwanStockShareholding, TaiwanStockHoldingSharesPer, TaiwanStockSecuritiesLending,
             TaiwanStockMarginShortSaleSuspension, TaiwanDailyShortSaleBalances,
             TaiwanSecuritiesTraderInfo, TaiwanStockTradingDailyReport,

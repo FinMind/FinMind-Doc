@@ -7,6 +7,7 @@ In Taiwan stock chip data, we have 29 datasets as follows:
 - [Individual Stock Institutional Investors Buy/Sell TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#institutional-investors-buysell-taiwanstockinstitutionalinvestorsbuysell)
 - [Individual Stock Institutional Investors Buy/Sell (Wide) TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#institutional-investors-buysell-wide-taiwanstockinstitutionalinvestorsbuysellwide)
 - [Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestors)
+- [TPEx Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestorsTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#tpex-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestorstpex)
 - [Foreign Investor Shareholding TaiwanStockShareholding](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#foreign-investor-shareholding-taiwanstockshareholding)
 - [Shareholders Holding Shares Distribution TaiwanStockHoldingSharesPer](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#shareholders-holding-shares-distribution-taiwanstockholdingsharesper-only-available-for-backer-sponsor-members)
 - [Securities Lending Transaction Details TaiwanStockSecuritiesLending](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#securities-lending-transaction-details-taiwanstocksecuritieslending)
@@ -784,6 +785,108 @@ In Taiwan stock chip data, we have 29 datasets as follows:
             date: str, # date
             name: str, # category
             sell: int64 # sell
+        }
+        ```
+
+----------------------------------
+#### TPEx Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestorsTPEx
+
+- Data range: 2007-01-02 ~ now
+- Data update time **Monday to Friday 16:00**, the actual update time is based on the API data.
+- Coverage: TPEx-listed securities, including TPEx stocks, warrants, ETFs, ETNs, TDRs and beneficiary securities; convertible bonds are not included
+- Columns and `name` values are the same as [Taiwan Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestors) (TWSE), so the two tables can be concatenated directly
+- `buy` and `sell` are in TWD
+
+??? note "New vs old era classifications (read this first if there is no `Dealer` row)"
+    The classification of the three institutional investors has changed over the years. **A classification has no corresponding row in eras where it did not yet exist** — this is not missing data:
+
+    | `name` | Meaning | Available era |
+    |--------|---------|---------------|
+    | `Foreign_Investor` | Foreign and mainland investors (excl. foreign dealer self) | all |
+    | `Foreign_Dealer_Self` | Foreign dealer self | from 2018-01-15 |
+    | `Investment_Trust` | Investment trust | all |
+    | `Dealer` | Dealer (combined) | 2007-01-02 ~ 2014-11-28 |
+    | `Dealer_self` | Dealer (proprietary) | from 2014-12-01 |
+    | `Dealer_Hedging` | Dealer (hedging) | from 2014-12-01 |
+    | `total` | Total | all |
+
+    - 2007-01-02 ~ 2014-11-28: `Foreign_Investor`, `Investment_Trust`, `Dealer`, `total`.
+    - From **2014-12-01** the combined `Dealer` was split into `Dealer_self` (proprietary) and `Dealer_Hedging` (hedging); from then on there is **no `Dealer` row**.
+    - From **2018-01-15**, `Foreign_Dealer_Self` (foreign dealer self) was split out from foreign investors; before that, `Foreign_Investor` is the foreign total.
+    - `total` **does not include** `Foreign_Dealer_Self`: foreign dealer self trades are already counted under the dealers, so adding them again would double count.
+    - For a continuous "dealer total" across eras, sum `Dealer + Dealer_self + Dealer_Hedging` (only one group has values in any era, so there is no double counting).
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_institutional_investors_total_tpex(
+            start_date='2026-12-10',
+            end_date='2026-12-10',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the API key
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockTotalInstitutionalInvestorsTPEx",
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-10",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to obtain the API key
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockTotalInstitutionalInvestorsTPEx",
+                start_date= "2026-12-10",
+                end_date='2026-12-10'
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | name                |         buy |        sell | date       |
+        |---:|:--------------------|------------:|------------:|:-----------|
+        |  0 | Foreign_Investor    | 50408348730 | 49130747676 | 2026-12-10 |
+        |  1 | Foreign_Dealer_Self |           0 |           0 | 2026-12-10 |
+        |  2 | Investment_Trust    |  4936621360 |  2905620957 | 2026-12-10 |
+        |  3 | Dealer_self         |  1141027711 |  1174400097 | 2026-12-10 |
+        |  4 | Dealer_Hedging      |  3709424495 |  3112910866 | 2026-12-10 |
+        |  5 | total               | 60195422296 | 56323679596 | 2026-12-10 |
+    === "Schema"
+        ```
+        {
+            name: str, # category
+            buy: int64, # buy (TWD)
+            sell: int64, # sell (TWD)
+            date: str # date
         }
         ```
 

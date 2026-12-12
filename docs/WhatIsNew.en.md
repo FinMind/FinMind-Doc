@@ -1,4 +1,5 @@
 #### 2026-12-12
+* Added [TPEx Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestorsTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#tpex-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestorstpex): data range 2007-01-02 ~ now
 * Added [Taiwan OTC (TPEx) Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-otc-tpex-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsaletpex), data range 2003-08-01 ~ now
 * [Taiwan Stock Minute K Table TaiwanStockKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period), [Futures Minute KBar TaiwanFuturesKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#taiwanfutureskbar-period) now support the `period` parameter for 5, 10, 15, 30 and 60-minute K bars (built from the 1-minute K, with the same membership tier and request counting as the 1-minute K; unchanged when omitted)
 
