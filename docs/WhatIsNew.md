@@ -1,4 +1,5 @@
 #### 2026-12-12
+* 新增 [上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsaletpex)，資料區間 2003-08-01 ~ now
 * [台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)、[期貨分K TaiwanFuturesKBar](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfutureskbar-period) 新增 `period` 參數，可直接取得 5、10、15、30、60 分 K（由 1 分 K 合成，會員等級與計次同 1 分 K；不帶時與原本相同）
 
 #### 2026-12-11

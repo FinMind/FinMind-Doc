@@ -322,7 +322,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ---
 
-## Taiwan Market - Chip / Institutional (25 datasets)
+## Taiwan Market - Chip / Institutional (26 datasets)
 
 ### TaiwanStockMarginPurchaseShortSale (個股融資融劵表)
 - Tier: Free (with data_id) / Backer/Sponsor (all stocks by start_date only)
@@ -338,6 +338,15 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Update: Mon-Fri 21:00
 - Params: dataset=TaiwanStockTotalMarginPurchaseShortSale, start_date=2020-04-01, end_date=2020-04-12
 - Columns: TodayBalance, YesBalance, buy, date, name, Return, sell
+
+### TaiwanStockTotalMarginPurchaseShortSaleTPEx (上櫃整體市場融資融券表)
+- Tier: Free
+- Data range: 2003-08-01 ~ now
+- Update: Mon-Fri 21:00
+- Params: dataset=TaiwanStockTotalMarginPurchaseShortSaleTPEx, start_date=2026-12-10, end_date=2026-12-10
+- Columns: TodayBalance, YesBalance, buy, date, name, Return, sell
+- Note: TPEx (OTC) market-wide total, covering all TPEx-listed securities (incl. ETFs, ETNs and other margin-eligible securities); values are the total row of the official TPEx margin purchase / short sale balance report
+- Note: name = MarginPurchase (lots) / ShortSale (lots) / MarginPurchaseMoney (TWD); same columns as TaiwanStockTotalMarginPurchaseShortSale (TWSE-listed only), the two tables can be combined directly
 
 ### TaiwanStockInstitutionalInvestorsBuySell (個股三大法人買賣表)
 - Tier: Free (with data_id) / Backer/Sponsor (all stocks by start_date only)
