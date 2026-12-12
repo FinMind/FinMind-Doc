@@ -2277,6 +2277,7 @@
 - 部分資料缺失，缺失日期為：2018-12-22、2019-02-20、2019-02-21、2019-02-22（這四天僅有加權指數 TAIEX 分 K，無個股資料）；另 2019-05-16 個股僅有少數 ETF 的資料。
 - 部分時段上市股票的逐筆成交缺漏，無法補齊：2022-03-01 ~ 2022-03-10 開盤後數段（最長約 2 分鐘）、2024-07-02 09:38:25 ~ 09:38:40、2024-07-03 09:00:11 ~ 09:00:22、2024-07-18 12:12:32 ~ 12:12:45、2026-03-10 11:19:45 ~ 11:19:55。
 - 開啟 Async 功能，可大幅縮短資料更新時間，colab 實測 2175 檔股票，只需 2 分 31 秒即可完成下載。
+- 可加 `period` 參數取得 5 / 10 / 15 / 30 / 60 分 K，請見 [多週期分 K](#taiwanstockkbar-period)。
 
 ??? note "本表也提供加權指數（TAIEX）分 K"
     除了個股，把 `data_id` 帶 `TAIEX` 就能取得**臺灣加權股價指數的分 K**：
@@ -2410,6 +2411,118 @@
         {
             date: str, # 日期
             minute: str, # 分
+            stock_id: str, # 股票代碼
+            open: float64, # 開盤價
+            high: float64, # 最高價
+            low: float64, # 最低價
+            close: float64, # 收盤價
+            volume: float32 # 成交量
+        }
+        ```
+
+#### 多週期分 K：5 / 10 / 15 / 30 / 60 分 K（period 參數） (只限 [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用) { #taiwanstockkbar-period }
+(由於資料量過大，單次請求只提供一天資料)
+
+- 查詢 `TaiwanStockKBar` 時加上 `period` 參數，即可直接取得由 1 分 K 合成的多週期 K 棒。
+- `period` 可用值：`1min`（預設）、`5min`、`10min`、`15min`、`30min`、`60min`；不帶 `period` 或帶 `1min` 時，回傳結果與原本的 1 分 K 完全相同。
+- 會員等級、資料區間與計次方式同 1 分 K（每個 request 計 1 次）；欄位與 1 分 K 相同。
+- `period` 不在上述清單時回傳 400 且不計次：`parameter period must be one of 1min, 5min, 10min, 15min, 30min, 60min.`
+
+??? note "多週期 K 棒的合成規則"
+    - `minute` 為該根 K 棒的**起始時間**；`open` 為區間內第一筆、`high` 為最高、`low` 為最低、`close` 為最後一筆，`volume` 為區間加總。
+    - 不跨日、不跨股票；區間內沒有成交就不產生該根 K 棒（不補棒）。
+    - 從 09:00 起對齊切分；**13:30 收盤那一分鐘併入最後一根**，例如 60 分 K 為 09:00、10:00、11:00、12:00、13:00 五根。
+    - 14:30 的盤後定價交易**獨立一根**（`minute` 為 14:30:00）。
+    - 興櫃股票交易至 15:00：當天 13:31 ~ 14:59 有成交（14:30 以外）時，切分會延續到 15:00，最後一根依同樣網格切出。
+
+??? note "使用 FinMind 套件（需 2.1.5 以上）"
+    `taiwan_stock_kbar` 新增 `period` 參數（預設 `"1min"`，行為與原本相同）：
+
+    - `5min` / `10min` / `15min` / `30min` / `60min`：直接向 API 取得合成好的 K 棒。
+    - 其他分鐘數（例如 `45` 或 `"2h"`）：套件會抓 1 分 K，在本機依相同規則合成。
+    - 搭配 `use_object=True` 下載整日全市場分 K 時，同樣可帶 `period`，在本機合成。
+    - 已下載的 1 分 K 也可以用 `resample_kbar` 自行轉換週期：
+
+    ```python
+    from FinMind.utility.kbar import resample_kbar
+
+    df_1min = api.taiwan_stock_kbar(stock_id="2330", date="2026-12-11")
+    df_30min = resample_kbar(df_1min, "30min")
+    ```
+
+    `period` 不合法（例如 `0`、`"5s"`、`"1d"`）時，會在送出 request 前就丟出 `ValueError`。請以 `pip install -U FinMind` 更新套件；舊版套件不認得 `period`。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_kbar(
+            stock_id="2330",
+            date="2026-12-11",
+            period="60min",
+        )
+        print(df)
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockKBar",
+            "data_id": "2330",
+            "start_date": "2026-12-11",
+            "period": "60min",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data)
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockKBar",
+                data_id= "2330",
+                start_date= "2026-12-11",
+                period= "60min"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        df
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date       | minute   |   stock_id |   open |   high |   low |   close |   volume |
+        |---:|:-----------|:---------|-----------:|-------:|-------:|------:|--------:|---------:|
+        |  0 | 2026-12-11 | 09:00:00 |       2330 |   2010 |   2030 |  2000 |    2005 |    13974 |
+        |  1 | 2026-12-11 | 10:00:00 |       2330 |   2005 |   2015 |  2000 |    2015 |     4546 |
+        |  2 | 2026-12-11 | 11:00:00 |       2330 |   2015 |   2020 |  2005 |    2010 |     2982 |
+        |  3 | 2026-12-11 | 12:00:00 |       2330 |   2015 |   2035 |  2005 |    2015 |     4982 |
+        |  4 | 2026-12-11 | 13:00:00 |       2330 |   2020 |   2025 |  2010 |    2010 |     6174 |
+        |  5 | 2026-12-11 | 14:30:00 |       2330 |   2010 |   2010 |  2010 |    2010 |       55 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期
+            minute: str, # K 棒起始時間
             stock_id: str, # 股票代碼
             open: float64, # 開盤價
             high: float64, # 最高價

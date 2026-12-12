@@ -3,6 +3,7 @@
 
 - [個股融資融劵表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)
 - [整體市場融資融劵表 TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsale)
+- [上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsaletpex)
 - [個股三大法人買賣表 TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysell)
 - [個股三大法人買賣表（寬表）TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysellwide)
 - [整體市場三大法人買賣表 TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalinstitutionalinvestors)
@@ -298,6 +299,91 @@
         |  2 |         541704 |       556742 |      57266 | 2020-04-01 | ShortSale           |      6151 |      48379 |
         |  3 |         535401 |       541704 |      50779 | 2020-04-06 | ShortSale           |      3700 |      48176 |
         |  4 |    93198509000 |  91965082000 | 6440842000 | 2020-04-06 | MarginPurchaseMoney |  71638000 | 5135777000 |
+    === "Schema"
+        ```
+        {
+            TodayBalance: int64, # 今日餘額
+            YesBalance: int64, # 昨日餘額
+            buy: int64, # 買進
+            date: str, # 日期
+            name: str, # 種類
+            Return: int64, # 現金/券償還
+            sell: int64 # 賣出
+        }
+        ```
+
+----------------------------------
+#### 上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx
+
+- 資料區間：2003-08-01 ~ now
+- 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
+
+??? note "資料範圍與單位"
+    - 本表為**上櫃**市場整體融資融券合計，涵蓋所有上櫃有價證券（含 ETF、ETN 等可信用交易標的），數值為官方上櫃股票融資融券餘額表的合計列。
+    - 上市市場請使用 [整體市場融資融劵表 TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsale)；兩表欄位相同，可直接合併使用。
+    - `name` 種類：`MarginPurchase`（融資，單位：張）、`ShortSale`（融券，單位：張）、`MarginPurchaseMoney`（融資金額，單位：元）。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_margin_purchase_short_sale_total_tpex(
+            start_date='2026-12-10',
+            end_date='2026-12-10',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockTotalMarginPurchaseShortSaleTPEx",
+            "start_date": "2026-12-10",
+            "end_date": "2026-12-10",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanStockTotalMarginPurchaseShortSaleTPEx",
+                start_date= "2026-12-10",
+                end_date= "2026-12-10"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    |   TodayBalance |   YesBalance |        buy | date       | name                |    Return |       sell |
+        |---:|---------------:|-------------:|-----------:|:-----------|:--------------------|----------:|-----------:|
+        |  0 |        1905679 |      1903331 |      43262 | 2026-12-10 | MarginPurchase      |      2681 |      38233 |
+        |  1 |          26180 |        25732 |       2647 | 2026-12-10 | ShortSale           |       452 |       3547 |
+        |  2 |  134277793000 | 133566904000 | 4589784000 | 2026-12-10 | MarginPurchaseMoney | 164102000 | 3714793000 |
     === "Schema"
         ```
         {
@@ -3303,7 +3389,7 @@
 #### 主動式ETF清單 TaiwanStockActiveETFInfo
 
 - 這張資料表列出台灣掛牌的主動式 ETF（上市 TWSE + 上櫃 TPEX）清單與基本資料，包含 ETF 代號、名稱、ETF 分類與市場別！
-- `category` 為 ETF 分類：`domestic`（國內投資）／`foreign`（跨國投資）
+- `category` 為 ETF 分類：`domestic`（國內投資）／`foreign`（跨國投資）／`bfIncome`（債券／收益型）；上櫃（`tpex`）ETF 為空字串
 - `type` 為市場別：`twse`（上市）／`tpex`（上櫃）
 
 !!! example
@@ -3365,7 +3451,7 @@
             date: str, # 日期
             stock_id: str, # ETF 代號
             stock_name: str, # ETF 名稱
-            category: str, # ETF 分類（domestic 國內／foreign 跨國）
+            category: str, # ETF 分類（domestic 國內／foreign 跨國／bfIncome 債券／收益型；上櫃為空字串）
             type: str # 市場別（twse 上市／tpex 上櫃）
         }
         ```
