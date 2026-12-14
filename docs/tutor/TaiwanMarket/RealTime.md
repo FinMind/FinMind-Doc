@@ -19,12 +19,12 @@
 
 ----------------------------------
 #### 台股即時資訊 taiwan_stock_tick_snapshot (只限 [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
-(Sponsor 會員每 10 秒更新一次；Sponsor Pro 會員每秒更新一次)
+(Sponsor 會員每 10 秒更新一次；Sponsor Pro 會員每秒更新一次，權證依成交活躍度分級更新，見下方「查詢權證」)
 
 ??? note "Sponsor 與 Sponsor Pro 會員的差異"
     | | Sponsor | Sponsor Pro |
     |---|---|---|
-    | 更新頻率 | 每 10 秒一次 | 每秒一次 |
+    | 更新頻率 | 每 10 秒一次 | 每秒一次（權證依成交活躍度分級，約 1 ~ 10 秒） |
     | 回傳欄位 | 下方 Schema 中未標註「Sponsor Pro」的欄位 | 全部欄位，另含 Schema 中標註「Sponsor Pro」的 24 個欄位：昨收價、漲跌停價、最佳五檔委買委賣價量、內外盤成交量、盤後定價交易成交量、收盤註記，以及 13 個盤中零股欄位（`odd_lot_*`） |
     | 上市櫃盤前試撮（08:30 ~ 09:00） | 無 | 有，說明見下方「上市櫃盤前試撮」 |
     | 上市櫃盤中零股報價（09:00 ~ 13:30，13:40 後含盤後零股） | 無 | 有，說明見下方「上市櫃盤中零股報價」 |
@@ -43,6 +43,40 @@
     * 零股量相關欄位（`odd_lot_total_volume`、`odd_lot_buy_volume`、`odd_lot_sell_volume`）的單位為股；整股的量相關欄位單位為張
     * `odd_lot_is_simulated` 為 True 時，表示零股價量為試撮資訊，不是實際成交
     * 只有上市、上櫃股票提供；興櫃股票的 `odd_lot_*` 欄位為 null
+
+??? note "查詢權證"
+    `data_id` 也可帶權證代號（6 碼，例如 `030001`、`05170T`），可與個股代號放在同一個 list 一起查詢，回傳順序與請求的 `data_id` 順序相同。
+
+    * 不帶 `data_id`（一次全部）時**不含權證**，只回傳個股；要取得權證請帶入權證代號
+    * 回傳欄位與個股相同：Sponsor 會員 20 個欄位；Sponsor Pro 會員 44 個欄位（含最佳五檔委買委賣）
+    * 更新頻率：Sponsor 會員每 10 秒一次；Sponsor Pro 會員依成交活躍度分級，最近 300 秒內有成交的權證約每 1 秒、近 5 個交易日內有成交的權證約每 5 秒、其餘權證約每 10 秒
+    * 當天尚未成交的權證，`close`、`open`、`high`、`low` 為昨收價，`date` 為最後一次報價更新的時間（與個股相同）
+
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        # 查詢單一權證
+        df = api.taiwan_stock_tick_snapshot(stock_id="030001")
+        # 個股與權證一起查詢
+        df = api.taiwan_stock_tick_snapshot(stock_id=["2330", "030001", "05170T"])
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        url = "https://api.finmindtrade.com/api/v4/taiwan_stock_tick_snapshot"
+        parameter = {
+            "data_id": ["2330", "030001", "05170T"],  # 個股與權證一起查詢
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = pd.DataFrame(resp.json()["data"])
+        print(data[["stock_id", "date", "close", "total_volume"]])
+        ```
 
 ??? note "2027-02-01 起每次請求最多 50 檔"
     依臺灣證券交易所規範，自 2027-02-01 起，台股即時報價 snapshot 每次請求最多 50 檔，且不再支援不帶 data_id 一次取得全部股票，請改為分批帶入 data_id（每次最多 50 檔）。
