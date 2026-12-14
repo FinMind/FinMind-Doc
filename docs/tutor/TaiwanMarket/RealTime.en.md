@@ -19,12 +19,12 @@ For Taiwan stock real-time data, we have 4 datasets, as listed below:
 
 ----------------------------------
 #### Taiwan Stock Real-Time Information taiwan_stock_tick_snapshot (only available to [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
-(updated every 10 seconds for Sponsor members, and every second for Sponsor Pro members)
+(updated every 10 seconds for Sponsor members, and every second for Sponsor Pro members; warrants are updated at tiered intervals based on trading activity, see "Querying warrants" below)
 
 ??? note "Sponsor vs. Sponsor Pro"
     | | Sponsor | Sponsor Pro |
     |---|---|---|
-    | Update frequency | Every 10 seconds | Every second |
+    | Update frequency | Every 10 seconds | Every second (warrants are tiered by trading activity, about 1 ~ 10 seconds) |
     | Fields | Fields in the Schema below that are not marked "Sponsor Pro" | All fields, including the 24 fields marked "Sponsor Pro" in the Schema: previous close, limit-up / limit-down prices, best 5 bid / ask prices and volumes, inside / outside volume, after-hours fixed-price trading volume, market close flag, and 13 intraday odd-lot fields (`odd_lot_*`) |
     | Pre-market trial matching for TWSE / TPEx stocks (08:30 ~ 09:00) | Not included | Included; see "Pre-market trial matching" below |
     | Intraday odd-lot quotes for TWSE / TPEx stocks (09:00 ~ 13:30; from 13:40 includes after-hours odd-lot trading) | Not included | Included; see "Intraday odd-lot quotes" below |
@@ -43,6 +43,40 @@ For Taiwan stock real-time data, we have 4 datasets, as listed below:
     * Odd-lot volume fields (`odd_lot_total_volume`, `odd_lot_buy_volume`, `odd_lot_sell_volume`) are in shares, while the board-lot volume fields are in lots
     * When `odd_lot_is_simulated` is True, the odd-lot price and volume are trial matching data, not actual trades
     * Available for TWSE- and TPEx-listed stocks only; the `odd_lot_*` fields are null for emerging-market stocks
+
+??? note "Querying warrants"
+    `data_id` also accepts warrant codes (6 characters, e.g. `030001`, `05170T`). Warrants and stocks can be mixed in the same list, and results are returned in the same order as the requested `data_id`.
+
+    * When `data_id` is omitted (fetch all at once), warrants are **not included** and only stocks are returned; pass warrant codes to get warrants
+    * Warrants return the same fields as stocks: 20 fields for Sponsor members, and 44 fields (including best 5 bid / ask) for Sponsor Pro members
+    * Update frequency: every 10 seconds for Sponsor members; for Sponsor Pro members, tiered by trading activity: about every 1 second for warrants traded in the last 300 seconds, about every 5 seconds for warrants traded in the last 5 trading days, and about every 10 seconds for all other warrants
+    * For warrants that have not traded yet today, `close`, `open`, `high` and `low` are the previous close, and `date` is the time of the last quote update (same as stocks)
+
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        # query a single warrant
+        df = api.taiwan_stock_tick_snapshot(stock_id="030001")
+        # query stocks and warrants together
+        df = api.taiwan_stock_tick_snapshot(stock_id=["2330", "030001", "05170T"])
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        token = "" # See login section to obtain a token
+        headers = {"Authorization": f"Bearer {token}"}
+        url = "https://api.finmindtrade.com/api/v4/taiwan_stock_tick_snapshot"
+        parameter = {
+            "data_id": ["2330", "030001", "05170T"],  # stocks and warrants together
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = pd.DataFrame(resp.json()["data"])
+        print(data[["stock_id", "date", "close", "total_volume"]])
+        ```
 
 ??? note "At most 50 stocks per request from 2027-02-01"
     In accordance with Taiwan Stock Exchange (TWSE) regulations, starting 2027-02-01, the Taiwan stock real-time snapshot accepts at most 50 stocks per request, and fetching all stocks at once without data_id will no longer be supported. Please pass data_id in batches of up to 50.
