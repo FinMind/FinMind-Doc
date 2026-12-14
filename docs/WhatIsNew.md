@@ -1,3 +1,6 @@
+#### 2026-12-14
+* [台股即時資訊 taiwan_stock_tick_snapshot](https://finmind.github.io/tutor/TaiwanMarket/RealTime/#taiwan_stock_tick_snapshot-sponsor) 新增權證即時報價：`data_id` 可帶 6 碼權證代號（例 `030001`、`05170T`），可與個股一起查詢，欄位與個股相同；Sponsor 每 10 秒更新，Sponsor Pro 依成交狀況約 1 ~ 10 秒更新（不帶 data_id 取得全部時不含權證）
+
 #### 2026-12-12
 * 新增 [上櫃整體市場三大法人買賣表 TaiwanStockTotalInstitutionalInvestorsTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalinstitutionalinvestorstpex)，資料區間 2007-01-02 ~ now
 * 新增 [上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsaletpex)，資料區間 2003-08-01 ~ now

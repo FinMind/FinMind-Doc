@@ -1,3 +1,6 @@
+#### 2026-12-14
+* [Taiwan Stock Real-Time Information taiwan_stock_tick_snapshot](https://finmind.github.io/en/tutor/TaiwanMarket/RealTime/#taiwan-stock-real-time-information-taiwan_stock_tick_snapshot-only-available-to-sponsor-members) now supports warrants: `data_id` accepts 6-character warrant codes (e.g. `030001`, `05170T`) and can be mixed with stocks in one request, with the same fields as stocks; updated every 10 seconds for Sponsor, and about every 1 ~ 10 seconds depending on trading activity for Sponsor Pro (requests without data_id return all stocks, excluding warrants)
+
 #### 2026-12-12
 * Added [TPEx Total Market Institutional Investors Buy/Sell TaiwanStockTotalInstitutionalInvestorsTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#tpex-total-market-institutional-investors-buysell-taiwanstocktotalinstitutionalinvestorstpex): data range 2007-01-02 ~ now
 * Added [Taiwan OTC (TPEx) Total Market Margin Purchase / Short Sale TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/en/tutor/TaiwanMarket/Chip/#taiwan-otc-tpex-total-market-margin-purchase-short-sale-taiwanstocktotalmarginpurchaseshortsaletpex), data range 2003-08-01 ~ now
