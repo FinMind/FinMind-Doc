@@ -21,6 +21,22 @@ Your users pay you, and you settle with FinMind monthly based on the number of a
 | Pay monthly, afterwards | No payment is needed at activation; FinMind settles and invoices once a month |
 | Keep earning on renewals | Extending a plan after it expires counts in the same way |
 
+## How It Differs from Sponsor Pro
+
+Sponsor Pro also lets you build your own product on FinMind data. What sets the reseller program apart is that each of your users has their own FinMind account.
+
+| Item | Sponsor Pro | Reseller Program |
+|:---|:---|:---|
+| Account | One account of your own | One account per user, activated by you |
+| Real-time and broker branch data | For your own use only; cannot be provided to users | Can be provided to the user personally once a matching plan is activated |
+| API usage | Your whole product shares one account's quota | Counted separately for each user |
+| Cost | Fixed plan fee, paid up front | Charged per activation, settled monthly, no prepayment |
+| Revenue | What you charge for your own product | Your product revenue plus earnings on every activation |
+| User management | Build it yourself | Manage activations and billing in the admin console or by API |
+| Best for | Turning analyzed or processed data into product features | Giving users the full range of FinMind data inside your product |
+
+See [Commercial Use Q&A](CommercialUse.md) for what Sponsor Pro covers.
+
 ## Partnership Types
 
 Resellers must have their own website, app, or software product and offer FinMind data as part of it. Simply reselling FinMind accounts or plans is not accepted.
