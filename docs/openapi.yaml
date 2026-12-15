@@ -58,7 +58,8 @@ paths:
             TaiwanVariousIndicators5Seconds, TaiwanStockStatisticsOfOrderBookAndTrade,
             TaiwanStockTradingDate, TaiwanStock10Year, TaiwanStockEvery5SecondsIndex,
             TaiwanStockInfoWithWarrant, TaiwanStockInfoWithWarrantSummary,
-            TaiwanStockSuspended, TaiwanStockDayTradingSuspension, TaiwanStockPriceLimit.
+            TaiwanStockSuspended, TaiwanStockDayTradingSuspension, TaiwanStockPriceLimit,
+            TaiwanGoldSpotPrice.
             Taiwan Chip: TaiwanStockMarginPurchaseShortSale, TaiwanStockTotalMarginPurchaseShortSale,
             TaiwanStockTotalMarginPurchaseShortSaleTPEx,
             TaiwanStockInstitutionalInvestorsBuySell, TaiwanStockTotalInstitutionalInvestors,
@@ -100,6 +101,7 @@ paths:
           description: >
             Stock ID, futures ID, currency code, or other identifier.
             Examples: 2330 (TSMC), 2317 (Foxconn), TX (TAIEX Futures), TXO (TAIEX Options),
+            AU9901 (Taiwan gold spot),
             USD, EUR, JPY, FED, WTI, Brent, "United States 10-Year".
           schema:
             type: string

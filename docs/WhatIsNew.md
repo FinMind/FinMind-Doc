@@ -1,3 +1,6 @@
+#### {公告日期，merge 前填入}
+* 新增 [台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwangoldspotprice)，資料區間 {上線首日，merge 前填入} ~ now
+
 #### 2026-12-14
 * [台股即時資訊 taiwan_stock_tick_snapshot](https://finmind.github.io/tutor/TaiwanMarket/RealTime/#taiwan_stock_tick_snapshot-sponsor) 新增權證即時報價：`data_id` 可帶 6 碼權證代號（例 `030001`、`05170T`），可與個股一起查詢，欄位與個股相同；Sponsor 每 10 秒更新，Sponsor Pro 依成交狀況約 1 ~ 10 秒更新（不帶 data_id 取得全部時不含權證）
 

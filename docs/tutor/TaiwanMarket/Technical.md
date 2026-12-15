@@ -1,4 +1,4 @@
-在台股技術面，我們擁有 21 種資料集，如下:
+在台股技術面，我們擁有 22 種資料集，如下:
 
 - [台股總覽 TaiwanStockInfo](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockinfo)
 - [台股總覽(含權證) TaiwanStockInfoWithWarrant](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockinfowithwarrant)
@@ -21,6 +21,7 @@
 - [台股暫停交易公告 TaiwanStockSuspended](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstocksuspended-backersponsor)
 - [暫停先賣後買當沖預告表 TaiwanStockDayTradingSuspension](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockdaytradingsuspension-backersponsor)
 - [每日漲跌停價 TaiwanStockPriceLimit](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricelimit-backersponsor)
+- [台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwangoldspotprice)
 
 
 ----------------------------------
@@ -3016,4 +3017,179 @@
         data.table
         head(df)
 
+        ```
+
+
+----------------------------------
+#### 台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice
+
+- 提供櫃買中心黃金現貨每日行情，包含收盤價、最高價、最低價、成交均價、最後買進／賣出報價、成交量、成交筆數
+- 黃金現貨代號（`data_id`）：`AU9901` 臺銀金、`AU9902` 一銀金
+- 資料區間：{上線首日，merge 前填入} ~ now
+- 資料更新時間 **星期一至五 17:30**，實際更新時間以 API 資料為主
+- 資料來源：金融監督管理委員會證券期貨局（櫃買中心），依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)
+
+??? note "價格單位是「元／台錢」，成交量單位是「台錢」"
+    - 所有價格欄位（`close`、`max`、`min`、`average_price`、`bid_price`、`ask_price`）皆為**新臺幣元／台錢**，1 台錢 = 3.75 公克。換算每公克價格請除以 3.75
+    - `Trading_Volume`（成交量）單位為**台錢**，換算公克請乘以 3.75
+
+    這與[黃金價格 GoldPrice](https://finmind.github.io/tutor/Materials/)（國際金價）的計價單位不同，比對時請先換算。
+
+??? note "收盤價定義與無成交日"
+    - `close` 為當日**最後一筆成交價**
+    - 當日無成交時，`close`、`max`、`min`、`average_price` 為 `0`。若只需要有成交的資料，請以 `Trading_Volume > 0` 篩選
+    - 本資料集不提供開盤價與成交金額
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_gold_spot_price(
+            stock_id='AU9901',
+            start_date='{上線首日，merge 前填入}',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanGoldSpotPrice",
+            "data_id": "AU9901",
+            "start_date": "{上線首日，merge 前填入}",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanGoldSpotPrice",
+                data_id= "AU9901",
+                start_date= "{上線首日，merge 前填入}"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        {示意列為 2026-12-15 行情，merge 前填入上線後 API 實際回傳}
+
+        |    | date       | stock_id |   close |   max |   min |   average_price |   bid_price |   ask_price |   Trading_Volume |   Trading_turnover |
+        |---:|:-----------|:---------|--------:|------:|------:|----------------:|------------:|------------:|-----------------:|-------------------:|
+        |  0 | 2026-12-15 | AU9901   |   14754 | 14840 | 14619 |         14712.8 |       14754 |       14806 |              595 |                146 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期
+            stock_id: str, # 黃金現貨代號，AU9901 臺銀金、AU9902 一銀金
+            close: float64, # 收盤價，當日最後一筆成交價（元／台錢），當日無成交為 0
+            max: float64, # 最高價（元／台錢），當日無成交為 0
+            min: float64, # 最低價（元／台錢），當日無成交為 0
+            average_price: float64, # 成交均價（元／台錢），當日無成交為 0
+            bid_price: float64, # 最後買進報價（元／台錢）
+            ask_price: float64, # 最後賣出報價（元／台錢）
+            Trading_Volume: int64, # 成交量，單位：台錢
+            Trading_turnover: int64 # 成交筆數
+        }
+        ```
+
+#### 一次拿特定日期，所有資料(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_gold_spot_price(
+            start_date='{上線首日，merge 前填入}',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanGoldSpotPrice",
+            "start_date": "{上線首日，merge 前填入}",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanGoldSpotPrice",
+                start_date= "{上線首日，merge 前填入}"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        {示意列為 2026-12-15 行情，merge 前填入上線後 API 實際回傳}
+
+        |    | date       | stock_id |   close |   max |   min |   average_price |   bid_price |   ask_price |   Trading_Volume |   Trading_turnover |
+        |---:|:-----------|:---------|--------:|------:|------:|----------------:|------------:|------------:|-----------------:|-------------------:|
+        |  0 | 2026-12-15 | AU9901   |   14754 | 14840 | 14619 |         14712.8 |       14754 |       14806 |              595 |                146 |
+        |  1 | 2026-12-15 | AU9902   |   14814 | 14818 | 14635 |         14745.9 |       14756 |       14804 |              228 |                 24 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期
+            stock_id: str, # 黃金現貨代號，AU9901 臺銀金、AU9902 一銀金
+            close: float64, # 收盤價，當日最後一筆成交價（元／台錢），當日無成交為 0
+            max: float64, # 最高價（元／台錢），當日無成交為 0
+            min: float64, # 最低價（元／台錢），當日無成交為 0
+            average_price: float64, # 成交均價（元／台錢），當日無成交為 0
+            bid_price: float64, # 最後買進報價（元／台錢）
+            ask_price: float64, # 最後賣出報價（元／台錢）
+            Trading_Volume: int64, # 成交量，單位：台錢
+            Trading_turnover: int64 # 成交筆數
+        }
         ```

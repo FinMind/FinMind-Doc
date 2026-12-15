@@ -1,4 +1,4 @@
-In Taiwan stock technical data, we have 21 datasets, as follows:
+In Taiwan stock technical data, we have 22 datasets, as follows:
 
 - [Taiwan Stock Overview TaiwanStockInfo](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-overview-taiwanstockinfo)
 - [Taiwan Stock Overview (with Warrants) TaiwanStockInfoWithWarrant](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-overview-with-warrants-taiwanstockinfowithwarrant)
@@ -21,6 +21,7 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
 - [Taiwan Stock Suspension Announcement TaiwanStockSuspended](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-suspension-announcement-taiwanstocksuspended-available-only-to-backer-sponsor-members)
 - [Day Trading Sell-First-Then-Buy Suspension Notice TaiwanStockDayTradingSuspension](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#day-trading-sell-first-then-buy-suspension-notice-taiwanstockdaytradingsuspension-available-only-to-backer-sponsor-members)
 - [Daily Price Limit TaiwanStockPriceLimit](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#daily-price-limit-taiwanstockpricelimit-available-only-to-backer-sponsor-members)
+- [Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-gold-spot-daily-price-taiwangoldspotprice)
 
 
 ----------------------------------
@@ -3016,4 +3017,179 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
         data.table
         head(df)
 
+        ```
+
+
+----------------------------------
+#### Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice
+
+- Provides daily quotes of gold spot traded on the Taipei Exchange (TPEx), including the closing, highest, lowest and average traded prices, the last bid / ask quotes, trading volume, and number of transactions
+- Gold spot codes (`data_id`): `AU9901` (Bank of Taiwan gold), `AU9902` (First Bank gold)
+- Data range: {上線首日，merge 前填入} ~ now
+- Data update time: **Monday to Friday 17:30**. The actual update time is based on the API data.
+- Data source: Securities and Futures Bureau, Financial Supervisory Commission (Taipei Exchange), under the [Open Government Data License, version 1.0](https://data.gov.tw/en/license)
+
+??? note "Prices are in TWD per mace, and volume is in mace"
+    - All price columns (`close`, `max`, `min`, `average_price`, `bid_price`, `ask_price`) are in **TWD per mace (台錢)**, where 1 mace = 3.75 grams. Divide by 3.75 to get the price per gram
+    - `Trading_Volume` is in **mace**. Multiply by 3.75 to get grams
+
+    This differs from the unit used in [GoldPrice](https://finmind.github.io/en/tutor/Materials/) (international gold price), so convert before comparing.
+
+??? note "Closing price definition and days without trades"
+    - `close` is the **last traded price** of the day
+    - When there is no trade on the day, `close`, `max`, `min` and `average_price` are `0`. If you only need rows with trades, filter with `Trading_Volume > 0`
+    - The opening price and trading value are not provided in this dataset
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_gold_spot_price(
+            stock_id='AU9901',
+            start_date='{上線首日，merge 前填入}',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanGoldSpotPrice",
+            "data_id": "AU9901",
+            "start_date": "{上線首日，merge 前填入}",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to obtain the token
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanGoldSpotPrice",
+                data_id= "AU9901",
+                start_date= "{上線首日，merge 前填入}"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        {Illustrative rows from 2026-12-15 quotes; merge 前填入 actual API output after launch}
+
+        |    | date       | stock_id |   close |   max |   min |   average_price |   bid_price |   ask_price |   Trading_Volume |   Trading_turnover |
+        |---:|:-----------|:---------|--------:|------:|------:|----------------:|------------:|------------:|-----------------:|-------------------:|
+        |  0 | 2026-12-15 | AU9901   |   14754 | 14840 | 14619 |         14712.8 |       14754 |       14806 |              595 |                146 |
+    === "Schema"
+        ```
+        {
+            date: str, # date
+            stock_id: str, # gold spot code: AU9901 (Bank of Taiwan gold), AU9902 (First Bank gold)
+            close: float64, # closing price, the last traded price of the day (TWD per mace); 0 if no trade
+            max: float64, # highest price (TWD per mace); 0 if no trade
+            min: float64, # lowest price (TWD per mace); 0 if no trade
+            average_price: float64, # average traded price (TWD per mace); 0 if no trade
+            bid_price: float64, # last bid quote (TWD per mace)
+            ask_price: float64, # last ask quote (TWD per mace)
+            Trading_Volume: int64, # trading volume, in mace (1 mace = 3.75 g)
+            Trading_turnover: int64 # number of transactions
+        }
+        ```
+
+#### Fetch all data for a specific date at once (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_gold_spot_price(
+            start_date='{上線首日，merge 前填入}',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanGoldSpotPrice",
+            "start_date": "{上線首日，merge 前填入}",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to obtain the token
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanGoldSpotPrice",
+                start_date= "{上線首日，merge 前填入}"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        {Illustrative rows from 2026-12-15 quotes; merge 前填入 actual API output after launch}
+
+        |    | date       | stock_id |   close |   max |   min |   average_price |   bid_price |   ask_price |   Trading_Volume |   Trading_turnover |
+        |---:|:-----------|:---------|--------:|------:|------:|----------------:|------------:|------------:|-----------------:|-------------------:|
+        |  0 | 2026-12-15 | AU9901   |   14754 | 14840 | 14619 |         14712.8 |       14754 |       14806 |              595 |                146 |
+        |  1 | 2026-12-15 | AU9902   |   14814 | 14818 | 14635 |         14745.9 |       14756 |       14804 |              228 |                 24 |
+    === "Schema"
+        ```
+        {
+            date: str, # date
+            stock_id: str, # gold spot code: AU9901 (Bank of Taiwan gold), AU9902 (First Bank gold)
+            close: float64, # closing price, the last traded price of the day (TWD per mace); 0 if no trade
+            max: float64, # highest price (TWD per mace); 0 if no trade
+            min: float64, # lowest price (TWD per mace); 0 if no trade
+            average_price: float64, # average traded price (TWD per mace); 0 if no trade
+            bid_price: float64, # last bid quote (TWD per mace)
+            ask_price: float64, # last ask quote (TWD per mace)
+            Trading_Volume: int64, # trading volume, in mace (1 mace = 3.75 g)
+            Trading_turnover: int64 # number of transactions
+        }
         ```
