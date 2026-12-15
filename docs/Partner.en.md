@@ -45,7 +45,7 @@ Resellers must have their own website, app, software product, or course and offe
 |:---|:---|:---|
 | Built into your product | App, website, and software developers | Integrate FinMind data into your product and activate accounts for your users as part of your product experience |
 | Value-added platform | Investment tools and analytics platforms | Offer features such as screening, backtesting, or analysis on your platform, powered by FinMind data |
-| Course instructor | Instructors teaching investing, algorithmic trading, or data analysis | Pair FinMind data with your course and activate an account for each student to practice with in class and afterwards |
+| Course instructor | Instructors teaching investing, algorithmic trading, or data analysis | Pair FinMind data with your course and activate an account for each student to keep practicing after class |
 
 ## What You Get
 
