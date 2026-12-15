@@ -8,7 +8,7 @@ hide:
 
 Build your value-added service on FinMind data and earn when you activate plans for your users. FinMind provides the data and the admin console; you focus on your product and customers.
 
-[Email us about partnering](mailto:finmind.tw@gmail.com?subject=Reseller%20program%20inquiry&body=Hello%2C%20I%20would%20like%20to%20learn%20about%20the%20FinMind%20reseller%20program.%0A%0ACompany%20name%3A%20%0APartnership%20type%20%28built%20into%20your%20product%20/%20value-added%20platform%29%3A%20%0AYour%20website%2C%20app%2C%20or%20software%20product%20%28name%20or%20URL%29%3A%20%0AWho%20you%20serve%20and%20estimated%20number%20of%20users%3A%20%0AContact%20person%3A%20%0AContact%20details%3A%20){ .md-button .md-button--primary }
+[Email us about partnering](mailto:finmind.tw@gmail.com?subject=Reseller%20program%20inquiry&body=Hello%2C%20I%20would%20like%20to%20learn%20about%20the%20FinMind%20reseller%20program.%0A%0ACompany%20name%3A%20%0APartnership%20type%20%28built%20into%20your%20product%20/%20value-added%20platform%20/%20course%20instructor%29%3A%20%0AYour%20website%2C%20app%2C%20software%20product%2C%20or%20course%20%28name%20or%20URL%29%3A%20%0AWho%20you%20serve%20and%20estimated%20number%20of%20users%3A%20%0AContact%20person%3A%20%0AContact%20details%3A%20){ .md-button .md-button--primary }
 
 ## How You Earn
 
@@ -39,12 +39,13 @@ See [Commercial Use Q&A](CommercialUse.md) for what Sponsor Pro covers.
 
 ## Partnership Types
 
-Resellers must have their own website, app, or software product and offer FinMind data as part of it. Simply reselling FinMind accounts or plans is not accepted.
+Resellers must have their own website, app, software product, or course and offer FinMind data as part of it. Simply reselling FinMind accounts or plans is not accepted.
 
 | Type | Suited to | How it works |
 |:---|:---|:---|
 | Built into your product | App, website, and software developers | Integrate FinMind data into your product and activate accounts for your users as part of your product experience |
-| Value-added platform | Investment tools, analytics platforms, and investor education services | Offer features such as screening, backtesting, analysis, or teaching on your platform, powered by FinMind data |
+| Value-added platform | Investment tools and analytics platforms | Offer features such as screening, backtesting, or analysis on your platform, powered by FinMind data |
+| Course instructor | Instructors teaching investing, algorithmic trading, or data analysis | Pair FinMind data with your course and activate an account for each student to practice with in class and afterwards |
 
 ## What You Get
 
@@ -62,7 +63,7 @@ Resellers must have their own website, app, or software product and offer FinMin
 
 ## Reseller Requirements
 
-- Have your own website, app, or software product with a value-added service; do not simply resell FinMind accounts or plans.
+- Have your own website, app, software product, or course with a value-added service; do not simply resell FinMind accounts or plans.
 - Your users must agree to the FinMind [Terms of Use](PrivacyPolicy.md).
 - One account per user; accounts and tokens must not be shared.
 - Provide data only to that user. Do not display it publicly or redistribute it.
@@ -100,7 +101,7 @@ Resellers must have their own website, app, or software product and offer FinMin
     <div class="qa-a">
       <span class="qa-v qa-v--plan">No</span>
       <div class="qa-body">
-      <p>Resellers must have their own website, app, or software product, and offer FinMind data together with that product and a value-added service.</p>
+      <p>Resellers must have their own website, app, software product, or course, and offer FinMind data together with that product and a value-added service.</p>
       </div>
     </div>
   </div>
@@ -126,4 +127,4 @@ Resellers must have their own website, app, or software product and offer FinMin
 
 ## Contact Us
 
-Email [finmind.tw@gmail.com](mailto:finmind.tw@gmail.com?subject=Reseller%20program%20inquiry&body=Hello%2C%20I%20would%20like%20to%20learn%20about%20the%20FinMind%20reseller%20program.%0A%0ACompany%20name%3A%20%0APartnership%20type%20%28built%20into%20your%20product%20/%20value-added%20platform%29%3A%20%0AYour%20website%2C%20app%2C%20or%20software%20product%20%28name%20or%20URL%29%3A%20%0AWho%20you%20serve%20and%20estimated%20number%20of%20users%3A%20%0AContact%20person%3A%20%0AContact%20details%3A%20) with your company name, the partnership type you want, your website, app, or software product, who you serve and your estimated number of users, and a contact person. We will get back to you soon. See also the [program page](https://finmindtrade.com/analysis/#/Sponsor/partner) on our website (in Chinese).
+Email [finmind.tw@gmail.com](mailto:finmind.tw@gmail.com?subject=Reseller%20program%20inquiry&body=Hello%2C%20I%20would%20like%20to%20learn%20about%20the%20FinMind%20reseller%20program.%0A%0ACompany%20name%3A%20%0APartnership%20type%20%28built%20into%20your%20product%20/%20value-added%20platform%20/%20course%20instructor%29%3A%20%0AYour%20website%2C%20app%2C%20software%20product%2C%20or%20course%20%28name%20or%20URL%29%3A%20%0AWho%20you%20serve%20and%20estimated%20number%20of%20users%3A%20%0AContact%20person%3A%20%0AContact%20details%3A%20) with your company name, the partnership type you want, your website, app, software product, or course, who you serve and your estimated number of users, and a contact person. We will get back to you soon. See also the [program page](https://finmindtrade.com/analysis/#/Sponsor/partner) on our website (in Chinese).

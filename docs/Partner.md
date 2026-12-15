@@ -8,7 +8,7 @@ hide:
 
 在 FinMind 數據之上提供你的加值服務，為用戶開通就能分潤。FinMind 負責數據與管理後台，你專注經營產品與客戶。
 
-[寄信洽詢合作](mailto:finmind.tw@gmail.com?subject=%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%20FinMind%20%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%E3%80%82%0A%0A%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E6%83%B3%E7%94%B3%E8%AB%8B%E7%9A%84%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E7%94%A2%E5%93%81%E5%85%A7%E5%BB%BA%EF%BC%8F%E5%8A%A0%E5%80%BC%E5%B9%B3%E5%8F%B0%EF%BC%89%EF%BC%9A%0A%E4%BD%A0%E7%9A%84%E7%B6%B2%E7%AB%99%E3%80%81App%20%E6%88%96%E8%BB%9F%E9%AB%94%E7%94%A2%E5%93%81%EF%BC%88%E5%90%8D%E7%A8%B1%E6%88%96%E7%B6%B2%E5%9D%80%EF%BC%89%EF%BC%9A%0A%E6%9C%8D%E5%8B%99%E7%9A%84%E5%AE%A2%E7%BE%A4%E8%88%87%E9%A0%90%E4%BC%B0%E7%94%A8%E6%88%B6%E6%95%B8%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%9A){ .md-button .md-button--primary }
+[寄信洽詢合作](mailto:finmind.tw@gmail.com?subject=%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%20FinMind%20%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%E3%80%82%0A%0A%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E6%83%B3%E7%94%B3%E8%AB%8B%E7%9A%84%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E7%94%A2%E5%93%81%E5%85%A7%E5%BB%BA%EF%BC%8F%E5%8A%A0%E5%80%BC%E5%B9%B3%E5%8F%B0%EF%BC%8F%E8%AA%B2%E7%A8%8B%E8%AC%9B%E5%B8%AB%EF%BC%89%EF%BC%9A%0A%E4%BD%A0%E7%9A%84%E7%B6%B2%E7%AB%99%E3%80%81App%E3%80%81%E8%BB%9F%E9%AB%94%E7%94%A2%E5%93%81%E6%88%96%E8%AA%B2%E7%A8%8B%EF%BC%88%E5%90%8D%E7%A8%B1%E6%88%96%E7%B6%B2%E5%9D%80%EF%BC%89%EF%BC%9A%0A%E6%9C%8D%E5%8B%99%E7%9A%84%E5%AE%A2%E7%BE%A4%E8%88%87%E9%A0%90%E4%BC%B0%E7%94%A8%E6%88%B6%E6%95%B8%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%9A){ .md-button .md-button--primary }
 
 ## 分潤方式
 
@@ -39,12 +39,13 @@ Sponsor Pro 的使用範圍見[商業使用 Q&A](CommercialUse.md)。
 
 ## 合作類型
 
-經銷商須有自己的網站、App 或軟體產品，FinMind 數據搭配你的產品提供給用戶，不接受單純轉售 FinMind 帳號或方案。
+經銷商須有自己的網站、App、軟體產品或課程，FinMind 數據搭配你的產品提供給用戶，不接受單純轉售 FinMind 帳號或方案。
 
 | 類型 | 適合 | 合作方式 |
 |:---|:---|:---|
 | 產品內建 | App、網站與軟體開發者 | 把 FinMind 數據整合進你的產品，替用戶開通帳號，以你的產品體驗一起提供 |
-| 加值平台 | 投資工具、分析平台與投資教育服務 | 在你的平台上以 FinMind 數據提供選股、回測、分析或教學等加值功能 |
+| 加值平台 | 投資工具與分析平台 | 在你的平台上以 FinMind 數據提供選股、回測、分析等加值功能 |
+| 課程講師 | 投資理財、程式交易與數據分析課程的講師 | 把 FinMind 數據搭配你的課程，替每位學員開通自己的帳號，上課與課後都能實際操作 |
 
 ## 經銷商權益
 
@@ -62,7 +63,7 @@ Sponsor Pro 的使用範圍見[商業使用 Q&A](CommercialUse.md)。
 
 ## 經銷商須遵守
 
-- 須有自己的網站、App 或軟體產品並提供加值服務，不能單純轉售 FinMind 帳號或方案。
+- 須有自己的網站、App、軟體產品或課程並提供加值服務，不能單純轉售 FinMind 帳號或方案。
 - 你的用戶須同意 FinMind [服務條款](PrivacyPolicy.md)。
 - 一位用戶一個帳號，不能多人共用帳號或 token。
 - 資料只提供給該用戶本人，不公開呈現、不轉散布。
@@ -100,7 +101,7 @@ Sponsor Pro 的使用範圍見[商業使用 Q&A](CommercialUse.md)。
     <div class="qa-a">
       <span class="qa-v qa-v--plan">不行</span>
       <div class="qa-body">
-      <p>經銷商須有自己的網站、App 或軟體產品，FinMind 數據須搭配你的產品與加值服務提供給用戶。</p>
+      <p>經銷商須有自己的網站、App、軟體產品或課程，FinMind 數據須搭配你的產品與加值服務提供給用戶。</p>
       </div>
     </div>
   </div>
@@ -126,4 +127,4 @@ Sponsor Pro 的使用範圍見[商業使用 Q&A](CommercialUse.md)。
 
 ## 聯絡我們
 
-來信 [finmind.tw@gmail.com](mailto:finmind.tw@gmail.com?subject=%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%20FinMind%20%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%E3%80%82%0A%0A%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E6%83%B3%E7%94%B3%E8%AB%8B%E7%9A%84%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E7%94%A2%E5%93%81%E5%85%A7%E5%BB%BA%EF%BC%8F%E5%8A%A0%E5%80%BC%E5%B9%B3%E5%8F%B0%EF%BC%89%EF%BC%9A%0A%E4%BD%A0%E7%9A%84%E7%B6%B2%E7%AB%99%E3%80%81App%20%E6%88%96%E8%BB%9F%E9%AB%94%E7%94%A2%E5%93%81%EF%BC%88%E5%90%8D%E7%A8%B1%E6%88%96%E7%B6%B2%E5%9D%80%EF%BC%89%EF%BC%9A%0A%E6%9C%8D%E5%8B%99%E7%9A%84%E5%AE%A2%E7%BE%A4%E8%88%87%E9%A0%90%E4%BC%B0%E7%94%A8%E6%88%B6%E6%95%B8%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%9A)，告訴我們公司名稱、想申請的合作類型、你的網站／App 或軟體產品、服務的客群與預估用戶數、聯絡人，我們會盡快與你聯繫。官網介紹頁見[經銷商合作方案](https://finmindtrade.com/analysis/#/Sponsor/partner)。
+來信 [finmind.tw@gmail.com](mailto:finmind.tw@gmail.com?subject=%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%20FinMind%20%E7%B6%93%E9%8A%B7%E5%95%86%E5%90%88%E4%BD%9C%E6%96%B9%E6%A1%88%E3%80%82%0A%0A%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E6%83%B3%E7%94%B3%E8%AB%8B%E7%9A%84%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E7%94%A2%E5%93%81%E5%85%A7%E5%BB%BA%EF%BC%8F%E5%8A%A0%E5%80%BC%E5%B9%B3%E5%8F%B0%EF%BC%8F%E8%AA%B2%E7%A8%8B%E8%AC%9B%E5%B8%AB%EF%BC%89%EF%BC%9A%0A%E4%BD%A0%E7%9A%84%E7%B6%B2%E7%AB%99%E3%80%81App%E3%80%81%E8%BB%9F%E9%AB%94%E7%94%A2%E5%93%81%E6%88%96%E8%AA%B2%E7%A8%8B%EF%BC%88%E5%90%8D%E7%A8%B1%E6%88%96%E7%B6%B2%E5%9D%80%EF%BC%89%EF%BC%9A%0A%E6%9C%8D%E5%8B%99%E7%9A%84%E5%AE%A2%E7%BE%A4%E8%88%87%E9%A0%90%E4%BC%B0%E7%94%A8%E6%88%B6%E6%95%B8%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%9A)，告訴我們公司名稱、想申請的合作類型、你的產品或課程、服務的客群與預估用戶數、聯絡人，我們會盡快與你聯繫。官網介紹頁見[經銷商合作方案](https://finmindtrade.com/analysis/#/Sponsor/partner)。
