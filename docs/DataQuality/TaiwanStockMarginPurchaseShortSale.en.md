@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--under_review">Under review</span> |
+| Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
 | Check date | 2026-12-17 |
 | Data type | Daily (trading days) |
 | Data period | 2001-01-05 to 2026-12-16 |
@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--under_review">Under review</span> | Margin balances on 2004-10-19 and 2019-02-11 are being checked against the adjacent trading days; this report will be updated afterwards. |
+| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 169,086 rows checked, consistent with the coverage notes below |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-- Margin balances on 2004-10-19 and 2019-02-11 are being checked against the adjacent trading days; this report will be updated afterwards.
+- On 2019-02-11 (the first trading day after a long holiday) and 2004-10-19, the previous-day balance of some stocks differs from the prior trading day's closing balance. Listed and OTC stocks on 2019-02-11 and listed stocks on 2004-10-19 were checked stock by stock and match official public data. (Verified on 2026-12-17)
 
 ## Data maintenance log
 

@@ -2,7 +2,7 @@
  "schema": 1,
  "edition": "2026-12",
  "run_date": "2026-12-17",
- "generated_at": "2026-12-16T23:40:57Z",
+ "generated_at": "2026-12-16T23:43:00Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -747,7 +747,7 @@
   {
    "dataset": "TaiwanStock10Year",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -756,7 +756,7 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -1566,7 +1566,7 @@
   {
    "dataset": "TaiwanStockMarginPurchaseShortSale",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "validated_notes",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1575,7 +1575,7 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "under_review",
+    "D8": "note",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -2133,7 +2133,7 @@
   {
    "dataset": "TaiwanTotalExchangeMarginMaintenance",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -2142,7 +2142,7 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,

@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--ok">Validated</span> |
+| Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
 | Check date | 2026-12-16 |
 | Data type | Daily (trading days) |
 | Data period | 2011-01-24 to 2026-12-15 |
@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 105,896 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Data for a few stocks in 2011-2024 and on individual dates in 2026-06 to 2026-07 is being updated; this report will be updated when done. |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-No coverage notes for this dataset in this edition.
+- Data for a few stocks in 2011-2024 and on individual dates in 2026-06 to 2026-07 is being updated; this report will be updated when done.
 
 ## Data maintenance log
 
