@@ -89,20 +89,31 @@
   .md-typeset .dq-pillars { grid-template-columns: 1fr; }
 }
 
-/* 總覽表：Dataset ＋ 5 項主要指標共 6 欄；桌機收窄間距並讓長 dataset 名稱斷行，手機再縮小字級 */
+/* 總覽表：Dataset（含整體結果）＋ 5 項主要指標共 6 欄；桌機收窄間距並讓長 dataset 名稱斷行，
+   手機改成一列一卡、兩欄排列，不需橫向捲動 */
 .md-typeset .dq-table table:not([class]) { font-size: 0.64rem; }
 .md-typeset .dq-table table:not([class]) th,
-.md-typeset .dq-table table:not([class]) td { padding: 0.65em 0.5em; }
-.md-typeset .dq-table td:first-child { overflow-wrap: anywhere; min-width: 9em; }
-.md-typeset .dq-table th:not(:first-child) { white-space: nowrap; }
-.md-typeset .dq-table .dq-pill { padding: 0.05em 0.5em; }
+.md-typeset .dq-table table:not([class]) td { padding: 0.65em 0.35em; }
+.md-typeset .dq-table table:not([class]) th { min-width: 0; word-break: keep-all; }
+.md-typeset .dq-table td:first-child { overflow-wrap: anywhere; min-width: 8em; }
+.md-typeset .dq-table .dq-pill { padding: 0.05em 0.45em; font-size: 0.6rem; }
+.md-typeset .dq-table .dq-overall { display: block; margin-top: 0.3em; }
+.md-typeset .dq-table .dq-k { display: none; }
 @media screen and (max-width: 44.9375em) {
-  .md-typeset .dq-table table:not([class]) { font-size: 0.58rem; }
-  .md-typeset .dq-table table:not([class]) th,
-  .md-typeset .dq-table table:not([class]) td { padding: 0.5em 0.35em; }
-  .md-typeset .dq-table th:not(:first-child) { white-space: normal; }
-  .md-typeset .dq-table td:first-child { word-break: break-all; min-width: 7em; }
-  .md-typeset .dq-table .dq-pill { padding: 0.05em 0.4em; }
+  .md-typeset .dq-table .md-typeset__table { display: block; }
+  .md-typeset .dq-table table:not([class]),
+  .md-typeset .dq-table table:not([class]) tbody { display: block; }
+  .md-typeset .dq-table table:not([class]) thead { display: none; }
+  .md-typeset .dq-table table:not([class]) tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.5em 0.4em;
+    border-top: 0.05rem solid var(--dq-line);
+  }
+  .md-typeset .dq-table table:not([class]) tr:first-child { border-top: 0; }
+  .md-typeset .dq-table table:not([class]) td { padding: 0.25em 0.5em; border: 0; }
+  .md-typeset .dq-table td:first-child { grid-column: 1 / -1; min-width: 0; font-size: 0.7rem; }
+  .md-typeset .dq-table .dq-k { display: block; color: var(--dq-mute); font-size: 0.6rem; }
 }
 
 /* 資料集報告標題是很長的英文 dataset 名稱，手機上允許斷行避免撐出橫向捲動 */
