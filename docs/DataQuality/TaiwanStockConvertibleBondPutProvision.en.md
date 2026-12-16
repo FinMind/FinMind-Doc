@@ -5,19 +5,19 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-16 |
 | Data type | Event-based |
-| Data period | 2011-06-22 to 2026-12-01 |
+| Data period | 2011-06-22 to 2026-12-13 |
 | Scope of this run | 36 queries, 984 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-12-01 |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-12-13 |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 3 months up to the previous month; same period 5 and 10 years earlier — compared row by row with official public data: 73 of 73 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 3 months up to the previous month; same period 5 and 10 years earlier — compared row by row with official public data: 73 of 73 match (100.00%); compared on 2026-12-03 |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockConvertibleBondPutProvision&start_date=2026-12-01&end_date=2026-12-01
+dataset=TaiwanStockConvertibleBondPutProvision&start_date=2026-12-13&end_date=2026-12-13
 ```
 
 ---

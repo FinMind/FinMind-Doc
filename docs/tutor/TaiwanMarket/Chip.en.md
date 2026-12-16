@@ -3079,6 +3079,9 @@ In Taiwan stock chip data, we have 29 datasets as follows:
 - Data covers listed (TWSE), OTC, and emerging stocks.
 - Data update time **Monday to Saturday 20:00~23:00**, the actual update time is based on the API data.
 
+??? note "Disposition end date and unscheduled market closures"
+    The disposition end date `period_end` is the date in the original announcement. When the market closes unexpectedly during the disposition period, the actual end date is extended according to the announcement's rules, and this field keeps the originally announced date.
+
 !!! example
     === "Package"
         ```python
