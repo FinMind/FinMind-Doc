@@ -4,20 +4,20 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-12-03 |
+| Result | <span class="dq-pill dq-pill--ok">Validated</span> |
+| Check date | 2026-12-16 |
 | Data type | Daily (trading days) |
-| Data period | 2011-05-03 to 2026-12-01 |
-| Scope of this run | 121 queries, 5,209 rows checked |
+| Data period | 2011-05-03 to 2026-12-15 |
+| Scope of this run | 121 queries, 4,889 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-01, updated on the publication schedule |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 61 trading days sampled, 61 with data (100.0%) |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-15, in sync with the most recent trading day |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 62 trading days sampled, 62 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 14 Saturday make-up trading days checked, 14 with data (100.0%) |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled last 3 trading days of the previous month; last trading day of the same month 5 and 10 years earlier — compared row by row with official public data: 377 of 377 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled last 3 trading days of the previous month; last trading day of the same month 5 and 10 years earlier — compared row by row with official public data: 377 of 377 match (100.00%); compared on 2026-12-03 |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -25,13 +25,13 @@
 | Check | Result | Details |
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
-| Field format consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 5,209 rows checked, all rules passed |
+| Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 4,889 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-- The lowest and highest premiums follow the officially published figures: most have 1-2 decimal places and only a few trades have 3-4 decimal places; the number of such trades varies from year to year, so the decimal-place distribution of the lowest and highest premiums differs across years.
+No coverage notes for this dataset in this edition.
 
 ## Data maintenance log
 
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanAssetSwapOptionDaily&start_date=2026-12-01&end_date=2026-12-01
+dataset=TaiwanAssetSwapOptionDaily&start_date=2026-12-15&end_date=2026-12-15
 ```
 
 ---

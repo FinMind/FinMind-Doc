@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "edition": "2026-12",
- "run_date": "2026-12-03",
- "generated_at": "2026-12-03T13:29:17Z",
+ "run_date": "2026-12-17",
+ "generated_at": "2026-12-16T22:47:40Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -48,8 +48,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1990-01-02",
-   "last_date": "2026-11-24",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-08",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "EuropeStockInfo",
@@ -70,7 +70,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "2019-01-14",
    "last_date": "2019-01-14",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "EuropeStockPrice",
@@ -90,8 +90,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1998-07-20",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "GoldPrice",
@@ -111,8 +111,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2000-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "GovernmentBondsYield",
@@ -132,8 +132,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1990-01-02",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-14",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "InterestRate",
@@ -153,8 +153,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1990-07-13",
-   "last_date": "2026-09-17",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-10",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "JapanStockInfo",
@@ -175,7 +175,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "2019-01-14",
    "last_date": "2019-01-14",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "JapanStockPrice",
@@ -195,8 +195,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1999-05-06",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanAssetSwapFixedIncomeDaily",
@@ -216,13 +216,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-05-03",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanAssetSwapOptionDaily",
    "group": "cb",
-   "overall": "validated_notes",
+   "overall": "validated",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -230,15 +230,15 @@
     "OFF": "pass",
     "XCHK": "planned",
     "D6": "pass",
-    "D5": "note",
+    "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-05-03",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanBusinessIndicator",
@@ -259,7 +259,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "1990-01-01",
    "last_date": "2026-10-01",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanDailyShortSaleBalances",
@@ -279,8 +279,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-07-01",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanExchangeRate",
@@ -300,8 +300,8 @@
    "official_match_rate": 0.998839,
    "cross_dataset_match_rate": null,
    "first_date": "2006-01-02",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFutOptDailyInfo",
@@ -322,7 +322,7 @@
    "cross_dataset_match_rate": null,
    "first_date": null,
    "last_date": null,
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFutOptTickInfo",
@@ -341,30 +341,30 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2026-12-03",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "first_date": "2026-12-16",
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesDaily",
    "group": "derivative",
-   "overall": "validated_notes",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "under_review",
     "D6": "pass",
     "D5": "note",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.997207,
    "first_date": "1999-01-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesDealerTradingVolumeDaily",
@@ -384,8 +384,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2021-04-01",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesFinalSettlementPrice",
@@ -405,8 +405,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1998-09-17",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesInstitutionalInvestors",
@@ -426,8 +426,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2018-06-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesInstitutionalInvestorsAfterHours",
@@ -447,29 +447,29 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2021-10-12",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesKBar",
    "group": "derivative",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "in_progress",
     "D6": "pass",
-    "D5": "pass",
+    "D5": "note",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.998646,
    "first_date": "2011-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesOpenInterestLargeTraders",
@@ -489,8 +489,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2007-01-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesSpreadTick",
@@ -510,16 +510,16 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2026-04-27",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesSpreadTrading",
    "group": "derivative",
-   "overall": "validated_notes",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
-    "D2cal": "pass",
+    "D2cal": "under_review",
     "D2sat": "note",
     "OFF": "pass",
     "XCHK": "planned",
@@ -530,30 +530,30 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2007-10-08",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "first_date": "2007-11-30",
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanFuturesTick",
    "group": "derivative",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "in_progress",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.998217,
    "first_date": "2011-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanOptionDaily",
@@ -573,8 +573,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2001-12-24",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanOptionDealerTradingVolumeDaily",
@@ -594,8 +594,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2021-04-01",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanOptionFinalSettlementPrice",
@@ -615,8 +615,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2002-01-17",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanOptionInstitutionalInvestors",
@@ -636,8 +636,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2018-06-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanOptionInstitutionalInvestorsAfterHours",
@@ -657,8 +657,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2021-10-12",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanOptionOpenInterestLargeTraders",
@@ -678,29 +678,29 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2007-01-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanOptionTick",
    "group": "derivative",
-   "overall": "validated_notes",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "under_review",
     "D6": "pass",
     "D5": "note",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.997616,
    "first_date": "2011-01-03",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanOptionVix",
@@ -720,8 +720,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2026-03-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanSecuritiesTraderInfo",
@@ -742,7 +742,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "1961-12-08",
    "last_date": "2026-11-11",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStock10Year",
@@ -762,8 +762,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-01-24",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockActiveETFHolding",
@@ -783,8 +783,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2025-05-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockActiveETFHoldingChange",
@@ -803,9 +803,9 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
-   "first_date": "2025-05-13",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "first_date": "2025-05-26",
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockActiveETFInfo",
@@ -824,9 +824,9 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2026-12-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "first_date": "2026-12-16",
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockAfterHoursFixedPriceTrading",
@@ -846,13 +846,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2004-12-24",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockBalanceSheet",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -861,14 +861,14 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2011-12-31",
    "last_date": "2026-09-30",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockBlockTrade",
@@ -887,9 +887,9 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2007-11-07",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "first_date": "2007-05-25",
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockBlockTradingDailyReport",
@@ -909,29 +909,29 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2026-04-28",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockBrokerDailyConcentration",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "na",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "in_progress",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.981818,
    "first_date": "2021-06-28",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockCapitalReductionReferencePrice",
@@ -951,8 +951,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-01-25",
-   "last_date": "2026-11-30",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-14",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockCashFlowsStatement",
@@ -973,7 +973,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "2008-03-31",
    "last_date": "2026-09-30",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockConvertibleBondDaily",
@@ -993,13 +993,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2007-01-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockConvertibleBondDailyOverview",
    "group": "cb",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1007,15 +1007,15 @@
     "OFF": "pass",
     "XCHK": "planned",
     "D6": "pass",
-    "D5": "pass",
-    "D8": "pass",
+    "D5": "note",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2010-01-04",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockConvertibleBondInfo",
@@ -1035,8 +1035,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-03-02",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-12",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockConvertibleBondInstitutionalInvestors",
@@ -1056,8 +1056,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2009-04-01",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockConvertibleBondMonthlyAnalysis",
@@ -1077,8 +1077,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2026-05-01",
-   "last_date": "2026-10-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-11-01",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockConvertibleBondPutProvision",
@@ -1098,8 +1098,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-06-22",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-13",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDayTrading",
@@ -1119,8 +1119,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2014-01-06",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDayTradingBorrowingFeeRate",
@@ -1139,9 +1139,9 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2015-09-24",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "first_date": "2015-06-01",
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDayTradingSuspension",
@@ -1161,8 +1161,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2014-06-24",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDelisting",
@@ -1183,7 +1183,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "1995-09-23",
    "last_date": "2026-11-18",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDirectorShareholding",
@@ -1203,8 +1203,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2013-01-31",
-   "last_date": "2026-10-31",
-   "run_date": "2026-12-03"
+   "last_date": "2026-11-30",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDispositionSecuritiesPeriod",
@@ -1224,29 +1224,29 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2001-01-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDividend",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "na",
     "D2sat": "na",
-    "OFF": "pass",
+    "OFF": "under_review",
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "na"
    },
-   "official_match_rate": 1.0,
+   "official_match_rate": 0.974576,
    "cross_dataset_match_rate": null,
    "first_date": "2005-05-27",
-   "last_date": "2026-09-22",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockDividendResult",
@@ -1265,9 +1265,9 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
-   "first_date": "2003-07-07",
-   "last_date": "2026-09-16",
-   "run_date": "2026-12-03"
+   "first_date": "2003-06-20",
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockEvery5SecondsIndex",
@@ -1287,13 +1287,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-16"
   },
   {
    "dataset": "TaiwanStockFinancialStatements",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1302,40 +1302,40 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "note",
-    "D8": "pass",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "1990-03-31",
    "last_date": "2026-09-30",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockGovernmentBankBuySell",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "na",
-    "OFF": "pass",
+    "OFF": "under_review",
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
-   "official_match_rate": 1.0,
+   "official_match_rate": 0.993443,
    "cross_dataset_match_rate": null,
    "first_date": "2021-06-30",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockHoldingSharesPer",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1345,13 +1345,13 @@
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
-    "D3": "pass"
+    "D3": "in_progress"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2010-01-29",
-   "last_date": "2026-11-27",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-11",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockIndustryChain",
@@ -1371,8 +1371,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2025-03-30",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-13",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockIndustryChainMoneyFlow",
@@ -1392,8 +1392,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1999-01-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockInfo",
@@ -1413,8 +1413,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2020-06-03",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockInfoWithWarrant",
@@ -1434,8 +1434,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2021-01-04",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockInfoWithWarrantSummary",
@@ -1455,13 +1455,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "note",
@@ -1471,13 +1471,13 @@
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
-    "D3": "pass"
+    "D3": "in_progress"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2005-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockInstitutionalInvestorsBuySellWide",
@@ -1497,34 +1497,34 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2005-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockKBar",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
-    "D2cal": "pass",
-    "D2sat": "note",
+    "D2cal": "in_progress",
+    "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "in_progress",
     "D6": "pass",
-    "D5": "pass",
+    "D5": "under_review",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.9969,
    "first_date": "2018-12-07",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockLoanCollateralBalance",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1534,13 +1534,13 @@
     "D6": "pass",
     "D5": "pass",
     "D8": "note",
-    "D3": "pass"
+    "D3": "in_progress"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2006-10-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMarginMaintenance",
@@ -1560,8 +1560,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2001-01-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMarginPurchaseShortSale",
@@ -1581,8 +1581,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2001-01-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMarginShortSaleSuspension",
@@ -1602,13 +1602,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2015-01-20",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-17",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMarketValue",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1618,13 +1618,13 @@
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
-    "D3": "pass"
+    "D3": "in_progress"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2004-02-12",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMarketValueWeight",
@@ -1644,13 +1644,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2026-04-27",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMonthPrice",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1659,14 +1659,14 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "note",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "1999-12-01",
    "last_date": "2026-11-01",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockMonthRevenue",
@@ -1687,15 +1687,15 @@
    "cross_dataset_match_rate": null,
    "first_date": "2002-02-01",
    "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockPER",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "validated",
    "checks": {
     "D9": "pass",
-    "D2cal": "note",
+    "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
     "XCHK": "planned",
@@ -1707,8 +1707,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-09-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockParValueChange",
@@ -1729,12 +1729,12 @@
    "cross_dataset_match_rate": null,
    "first_date": "2019-09-09",
    "last_date": "2026-09-07",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockPrice",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1743,19 +1743,19 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "note",
-    "D3": "pass"
+    "D8": "in_progress",
+    "D3": "in_progress"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "1999-01-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockPriceAdj",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1764,14 +1764,14 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "note",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "1999-01-05",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockPriceLimit",
@@ -1791,29 +1791,29 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2000-01-04",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockPriceTick",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
-    "D2cal": "pass",
+    "D2cal": "in_progress",
     "D2sat": "note",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "in_progress",
     "D6": "pass",
-    "D5": "pass",
+    "D5": "under_review",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.996942,
    "first_date": "2018-12-07",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockSecuritiesLending",
@@ -1826,20 +1826,20 @@
     "OFF": "pass",
     "XCHK": "planned",
     "D6": "pass",
-    "D5": "pass",
+    "D5": "note",
     "D8": "note",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2003-12-18",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "first_date": "2004-01-07",
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockShareholding",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1848,14 +1848,14 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "under_review",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2004-02-12",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockSplitPrice",
@@ -1875,8 +1875,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2019-09-09",
-   "last_date": "2026-11-17",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-08",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockStatisticsOfOrderBookAndTrade",
@@ -1896,8 +1896,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockSuspended",
@@ -1917,8 +1917,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2011-09-29",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTotalInstitutionalInvestors",
@@ -1938,8 +1938,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2004-04-07",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTotalInstitutionalInvestorsTPEx",
@@ -1959,8 +1959,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2007-01-02",
-   "last_date": "2026-12-11",
-   "run_date": "2026-12-12"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTotalMarginPurchaseShortSale",
@@ -1980,13 +1980,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2001-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTotalMarginPurchaseShortSaleTPEx",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "validated",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1995,14 +1995,14 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "note",
+    "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2003-08-01",
-   "last_date": "2026-12-11",
-   "run_date": "2026-12-12"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTotalReturnIndex",
@@ -2022,50 +2022,50 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2003-01-02",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTradingDailyReport",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
-    "D2cal": "pass",
+    "D2cal": "in_progress",
     "D2sat": "na",
-    "OFF": "pass",
+    "OFF": "in_progress",
     "XCHK": "planned",
     "D6": "pass",
-    "D5": "pass",
+    "D5": "note",
     "D8": "pass",
     "D3": "pass"
    },
-   "official_match_rate": 1.0,
+   "official_match_rate": 0.916667,
    "cross_dataset_match_rate": null,
    "first_date": "2021-06-28",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTradingDailyReportSecIdAgg",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "na",
     "OFF": "pass",
-    "XCHK": "pass",
+    "XCHK": "under_review",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 1.0,
+   "cross_dataset_match_rate": 0.917012,
    "first_date": "2021-06-30",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockTradingDate",
@@ -2085,8 +2085,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1999-01-05",
-   "last_date": "2026-12-03",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-17",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockWarrantTradingDailyReport",
@@ -2106,13 +2106,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2023-06-21",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanStockWeekPrice",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -2121,14 +2121,14 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "note",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "1999-12-20",
-   "last_date": "2026-11-23",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-07",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanTotalExchangeMarginMaintenance",
@@ -2148,8 +2148,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2002-11-26",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "TaiwanVariousIndicators5Seconds",
@@ -2169,8 +2169,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-01-03",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "UKStockInfo",
@@ -2191,7 +2191,7 @@
    "cross_dataset_match_rate": null,
    "first_date": "2019-01-31",
    "last_date": "2019-01-31",
-   "run_date": "2026-12-03"
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "UKStockPrice",
@@ -2211,8 +2211,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1990-01-01",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "USStockInfo",
@@ -2232,13 +2232,13 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2019-01-01",
-   "last_date": "2026-12-02",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-16",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "USStockPrice",
    "group": "intl",
-   "overall": "validated_notes",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -2247,22 +2247,22 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "note",
-    "D8": "note",
+    "D8": "under_review",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "1990-01-02",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-17"
   },
   {
    "dataset": "USStockPriceMinute",
    "group": "intl",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
-    "D2cal": "pass",
+    "D2cal": "under_review",
     "D2sat": "na",
     "OFF": "pass",
     "XCHK": "planned",
@@ -2273,9 +2273,9 @@
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
-   "first_date": "2022-05-05",
-   "last_date": "2026-12-01",
-   "run_date": "2026-12-03"
+   "first_date": "2022-05-25",
+   "last_date": "2026-12-15",
+   "run_date": "2026-12-17"
   }
  ]
 }

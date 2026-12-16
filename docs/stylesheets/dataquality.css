@@ -6,6 +6,8 @@
   --dq-ok-bg: #e8f4ee;
   --dq-note: #2f4f8f;
   --dq-note-bg: #ebf0f9;
+  --dq-hold: #8a5a00;
+  --dq-hold-bg: #fdf3e1;
   --dq-mute: #6b7488;
   --dq-mute-bg: #f1f3f6;
 }
@@ -16,6 +18,8 @@
   --dq-ok-bg: rgba(28, 122, 74, 0.22);
   --dq-note: #a9bdf0;
   --dq-note-bg: rgba(47, 79, 143, 0.3);
+  --dq-hold: #eec27a;
+  --dq-hold-bg: rgba(138, 90, 0, 0.3);
   --dq-mute: #a3abbd;
   --dq-mute-bg: rgba(255, 255, 255, 0.06);
 }
@@ -32,7 +36,10 @@
 .md-typeset .dq-pill--pass { color: var(--dq-ok); background: var(--dq-ok-bg); }
 .md-typeset .dq-pill--ok::before { content: "\2713\00a0"; }
 .md-typeset .dq-pill--note { color: var(--dq-note); background: var(--dq-note-bg); }
+.md-typeset .dq-pill--in_progress,
+.md-typeset .dq-pill--under_review { color: var(--dq-hold); background: var(--dq-hold-bg); }
 .md-typeset .dq-pill--na,
+.md-typeset .dq-pill--not_compared,
 .md-typeset .dq-pill--planned { color: var(--dq-mute); background: var(--dq-mute-bg); font-weight: 600; }
 
 .md-typeset .dq-stats {

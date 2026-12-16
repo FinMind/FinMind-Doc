@@ -4,11 +4,11 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-12-03 |
+| Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
+| Check date | 2026-12-17 |
 | Data type | Weekly / monthly / quarterly |
 | Data period | 1990-03-31 to 2026-09-30 |
-| Scope of this run | 62 queries, 1,092,250 rows checked |
+| Scope of this run | 62 queries, 1,058,286 rows checked |
 
 ## Key indicators
 
@@ -17,8 +17,8 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest period 2026-09-30, updated on the publication schedule |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 44 periods sampled, 44 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026 Q3; 2021/2016 Q1 — compared row by row with official public data: 49518 of 49518 match (100.00%) |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 18,652 of 18,652 match (100.00%): Income-statement identities 18,652/18,652 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026 Q3; 2021/2016 Q1 — compared row by row with official public data: 49518 of 49518 match (100.00%); compared on 2026-12-03 |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 18,623 of 18,623 match (100.00%): Income-statement identities 18,623/18,623 |
 
 ## Additional checks
 
@@ -26,12 +26,13 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 1,092,250 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Data for a few periods is being updated from official public data; this report will be updated when done. |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-- The income statement summaries for 1990-1995 do not report earnings per share, so those years contain only whole-number amounts in dollars and the value column has fewer decimal places than from 1996 onward (when EPS is included).
+- Data for a few periods is being updated from official public data; this report will be updated when done.
+- The income statement summaries for 1990-1995 do not report earnings per share, so those years contain only whole-number amounts in dollars and the value column has fewer decimal places than from 1996 onward (when EPS is included). (Verified on 2026-11-14)
 
 ## Data maintenance log
 

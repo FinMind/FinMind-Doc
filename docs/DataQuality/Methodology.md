@@ -48,6 +48,9 @@ FinMind 的資料來自官方公開揭露管道。為了確保您拿到的每一
 | <span class="dq-pill dq-pill--ok">已驗證</span> | 該資料集本期所有適用項目皆通過。 |
 | <span class="dq-pill dq-pill--pass">通過</span> | 該項目本期檢測通過。 |
 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢測結果反映的是資料本身的特性（例如官方來源開始提供的日期、市場交易制度），報告中附有說明。 |
+| <span class="dq-pill dq-pill--in_progress">資料補上中</span> | 該項目的部分資料正在補上，不計入通過。 |
+| <span class="dq-pill dq-pill--under_review">資料確認中</span> | 該項目已比對，結果還在確認，不計入通過；確認後更新報告。 |
+| <span class="dq-pill dq-pill--not_compared">本輪未比對</span> | 該項目本期沒有進行比對，不計入通過；下次更新時納入。 |
 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用該項目。 |
 | <span class="dq-pill dq-pill--planned">規劃中</span> | 該資料集將於後續納入此項目（目前用於跨資料集一致性）。 |
 
