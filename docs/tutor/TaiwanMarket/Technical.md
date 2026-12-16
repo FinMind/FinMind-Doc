@@ -3128,6 +3128,7 @@
         # api.login_by_token(api_token='token')
         df = api.taiwan_gold_spot_price(
             start_date='{上線首日，merge 前填入}',
+            end_date='{上線首日，merge 前填入}',
         )
         ```
     === "Python-request"
@@ -3140,6 +3141,7 @@
         parameter = {
             "dataset": "TaiwanGoldSpotPrice",
             "start_date": "{上線首日，merge 前填入}",
+            "end_date": "{上線首日，merge 前填入}",
         }
         resp = requests.get(url, headers=headers, params=parameter)
         data = resp.json()
@@ -3158,7 +3160,8 @@
             url = url,
             query = list(
                 dataset="TaiwanGoldSpotPrice",
-                start_date= "{上線首日，merge 前填入}"
+                start_date= "{上線首日，merge 前填入}",
+                end_date= "{上線首日，merge 前填入}"
             ),
             add_headers(Authorization = paste("Bearer", token))
         )
