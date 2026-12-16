@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--under_review">Under review</span> |
+| Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
 | Check date | 2026-12-17 |
 | Data type | Daily (trading days) |
 | Data period | 2021-06-30 to 2026-12-16 |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-16, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 27 trading days sampled, 27 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--under_review">Under review</span> | Shares bought for 6757 on 2021-11-15 are under review; this report will be updated afterwards. |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Shares bought and sold for a few stocks on individual dates are being completed; this report will be updated when done. |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -31,7 +31,7 @@
 
 ## Coverage notes
 
-- Shares bought for 6757 on 2021-11-15 are under review; this report will be updated afterwards.
+- Shares bought and sold for a few stocks on individual dates are being completed; this report will be updated when done.
 
 ## Data maintenance log
 

@@ -2,7 +2,7 @@
  "schema": 1,
  "edition": "2026-12",
  "run_date": "2026-12-17",
- "generated_at": "2026-12-16T22:47:40Z",
+ "generated_at": "2026-12-16T23:25:25Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -1314,12 +1314,12 @@
   {
    "dataset": "TaiwanStockGovernmentBankBuySell",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "na",
-    "OFF": "under_review",
+    "OFF": "in_progress",
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
@@ -1377,7 +1377,7 @@
   {
    "dataset": "TaiwanStockIndustryChainMoneyFlow",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1386,7 +1386,7 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -1482,7 +1482,7 @@
   {
    "dataset": "TaiwanStockInstitutionalInvestorsBuySellWide",
    "group": "stock",
-   "overall": "validated_notes",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "note",
@@ -1492,7 +1492,7 @@
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
-    "D3": "pass"
+    "D3": "in_progress"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
@@ -1545,7 +1545,7 @@
   {
    "dataset": "TaiwanStockMarginMaintenance",
    "group": "stock",
-   "overall": "validated",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1554,7 +1554,7 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "in_progress",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -1566,7 +1566,7 @@
   {
    "dataset": "TaiwanStockMarginPurchaseShortSale",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1575,7 +1575,7 @@
     "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "under_review",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -1692,7 +1692,7 @@
   {
    "dataset": "TaiwanStockPER",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1701,7 +1701,7 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "under_review",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -1776,7 +1776,7 @@
   {
    "dataset": "TaiwanStockPriceLimit",
    "group": "stock",
-   "overall": "validated",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1785,7 +1785,7 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "pass",
+    "D8": "under_review",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
@@ -2049,20 +2049,20 @@
   {
    "dataset": "TaiwanStockTradingDailyReportSecIdAgg",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "in_progress",
    "checks": {
     "D9": "pass",
-    "D2cal": "pass",
+    "D2cal": "in_progress",
     "D2sat": "na",
     "OFF": "pass",
-    "XCHK": "under_review",
+    "XCHK": "pass",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 0.917012,
+   "cross_dataset_match_rate": 1.0,
    "first_date": "2021-06-30",
    "last_date": "2026-12-16",
    "run_date": "2026-12-17"

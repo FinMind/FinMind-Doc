@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--ok">Validated</span> |
+| Result | <span class="dq-pill dq-pill--under_review">Under review</span> |
 | Check date | 2026-12-17 |
 | Data type | Daily (trading days) |
 | Data period | 2001-01-05 to 2026-12-16 |
@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 169,086 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--under_review">Under review</span> | Margin balances on 2004-10-19 and 2019-02-11 are being checked against the adjacent trading days; this report will be updated afterwards. |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-No coverage notes for this dataset in this edition.
+- Margin balances on 2004-10-19 and 2019-02-11 are being checked against the adjacent trading days; this report will be updated afterwards.
 
 ## Data maintenance log
 

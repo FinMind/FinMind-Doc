@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
+| Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
 | Check date | 2026-12-17 |
 | Data type | Daily (trading days) |
 | Data period | 2005-01-03 to 2026-12-16 |
@@ -27,10 +27,11 @@
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
 | Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 1,079,193 rows checked, all rules passed |
-| Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
+| Day-level content uniqueness | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Data for a few dates is being updated from official public data; this report will be updated when done. |
 
 ## Coverage notes
 
+- Data for a few dates is being updated from official public data; this report will be updated when done.
 - Before 2012-05-02 only OTC data is available and only stocks with institutional trades that day are listed; Saturday make-up trading days are thin, so fewer rows are expected. (Verified on 2026-11-12)
 - On 2026-11-24 the official institutional trading report lists far fewer warrants with institutional trades than on adjacent trading days (about 6,400 listed warrants vs. about 10,700 on adjacent days; OTC likewise), so the day has fewer rows, consistent with the official data. (Verified on 2026-12-02)
 

@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--under_review">Under review</span> |
+| Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
 | Check date | 2026-12-17 |
 | Data type | Tick / minute |
 | Data period | 2021-06-30 to 2026-12-16 |
@@ -15,10 +15,10 @@
 | Check | Result | Details |
 |---|---|---|
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-16, in sync with the most recent trading day |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 40 id-days sampled, 40 with data (100.0%) |
+| Trading-day coverage | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Some earlier stock-days are being added in batches. |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-30; 2021-11-15 — recomputed from official public data and compared row by row: 143 of 143 match (100.00%); compared on 2026-12-16 |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--under_review">Under review</span> | The comparison of average buy and sell prices for a few branches is under review; this report will be updated afterwards. |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 221 of 221 match (100.00%): Broker-branch totals × daily bars 221/221 |
 
 ## Additional checks
 
@@ -31,7 +31,8 @@
 
 ## Coverage notes
 
-- The comparison of average buy and sell prices for a few branches is under review; this report will be updated afterwards.
+- Some earlier stock-days are being added in batches.
+- Recommending brokers on the Emerging Stock Board provide only total shares bought and sold per stock, without individual trade prices, so the average price fields are 0. (Verified on 2026-12-17)
 
 ## Data maintenance log
 

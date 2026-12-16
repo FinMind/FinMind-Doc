@@ -4,7 +4,7 @@
 
 | 項目 | 內容 |
 |---|---|
-| 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
+| 驗證結果 | <span class="dq-pill dq-pill--under_review">資料確認中</span> |
 | 檢測日期 | 2026-12-17 |
 | 資料類型 | 日頻（交易日） |
 | 資料期間 | 2000-01-04 ～ 2026-12-16 |
@@ -26,12 +26,12 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 227,808 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--under_review">資料確認中</span> | 少數股票於 2004-08 至 2005-11 及個別日期的漲跌停價正在確認，確認後更新本報告。 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
 
-本資料集本期沒有需要特別說明的資料特性。
+- 少數股票於 2004-08 至 2005-11 及個別日期的漲跌停價正在確認，確認後更新本報告。
 
 ## 資料維護紀錄
 
