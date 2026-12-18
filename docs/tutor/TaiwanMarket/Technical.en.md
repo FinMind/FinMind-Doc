@@ -3023,22 +3023,22 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
 ----------------------------------
 #### Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice
 
-- Provides daily quotes of gold spot traded on the Taipei Exchange (TPEx), including the closing, highest, lowest and average traded prices, the last bid / ask quotes, trading volume, and number of transactions
+- Provides daily quotes of gold spot traded on the Taipei Exchange (TPEx), including the highest, lowest and average traded prices, trading volume, and number of trades
 - Gold spot codes (`data_id`): `AU9901` (Bank of Taiwan gold), `AU9902` (First Bank gold)
-- Data range: {上線首日，merge 前填入} ~ now
+- Data range: 2015-01-05 ~ now
 - Data update time: **Monday to Friday 17:30**. The actual update time is based on the API data.
 - Data source: Securities and Futures Bureau, Financial Supervisory Commission (Taipei Exchange), under the [Open Government Data License, version 1.0](https://data.gov.tw/en/license)
 
 ??? note "Prices are in TWD per mace, and volume is in mace"
-    - All price columns (`close`, `max`, `min`, `average_price`, `bid_price`, `ask_price`) are in **TWD per mace (台錢)**, where 1 mace = 3.75 grams. Divide by 3.75 to get the price per gram
+    - All price columns (`max`, `min`, `average_price`) are in **TWD per mace (台錢)**, where 1 mace = 3.75 grams. Divide by 3.75 to get the price per gram
     - `Trading_Volume` is in **mace**. Multiply by 3.75 to get grams
+    - The trading unit of gold spot changed from tael (台兩) to mace on 2025-10-01. Volumes before 2025-10-01 have been converted to mace (1 tael = 10 mace), so the unit is consistent over the whole period
 
     This differs from the unit used in [GoldPrice](https://finmind.github.io/en/tutor/Materials/) (international gold price), so convert before comparing.
 
-??? note "Closing price definition and days without trades"
-    - `close` is the **last traded price** of the day
-    - When there is no trade on the day, `close`, `max`, `min` and `average_price` are `0`. If you only need rows with trades, filter with `Trading_Volume > 0`
-    - The opening price and trading value are not provided in this dataset
+??? note "No closing price; days without trades are 0"
+    - The source does not provide opening or closing prices, so this dataset presents each day with the highest, lowest and average traded prices. Trading value is not provided either
+    - When there is no trade on the day, `max`, `min`, `average_price`, `Trading_Volume` and `Trading_turnover` are all `0`. If you only need rows with trades, filter with `Trading_Volume > 0`
 
 !!! example
     === "Package"
@@ -3049,7 +3049,7 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
         # api.login_by_token(api_token='token')
         df = api.taiwan_gold_spot_price(
             stock_id='AU9901',
-            start_date='{上線首日，merge 前填入}',
+            start_date='2015-01-05',
         )
         ```
     === "Python-request"
@@ -3062,7 +3062,7 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
         parameter = {
             "dataset": "TaiwanGoldSpotPrice",
             "data_id": "AU9901",
-            "start_date": "{上線首日，merge 前填入}",
+            "start_date": "2015-01-05",
         }
         resp = requests.get(url, headers=headers, params=parameter)
         data = resp.json()
@@ -3082,7 +3082,7 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
             query = list(
                 dataset="TaiwanGoldSpotPrice",
                 data_id= "AU9901",
-                start_date= "{上線首日，merge 前填入}"
+                start_date= "2015-01-05"
             ),
             add_headers(Authorization = paste("Bearer", token))
         )
@@ -3096,24 +3096,23 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
 
 !!! output
     === "DataFrame"
-        {Illustrative rows from 2026-12-15 quotes; merge 前填入 actual API output after launch}
-
-        |    | date       | stock_id |   close |   max |   min |   average_price |   bid_price |   ask_price |   Trading_Volume |   Trading_turnover |
-        |---:|:-----------|:---------|--------:|------:|------:|----------------:|------------:|------------:|-----------------:|-------------------:|
-        |  0 | 2026-12-15 | AU9901   |   14754 | 14840 | 14619 |         14712.8 |       14754 |       14806 |              595 |                146 |
+        |    | date       | stock_id |    max |    min |   average_price |   Trading_Volume |   Trading_turnover |
+        |---:|:-----------|:---------|-------:|-------:|----------------:|-----------------:|-------------------:|
+        |  0 | 2015-01-05 | AU9901   | 4630.0 | 4567.3 |          4593.1 |              210 |                 10 |
+        |  1 | 2015-01-06 | AU9901   | 4681.0 | 4640.2 |          4665.1 |              120 |                 10 |
+        |  2 | 2015-01-07 | AU9901   | 4719.0 | 4676.4 |          4704.1 |              450 |                 28 |
+        |  3 | 2015-01-08 | AU9901   | 4700.9 | 4670.0 |          4681.5 |              210 |                 18 |
+        |  4 | 2015-01-09 | AU9901   | 4695.2 | 4664.2 |          4683.8 |              170 |                 13 |
     === "Schema"
         ```
         {
             date: str, # date
             stock_id: str, # gold spot code: AU9901 (Bank of Taiwan gold), AU9902 (First Bank gold)
-            close: float64, # closing price, the last traded price of the day (TWD per mace); 0 if no trade
-            max: float64, # highest price (TWD per mace); 0 if no trade
-            min: float64, # lowest price (TWD per mace); 0 if no trade
-            average_price: float64, # average traded price (TWD per mace); 0 if no trade
-            bid_price: float64, # last bid quote (TWD per mace)
-            ask_price: float64, # last ask quote (TWD per mace)
-            Trading_Volume: int64, # trading volume, in mace (1 mace = 3.75 g)
-            Trading_turnover: int64 # number of transactions
+            max: float64, # highest trade price of the day (TWD per mace); 0 if no trade
+            min: float64, # lowest trade price of the day (TWD per mace); 0 if no trade
+            average_price: float64, # average trade price of the day (TWD per mace); 0 if no trade
+            Trading_Volume: int64, # trading volume in mace (1 mace = 3.75 g); volumes before 2025-10-01 converted to mace
+            Trading_turnover: int64 # number of trades
         }
         ```
 
@@ -3127,8 +3126,8 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
         api = DataLoader()
         # api.login_by_token(api_token='token')
         df = api.taiwan_gold_spot_price(
-            start_date='{上線首日，merge 前填入}',
-            end_date='{上線首日，merge 前填入}',
+            start_date='2026-12-17',
+            end_date='2026-12-17',
         )
         ```
     === "Python-request"
@@ -3140,8 +3139,8 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
         headers = {"Authorization": f"Bearer {token}"}
         parameter = {
             "dataset": "TaiwanGoldSpotPrice",
-            "start_date": "{上線首日，merge 前填入}",
-            "end_date": "{上線首日，merge 前填入}",
+            "start_date": "2026-12-17",
+            "end_date": "2026-12-17",
         }
         resp = requests.get(url, headers=headers, params=parameter)
         data = resp.json()
@@ -3160,8 +3159,8 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
             url = url,
             query = list(
                 dataset="TaiwanGoldSpotPrice",
-                start_date= "{上線首日，merge 前填入}",
-                end_date= "{上線首日，merge 前填入}"
+                start_date= "2026-12-17",
+                end_date= "2026-12-17"
             ),
             add_headers(Authorization = paste("Bearer", token))
         )
@@ -3175,24 +3174,19 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
 
 !!! output
     === "DataFrame"
-        {Illustrative rows from 2026-12-15 quotes; merge 前填入 actual API output after launch}
-
-        |    | date       | stock_id |   close |   max |   min |   average_price |   bid_price |   ask_price |   Trading_Volume |   Trading_turnover |
-        |---:|:-----------|:---------|--------:|------:|------:|----------------:|------------:|------------:|-----------------:|-------------------:|
-        |  0 | 2026-12-15 | AU9901   |   14754 | 14840 | 14619 |         14712.8 |       14754 |       14806 |              595 |                146 |
-        |  1 | 2026-12-15 | AU9902   |   14814 | 14818 | 14635 |         14745.9 |       14756 |       14804 |              228 |                 24 |
+        |    | date       | stock_id |   max |   min |   average_price |   Trading_Volume |   Trading_turnover |
+        |---:|:-----------|:---------|------:|------:|----------------:|-----------------:|-------------------:|
+        |  0 | 2026-12-17 | AU9901   | 14750 | 14608 |         14669.7 |              501 |                128 |
+        |  1 | 2026-12-17 | AU9902   | 14728 | 14632 |         14678.2 |               45 |                 16 |
     === "Schema"
         ```
         {
             date: str, # date
             stock_id: str, # gold spot code: AU9901 (Bank of Taiwan gold), AU9902 (First Bank gold)
-            close: float64, # closing price, the last traded price of the day (TWD per mace); 0 if no trade
-            max: float64, # highest price (TWD per mace); 0 if no trade
-            min: float64, # lowest price (TWD per mace); 0 if no trade
-            average_price: float64, # average traded price (TWD per mace); 0 if no trade
-            bid_price: float64, # last bid quote (TWD per mace)
-            ask_price: float64, # last ask quote (TWD per mace)
-            Trading_Volume: int64, # trading volume, in mace (1 mace = 3.75 g)
-            Trading_turnover: int64 # number of transactions
+            max: float64, # highest trade price of the day (TWD per mace); 0 if no trade
+            min: float64, # lowest trade price of the day (TWD per mace); 0 if no trade
+            average_price: float64, # average trade price of the day (TWD per mace); 0 if no trade
+            Trading_Volume: int64, # trading volume in mace (1 mace = 3.75 g); volumes before 2025-10-01 converted to mace
+            Trading_turnover: int64 # number of trades
         }
         ```
