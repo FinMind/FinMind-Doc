@@ -1,4 +1,4 @@
-In the Taiwan financial market, we have 96 datasets, as listed below:
+In the Taiwan financial market, we have 98 datasets, as listed below:
 
 #### Technical
 
@@ -23,6 +23,7 @@ In the Taiwan financial market, we have 96 datasets, as listed below:
 - [Taiwan Stock Trading Suspension Announcements TaiwanStockSuspended](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-suspension-announcement-taiwanstocksuspended-available-only-to-backer-sponsor-members)
 - [Suspended Sell-First-Then-Buy Day-Trading Pre-Announcement TaiwanStockDayTradingSuspension](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#day-trading-sell-first-then-buy-suspension-notice-taiwanstockdaytradingsuspension-available-only-to-backer-sponsor-members)
 - [Daily Price Limit Up/Down TaiwanStockPriceLimit](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#daily-price-limit-taiwanstockpricelimit-available-only-to-backer-sponsor-members)
+- [Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-gold-spot-daily-price-taiwangoldspotprice)
 
 #### Chip
 

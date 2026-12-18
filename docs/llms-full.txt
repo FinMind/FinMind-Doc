@@ -145,7 +145,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ---
 
-## Taiwan Market - Technical (21 datasets)
+## Taiwan Market - Technical (22 datasets)
 
 ### TaiwanStockInfo (台股總覽)
 - Tier: Free
@@ -319,6 +319,18 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params (all stocks, Backer/Sponsor): dataset=TaiwanStockPriceLimit, start_date=2023-01-01 (不帶 data_id，取得該日所有股票資料)
 - Columns: date (str), stock_id (str), reference_price (float64), limit_up (float64), limit_down (float64)
 - Note: limit_up/limit_down 為交易所公布值；為 0 表示無漲跌幅限制（興櫃股票、新上市櫃掛牌首 5 個交易日、連結國外標的之 ETF 如 00646、00647L、00648R）；國內成分的槓桿型、反向型 ETF（如 00631L、00632R）有漲跌停價
+
+### TaiwanGoldSpotPrice (台灣黃金現貨日成交資訊)
+- Tier: Free (with data_id) / Backer/Sponsor (all codes, without data_id)
+- Data range: 2015-01-05 ~ now
+- Update: Mon-Fri 17:30
+- Params: dataset=TaiwanGoldSpotPrice, data_id=AU9901, start_date=2015-01-05
+- Params (all codes, Backer/Sponsor): dataset=TaiwanGoldSpotPrice, start_date=2026-12-17, end_date=2026-12-17 (不帶 data_id，取得該日所有黃金現貨資料；不帶 end_date 則回傳 start_date 起的全部資料)
+- data_id: AU9901 (臺銀金, Bank of Taiwan gold), AU9902 (一銀金, First Bank gold)
+- Columns: date (str), stock_id (str), max (float64, highest trade price), min (float64, lowest trade price), average_price (float64, average trade price), Trading_Volume (int64, mace), Trading_turnover (int64, number of trades)
+- Note: prices are in TWD per mace (台錢; 1 mace = 3.75 grams) and Trading_Volume is in mace. Volumes before 2025-10-01 (when the trading unit changed from tael 台兩 to mace) have been converted to mace. This differs from GoldPrice (international gold price).
+- Note: the source does not provide opening or closing prices; use max, min and average_price. On days without trades, prices and volume are 0. Trading value is not provided.
+- Source: Securities and Futures Bureau, Financial Supervisory Commission (Taipei Exchange) 金融監督管理委員會證券期貨局（櫃買中心）, under the Open Government Data License, version 1.0 (政府資料開放授權條款第 1 版)
 
 ---
 
