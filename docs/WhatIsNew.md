@@ -1,3 +1,6 @@
+#### 2026-12-19
+* [服務狀態與可用率 ServiceStatus](https://finmind.github.io/ServiceStatus/) 可用率演算法調整：失敗請求除了 HTTP 5xx，也納入在回應送達前連線就中斷的請求（HTTP 499）；狀態頁近 90 天的數字已用新算法重算
+
 #### 2026-12-14
 * [台股即時資訊 taiwan_stock_tick_snapshot](https://finmind.github.io/tutor/TaiwanMarket/RealTime/#taiwan_stock_tick_snapshot-sponsor) 新增權證即時報價：`data_id` 可帶 6 碼權證代號（例 `030001`、`05170T`），可與個股一起查詢，欄位與個股相同；Sponsor 每 10 秒更新，Sponsor Pro 依成交狀況約 1 ~ 10 秒更新（不帶 data_id 取得全部時不含權證）
 
