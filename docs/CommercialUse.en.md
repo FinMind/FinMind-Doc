@@ -59,4 +59,6 @@ Building a product or serving clients with FinMind? These questions cover it.
   </div>
 </div>
 
+To activate FinMind plans for the users of your own product, see the [Reseller Program](Partner.md).
+
 See [Disclaimer & Data Licensing](Disclaimer.md) and [Terms of Use & Privacy Policy](PrivacyPolicy.md) for the full terms. For other questions, email finmind.tw@gmail.com.
