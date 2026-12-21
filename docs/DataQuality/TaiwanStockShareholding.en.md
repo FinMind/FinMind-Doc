@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--under_review">Under review</span> | Shareholding records and ratios of some OTC companies in earlier years are under review; this report will be updated afterwards. |
+| Value and key consistency | <span class="dq-pill dq-pill--under_review">Under review</span> | Historical shareholding records of some OTC companies that later moved to the main board or were delisted are being completed, and the note field on some dates and records on a few individual dates are under review; this report will be updated afterwards. |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-- Shareholding records and ratios of some OTC companies in earlier years are under review; this report will be updated afterwards.
+- Historical shareholding records of some OTC companies that later moved to the main board or were delisted are being completed, and the note field on some dates and records on a few individual dates are under review; this report will be updated afterwards.
 - For some OTC stocks in 2004 and from 2005-01-03 to 2007-04-30, foreign ownership ratios are not provided in the official public data; ratios for these periods are calculated from foreign-held shares and issued shares. (Verified on 2026-12-21)
 
 ## Data maintenance log

@@ -5,16 +5,16 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--under_review">資料確認中</span> |
-| 檢測日期 | 2026-12-20 |
+| 檢測日期 | 2026-12-22 |
 | 資料類型 | 事件日 |
-| 資料期間 | 2005-05-27 ～ 2026-12-16 |
+| 資料期間 | 2005-05-27 ～ 2026-12-22 |
 | 本期驗證規模 | 查詢 72 次、檢查 639 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-16 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-22 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 與官方來源一致率 | <span class="dq-pill dq-pill--under_review">資料確認中</span> | 部分存託憑證的股利資料確認中，確認後更新本報告。 |
@@ -43,7 +43,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockDividend&start_date=2026-12-16&end_date=2026-12-16
+dataset=TaiwanStockDividend&start_date=2026-12-22&end_date=2026-12-22
 ```
 
 ---

@@ -5,16 +5,16 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--under_review">Under review</span> |
-| Check date | 2026-12-20 |
+| Check date | 2026-12-22 |
 | Data type | Event-based |
-| Data period | 2005-05-27 to 2026-12-16 |
+| Data period | 2005-05-27 to 2026-12-22 |
 | Scope of this run | 72 queries, 639 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-12-16 |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-12-22 |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Match rate vs. official sources | <span class="dq-pill dq-pill--under_review">Under review</span> | Dividend records of some depositary receipts are under review; this report will be updated afterwards. |
@@ -43,7 +43,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockDividend&start_date=2026-12-16&end_date=2026-12-16
+dataset=TaiwanStockDividend&start_date=2026-12-22&end_date=2026-12-22
 ```
 
 ---

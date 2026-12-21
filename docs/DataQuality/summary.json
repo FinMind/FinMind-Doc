@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "edition": "2026-12",
- "run_date": "2026-12-21",
- "generated_at": "2026-12-21T13:14:54Z",
+ "run_date": "2026-12-22",
+ "generated_at": "2026-12-21T17:18:02Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -327,23 +327,23 @@
   {
    "dataset": "TaiwanFuturesDaily",
    "group": "derivative",
-   "overall": "under_review",
+   "overall": "validated_notes",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "under_review",
+    "XCHK": "pass",
     "D6": "pass",
     "D5": "note",
     "D8": "note",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 0.997207,
+   "cross_dataset_match_rate": 1.0,
    "first_date": "1999-01-05",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanFuturesDealerTradingVolumeDaily",
@@ -1224,8 +1224,8 @@
    "official_match_rate": 0.991525,
    "cross_dataset_match_rate": null,
    "first_date": "2005-05-27",
-   "last_date": "2026-12-16",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-22",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockDividendResult",
@@ -1482,23 +1482,23 @@
   {
    "dataset": "TaiwanStockKBar",
    "group": "stock",
-   "overall": "in_progress",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
-    "D2cal": "in_progress",
+    "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "in_progress",
+    "XCHK": "under_review",
     "D6": "pass",
-    "D5": "under_review",
+    "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 0.997233,
+   "cross_dataset_match_rate": 0.996889,
    "first_date": "2018-12-07",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockLoanCollateralBalance",
@@ -1776,23 +1776,23 @@
   {
    "dataset": "TaiwanStockPriceTick",
    "group": "stock",
-   "overall": "in_progress",
+   "overall": "under_review",
    "checks": {
     "D9": "pass",
-    "D2cal": "in_progress",
+    "D2cal": "pass",
     "D2sat": "note",
     "OFF": "pass",
-    "XCHK": "in_progress",
+    "XCHK": "under_review",
     "D6": "pass",
-    "D5": "under_review",
+    "D5": "pass",
     "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
-   "cross_dataset_match_rate": 0.997269,
+   "cross_dataset_match_rate": 0.996926,
    "first_date": "2018-12-07",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockSecuritiesLending",
