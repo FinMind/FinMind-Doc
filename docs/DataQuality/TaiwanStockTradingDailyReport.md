@@ -5,16 +5,16 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--in_progress">資料補上中</span> |
-| 檢測日期 | 2026-12-17 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 逐筆／分鐘 |
-| 資料期間 | 2021-06-28 ～ 2026-12-16 |
-| 本期驗證規模 | 查詢 220 次、檢查 363,139 列 |
+| 資料期間 | 2021-06-28 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 204 次、檢查 344,041 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-16，與最近交易日同步 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-18，與最近交易日同步 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--in_progress">資料補上中</span> | 部分較早期的股票日分批補上中。 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 與官方來源一致率 | <span class="dq-pill dq-pill--in_progress">資料補上中</span> | 部分較早期的股票日分批補上中。 |
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 363,139 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 344,041 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -47,7 +47,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockTradingDailyReport&start_date=2026-12-16&end_date=2026-12-16
+dataset=TaiwanStockTradingDailyReport&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

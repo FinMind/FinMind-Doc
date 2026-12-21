@@ -5,19 +5,19 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-17 |
+| Check date | 2026-12-20 |
 | Data type | Daily (trading days) |
-| Data period | 2007-01-02 to 2026-12-16 |
-| Scope of this run | 154 queries, 475 rows checked |
+| Data period | 2007-01-02 to 2026-12-18 |
+| Scope of this run | 154 queries, 481 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-16, in sync with the most recent trading day |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 69 trading days sampled, 69 with data (100.0%) |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 70 trading days sampled, 70 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 22 Saturday make-up trading days checked, 22 with data (100.0%) |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2007-01-02; 2014-12-01; 2017-01-03; 2018-01-12; 2026-12-11 — compared row by row with official public data: 200 of 200 match (100.00%); compared on 2026-12-12 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for official-source cross-checks |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 475 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 481 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockTotalInstitutionalInvestorsTPEx&start_date=2026-12-16&end_date=2026-12-16
+dataset=TaiwanStockTotalInstitutionalInvestorsTPEx&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

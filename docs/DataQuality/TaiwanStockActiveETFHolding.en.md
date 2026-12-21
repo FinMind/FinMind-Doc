@@ -5,19 +5,19 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-12-16 |
+| Check date | 2026-12-20 |
 | Data type | Daily (trading days) |
-| Data period | 2025-05-02 to 2026-12-15 |
-| Scope of this run | 79 queries, 92,903 rows checked |
+| Data period | 2025-05-02 to 2026-12-18 |
+| Scope of this run | 79 queries, 92,687 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-15, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--note">Coverage note</span> | 34 trading days sampled, 34 with data (100.0%); see coverage notes below |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled last 3 trading days of the previous month; last trading day of the same month 1 year earlier — compared row by row with official public data: 419 of 419 match (100.00%); compared on 2026-12-03 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled last 3 trading days of the previous month; last trading day of the same month 1 year earlier — compared row by row with official public data: 419 of 419 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 631 of 631 match (100.00%): ETF holding changes × holdings 631/631 |
 
 ## Additional checks
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 92,903 rows checked, consistent with the coverage notes below |
+| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 92,687 rows checked, consistent with the coverage notes below |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -44,7 +44,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockActiveETFHolding&start_date=2026-12-15&end_date=2026-12-15
+dataset=TaiwanStockActiveETFHolding&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

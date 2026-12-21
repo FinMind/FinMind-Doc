@@ -5,19 +5,19 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
-| Check date | 2026-12-17 |
+| Check date | 2026-12-20 |
 | Data type | Tick / minute |
-| Data period | 2021-06-30 to 2026-12-16 |
-| Scope of this run | 73 queries, 40 rows checked |
+| Data period | 2021-06-30 to 2026-12-18 |
+| Scope of this run | 72 queries, 40 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-16, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Some earlier stock-days are being added in batches. |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-30; 2021-11-15 — recomputed from official public data and compared row by row: 143 of 143 match (100.00%); compared on 2026-12-16 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-30; 2021-11-15 — recomputed from official public data and compared row by row: 143 of 143 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 221 of 221 match (100.00%): Broker-branch totals × daily bars 221/221 |
 
 ## Additional checks
@@ -46,7 +46,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/taiwan_stock_trading_daily_report_secid_agg` to verify on your own (your own token is required):
 
 ```text
-data_id=2330&securities_trader_id=9800&start_date=2026-12-16&end_date=2026-12-16
+data_id=2330&securities_trader_id=9800&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

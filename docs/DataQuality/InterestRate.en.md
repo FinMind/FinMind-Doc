@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-12-16 |
+| Check date | 2026-12-21 |
 | Data type | Time series |
 | Data period | 1990-07-13 to 2026-12-10 |
 | Scope of this run | 18 queries, 510 rows checked |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-10 |
 | Trading-day coverage | <span class="dq-pill dq-pill--note">Coverage note</span> | No fixed trading calendar; checked by date gaps; see coverage notes below |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled since 2003 — compared row by row with official public data: 610 of 610 match (100.00%); compared on 2026-12-03 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled since 2003 — compared row by row with official public data: 614 of 614 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks

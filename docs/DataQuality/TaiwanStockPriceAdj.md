@@ -4,20 +4,20 @@
 
 | 項目 | 內容 |
 |---|---|
-| 驗證結果 | <span class="dq-pill dq-pill--in_progress">資料補上中</span> |
-| 檢測日期 | 2026-12-17 |
+| 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 1999-01-05 ～ 2026-12-16 |
-| 本期驗證規模 | 查詢 209 次、檢查 235,335 列 |
+| 資料期間 | 1999-01-05 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 208 次、檢查 235,188 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-16，與最近交易日同步 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-18，與最近交易日同步 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 86 個交易日，有資料 86（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--pass">通過</span> | 期間內 74 個週六補行交易日全數查核，有資料 74（100.0%） |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11；5、10 年前同月，逐筆對照官方公開資料：交叉核對 18 筆，一致 18 筆（100.00%）；比對日期 2026-12-03 |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11；5、10 年前同月，逐筆對照官方公開資料：交叉核對 18 筆，一致 18 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 34,019 筆，一致 34,019 筆（100.00%）：還原股價 × 除權息 34,019/34,019 |
 
 ## 其他檢查
@@ -26,12 +26,11 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--in_progress">資料補上中</span> | 少數早期日期的上櫃股票成交量與成交金額正在依官方公開資料更新，完成後更新本報告。 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 235,188 列，符合下方資料特性說明 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
 
-- 少數早期日期的上櫃股票成交量與成交金額正在依官方公開資料更新，完成後更新本報告。
 - 興櫃股票的開盤參考價為前一交易日的成交均價，因此可能落在當日最高／最低價區間之外。（說明查證日期 2026-11-12）
 
 ## 資料維護紀錄
@@ -43,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockPriceAdj&start_date=2026-12-16&end_date=2026-12-16
+dataset=TaiwanStockPriceAdj&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

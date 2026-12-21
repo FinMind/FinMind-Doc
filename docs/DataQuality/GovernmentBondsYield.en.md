@@ -5,19 +5,19 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-16 |
+| Check date | 2026-12-20 |
 | Data type | Time series |
-| Data period | 1990-01-02 to 2026-12-14 |
-| Scope of this run | 126 queries, 100,370 rows checked |
+| Data period | 1990-01-02 to 2026-12-18 |
+| Scope of this run | 126 queries, 100,426 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-14 |
-| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked day by day against the source's published dates: 100,244 id-days, 100,244 with data (100.0%) |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18 |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | Checked day by day against the source's published dates: 100,426 id-days, 100,426 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full history (1990-01-02 to 2026-12-01) compared row by row with official public data: 100,244 of 100,244 match (100.00%); compared on 2026-12-03 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full history (1990-01-02 to 2026-12-18) compared row by row with official public data: 100,426 of 100,426 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 100,370 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 100,426 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 
 ## Coverage notes
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=GovernmentBondsYield&start_date=2026-12-14&end_date=2026-12-14
+dataset=GovernmentBondsYield&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

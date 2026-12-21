@@ -5,9 +5,9 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-17 |
+| Check date | 2026-12-20 |
 | Data type | Reference list |
-| Data period | 2025-03-30 to 2026-12-13 |
+| Data period | 2025-03-30 to 2026-12-20 |
 | Scope of this run | 2 queries, 7,385 rows checked |
 
 ## Key indicators
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | 7,385 rows, recently updated |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full current list, compared row by row with official public data: 146 of 146 match (100.00%); compared on 2026-12-16 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full current list, compared row by row with official public data: 146 of 146 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockIndustryChain&start_date=2026-12-13&end_date=2026-12-13
+dataset=TaiwanStockIndustryChain&start_date=2026-12-20&end_date=2026-12-20
 ```
 
 ---

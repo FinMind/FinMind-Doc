@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-16 |
+| Check date | 2026-12-20 |
 | Data type | Weekly / monthly / quarterly |
 | Data period | 2013-01-31 to 2026-11-30 |
 | Scope of this run | 69 queries, 1,882,449 rows checked |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest period 2026-11-30, updated on the publication schedule |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 35 periods sampled, 35 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-10 — compared row by row with official public data: 499 of 499 match (100.00%); compared on 2026-12-03 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11 — compared row by row with official public data: 470 of 470 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks

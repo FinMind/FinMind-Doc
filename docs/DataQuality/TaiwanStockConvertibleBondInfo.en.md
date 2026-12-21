@@ -5,9 +5,9 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-16 |
+| Check date | 2026-12-20 |
 | Data type | Reference list |
-| Data period | 2005-03-02 to 2026-12-12 |
+| Data period | 2005-03-02 to 2026-12-19 |
 | Scope of this run | 2 queries, 1,882 rows checked |
 
 ## Key indicators
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | 1,882 rows, recently updated |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full current list, compared row by row with official public data: 386 of 386 match (100.00%); compared on 2026-12-03 |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Full current list, compared row by row with official public data: 384 of 384 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockConvertibleBondInfo&start_date=2026-12-12&end_date=2026-12-12
+dataset=TaiwanStockConvertibleBondInfo&start_date=2026-12-19&end_date=2026-12-19
 ```
 
 ---

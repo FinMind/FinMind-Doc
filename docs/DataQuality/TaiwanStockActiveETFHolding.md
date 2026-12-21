@@ -5,19 +5,19 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-12-16 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 2025-05-02 ～ 2026-12-15 |
-| 本期驗證規模 | 查詢 79 次、檢查 92,903 列 |
+| 資料期間 | 2025-05-02 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 79 次、檢查 92,687 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-15，與最近交易日同步 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-18，與最近交易日同步 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 抽樣 34 個交易日，有資料 34（100.0%）；差異日期屬資料特性，見下方說明 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 上個月最後 3 個交易日、1 年前同月最後交易日，逐筆對照官方公開資料：交叉核對 419 筆，一致 419 筆（100.00%）；比對日期 2026-12-03 |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 上個月最後 3 個交易日、1 年前同月最後交易日，逐筆對照官方公開資料：交叉核對 419 筆，一致 419 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 交叉核對 631 筆，一致 631 筆（100.00%）：ETF 持股異動 × 持股 631/631 |
 
 ## 其他檢查
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 92,903 列，符合下方資料特性說明 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 檢查 92,687 列，符合下方資料特性說明 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -44,7 +44,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockActiveETFHolding&start_date=2026-12-15&end_date=2026-12-15
+dataset=TaiwanStockActiveETFHolding&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

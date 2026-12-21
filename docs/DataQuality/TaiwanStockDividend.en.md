@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--under_review">Under review</span> |
-| Check date | 2026-12-16 |
+| Check date | 2026-12-20 |
 | Data type | Event-based |
 | Data period | 2005-05-27 to 2026-12-16 |
 | Scope of this run | 72 queries, 639 rows checked |
@@ -17,7 +17,7 @@
 | Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest event date 2026-12-16 |
 | Trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--under_review">Under review</span> | Dividend data for real estate investment trusts (01001T to 01010T) is under review; this report will be updated afterwards. |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--under_review">Under review</span> | Dividend records of some depositary receipts are under review; this report will be updated afterwards. |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -31,7 +31,7 @@
 
 ## Coverage notes
 
-- Dividend data for real estate investment trusts (01001T to 01010T) is under review; this report will be updated afterwards.
+- Dividend records of some depositary receipts are under review; this report will be updated afterwards.
 - Dividend data does not include ex-dividend events of some depositary receipts (e.g. 910322 on 2021-11-05), because official public data does not provide record dates for those events. (Verified on 2026-12-16)
 
 ## Data maintenance log

@@ -5,16 +5,16 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
-| Check date | 2026-12-17 |
+| Check date | 2026-12-20 |
 | Data type | Tick / minute |
-| Data period | 2021-06-28 to 2026-12-16 |
-| Scope of this run | 220 queries, 363,139 rows checked |
+| Data period | 2021-06-28 to 2026-12-18 |
+| Scope of this run | 204 queries, 344,041 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-16, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Some earlier stock-days are being added in batches. |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Match rate vs. official sources | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Some earlier stock-days are being added in batches. |
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 363,139 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 344,041 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -47,7 +47,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockTradingDailyReport&start_date=2026-12-16&end_date=2026-12-16
+dataset=TaiwanStockTradingDailyReport&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---
