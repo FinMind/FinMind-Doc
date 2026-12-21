@@ -4,18 +4,18 @@
 
 | Item | Value |
 |---|---|
-| Result | <span class="dq-pill dq-pill--in_progress">Being completed</span> |
-| Check date | 2026-12-20 |
+| Result | <span class="dq-pill dq-pill--ok">Validated</span> |
+| Check date | 2026-12-22 |
 | Data type | Tick / minute |
-| Data period | 2021-06-30 to 2026-12-18 |
+| Data period | 2021-06-30 to 2026-12-21 |
 | Scope of this run | 72 queries, 40 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
-| Trading-day coverage | <span class="dq-pill dq-pill--in_progress">Being completed</span> | Some earlier stock-days are being added in batches. |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-21, in sync with the most recent trading day |
+| Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 40 id-days sampled, 40 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--na">N/A</span> | Not applicable to this type of data |
 | Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-02; 2026-11-30; 2021-11-15 — recomputed from official public data and compared row by row: 143 of 143 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 221 of 221 match (100.00%): Broker-branch totals × daily bars 221/221 |
@@ -31,7 +31,6 @@
 
 ## Coverage notes
 
-- Some earlier stock-days are being added in batches.
 - Recommending brokers on the Emerging Stock Board provide only total shares bought and sold per stock, without individual trade prices, so the average price fields are 0. (Verified on 2026-12-17)
 
 ## Data maintenance log
@@ -46,7 +45,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/taiwan_stock_trading_daily_report_secid_agg` to verify on your own (your own token is required):
 
 ```text
-data_id=2330&securities_trader_id=9800&start_date=2026-12-18&end_date=2026-12-18
+data_id=2330&securities_trader_id=9800&start_date=2026-12-21&end_date=2026-12-21
 ```
 
 ---

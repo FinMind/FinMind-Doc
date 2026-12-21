@@ -2,7 +2,7 @@
  "schema": 1,
  "edition": "2026-12",
  "run_date": "2026-12-22",
- "generated_at": "2026-12-21T18:18:36Z",
+ "generated_at": "2026-12-21T19:11:10Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -909,8 +909,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 0.981818,
    "first_date": "2021-06-28",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockCapitalReductionReferencePrice",
@@ -1209,19 +1209,19 @@
   {
    "dataset": "TaiwanStockDividend",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "validated",
    "checks": {
     "D9": "pass",
     "D2cal": "na",
     "D2sat": "na",
-    "OFF": "under_review",
+    "OFF": "pass",
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
     "D3": "na"
    },
-   "official_match_rate": 0.991525,
+   "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2005-05-27",
    "last_date": "2026-12-22",
@@ -2022,16 +2022,16 @@
    "official_match_rate": 0.916667,
    "cross_dataset_match_rate": null,
    "first_date": "2021-06-28",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockTradingDailyReportSecIdAgg",
    "group": "stock",
-   "overall": "in_progress",
+   "overall": "validated",
    "checks": {
     "D9": "pass",
-    "D2cal": "in_progress",
+    "D2cal": "pass",
     "D2sat": "na",
     "OFF": "pass",
     "XCHK": "pass",
@@ -2043,8 +2043,8 @@
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": 1.0,
    "first_date": "2021-06-30",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockTradingDate",
