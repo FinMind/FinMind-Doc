@@ -2,7 +2,7 @@
  "schema": 1,
  "edition": "2026-12",
  "run_date": "2026-12-22",
- "generated_at": "2026-12-21T17:18:02Z",
+ "generated_at": "2026-12-21T18:18:36Z",
  "report_url": {
   "zh": "https://finmind.github.io/DataQuality/",
   "en": "https://finmind.github.io/en/DataQuality/"
@@ -1482,13 +1482,13 @@
   {
    "dataset": "TaiwanStockKBar",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "validated_notes",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "pass",
     "OFF": "pass",
-    "XCHK": "under_review",
+    "XCHK": "note",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
@@ -1776,13 +1776,13 @@
   {
    "dataset": "TaiwanStockPriceTick",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "validated_notes",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
     "D2sat": "note",
     "OFF": "pass",
-    "XCHK": "under_review",
+    "XCHK": "note",
     "D6": "pass",
     "D5": "pass",
     "D8": "pass",
@@ -1818,7 +1818,7 @@
   {
    "dataset": "TaiwanStockShareholding",
    "group": "stock",
-   "overall": "under_review",
+   "overall": "validated",
    "checks": {
     "D9": "pass",
     "D2cal": "pass",
@@ -1827,14 +1827,14 @@
     "XCHK": "planned",
     "D6": "pass",
     "D5": "pass",
-    "D8": "under_review",
+    "D8": "pass",
     "D3": "pass"
    },
    "official_match_rate": 1.0,
    "cross_dataset_match_rate": null,
    "first_date": "2004-02-12",
-   "last_date": "2026-12-18",
-   "run_date": "2026-12-20"
+   "last_date": "2026-12-21",
+   "run_date": "2026-12-22"
   },
   {
    "dataset": "TaiwanStockSplitPrice",
