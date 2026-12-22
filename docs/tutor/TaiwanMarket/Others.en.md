@@ -72,6 +72,7 @@ For Taiwan stock news and other data, we have 3 datasets, as listed below:
 #### Taiwan Monthly Business Indicator Table TaiwanBusinessIndicator (only available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
 - Data range: 1982-01-01 ~ now
+- Data maintenance log: [View past TaiwanBusinessIndicator corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanBusinessIndicator)
 
 !!! example
     === "Python"
@@ -137,6 +138,8 @@ For Taiwan stock news and other data, we have 3 datasets, as listed below:
 
 #### Per-Company Industry Chain TaiwanStockIndustryChain (only available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
+
+- Data maintenance log: [View past TaiwanStockIndustryChain corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockIndustryChain)
 
 !!! example
     === "Package"

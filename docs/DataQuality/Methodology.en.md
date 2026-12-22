@@ -21,7 +21,7 @@ Every month each dataset goes through 9 automated checks covering update timelin
 <span class="dq-pillar__no">03</span>
 **Kept in sync with official sources**
 
-When an official source updates or supplements its data, we update ours and explain it in [What's New](../WhatIsNew.md); each dataset report lists the related data maintenance entries.
+When an official source updates or supplements its data, we update ours and explain it in [What's New](../WhatIsNew.md); each dataset report lists the related data maintenance entries. To browse past corrections and backfills by dataset, see the [data maintenance log](https://finmindtrade.com/analysis/#/data/corrections) on the FinMind website.
 </div>
 </div>
 

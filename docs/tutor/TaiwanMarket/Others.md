@@ -72,6 +72,7 @@
 #### 台灣每月景氣對策信號表 TaiwanBusinessIndicator (只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
 - 資料區間：1982-01-01 ~ now
+- 資料維護紀錄：[查看 TaiwanBusinessIndicator 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanBusinessIndicator)
 
 !!! example
     === "Python"
@@ -137,6 +138,8 @@
 
 #### 個體公司所屬產業鏈 TaiwanStockIndustryChain (只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
+
+- 資料維護紀錄：[查看 TaiwanStockIndustryChain 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockIndustryChain)
 
 !!! example
     === "Package"

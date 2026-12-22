@@ -11,6 +11,7 @@
 #### 日本股票清單列表 JapanStockInfo
 
 - 這張資料表主要是列出日本所有上市上櫃的股票名稱，代碼和產業類別
+- 資料維護紀錄：[查看 JapanStockInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/JapanStockInfo)
 
 !!! example
    ```python
@@ -50,6 +51,8 @@
 
 #### 日本股價資料表 JapanStockPrice
 
+
+- 資料維護紀錄：[查看 JapanStockPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/JapanStockPrice)
 
 !!! example
    ```python

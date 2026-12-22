@@ -12,6 +12,7 @@ In addition, the following list summarizes the available currencies. There are c
 #### Foreign Currency to TWD Exchange Rate Table TaiwanExchangeRate
 
 - USD demonstration
+- Data maintenance log: [View past TaiwanExchangeRate corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanExchangeRate)
 
 !!! example
      ```python
