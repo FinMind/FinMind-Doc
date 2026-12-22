@@ -1,3 +1,6 @@
+#### 2026-12-22
+* [資料品質保證](https://finmind.github.io/DataQuality/) 更新 2026-12 檢測報告：涵蓋 106 個資料集，其中 104 個通過檢測，並與官方公開資料或資料來源原始值逐筆比對；台股分點資料表與每日個股主力集中度的部分早期 ETF、受益證券、存託憑證分點資料陸續補上中
+
 #### 2026-12-14
 * [台股即時資訊 taiwan_stock_tick_snapshot](https://finmind.github.io/tutor/TaiwanMarket/RealTime/#taiwan_stock_tick_snapshot-sponsor) 新增權證即時報價：`data_id` 可帶 6 碼權證代號（例 `030001`、`05170T`），可與個股一起查詢，欄位與個股相同；Sponsor 每 10 秒更新，Sponsor Pro 依成交狀況約 1 ~ 10 秒更新（不帶 data_id 取得全部時不含權證）
 
