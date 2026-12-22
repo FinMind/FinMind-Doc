@@ -1,6 +1,9 @@
 #### 2026-12-22
 * The [Data Quality Assurance](https://finmind.github.io/en/DataQuality/) report is updated for 2026-12: it covers 106 datasets, 104 of which passed the checks and were compared record by record with official public data or original source values. For the broker branch trading report and the daily stock broker concentration, early broker branch data for some ETFs, beneficiary securities and depositary receipts is being added
 
+#### 2026-12-19
+* [Service Status & Uptime](https://finmind.github.io/en/ServiceStatus/) uptime calculation updated: in addition to HTTP 5xx responses, connections closed before a response was delivered (HTTP 499) now count as failed requests. The past 90 days on the status page have been recalculated
+
 #### 2026-12-14
 * [Taiwan Stock Real-Time Information taiwan_stock_tick_snapshot](https://finmind.github.io/en/tutor/TaiwanMarket/RealTime/#taiwan-stock-real-time-information-taiwan_stock_tick_snapshot-only-available-to-sponsor-members) now supports warrants: `data_id` accepts 6-character warrant codes (e.g. `030001`, `05170T`) and can be mixed with stocks in one request, with the same fields as stocks; updated every 10 seconds for Sponsor, and about every 1 ~ 10 seconds depending on trading activity for Sponsor Pro (requests without data_id return all stocks, excluding warrants)
 

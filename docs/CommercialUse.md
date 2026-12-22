@@ -59,4 +59,6 @@ hide:
   </div>
 </div>
 
+想為你的產品用戶開通 FinMind 方案，見[經銷商合作方案](Partner.md)。
+
 完整條款見[免責聲明與資料授權](Disclaimer.md)、[使用條款與隱私權政策](PrivacyPolicy.md)。其他問題請寄 finmind.tw@gmail.com。
