@@ -10,7 +10,7 @@
 
 #### 美國國債 GovernmentBondsYield
 
-- 資料維護紀錄：[查看 GovernmentBondsYield 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/GovernmentBondsYield)
+- 資料維護紀錄：[查看 GovernmentBondsYield 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/GovernmentBondsYield)
 
 !!! example
     ```python

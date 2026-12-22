@@ -12,7 +12,7 @@
 #### 美國股票清單列表 USStockInfo
 
 - 這張資料表主要是列出美國所有上市上櫃的股票名稱，代碼和產業類別
-- 資料維護紀錄：[查看 USStockInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/USStockInfo)
+- 資料維護紀錄：[查看 USStockInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockInfo)
 
 !!! example
     ```python
@@ -56,7 +56,7 @@
 #### 美國股價分 K 資料表 USStockPriceMinute (只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
 - 資料更新時間 **每天 08:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 USStockPriceMinute 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/USStockPriceMinute)
+- 資料維護紀錄：[查看 USStockPriceMinute 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockPriceMinute)
 
 !!! example
     ```python
@@ -101,7 +101,7 @@
 #### 美國股價資料表 USStockPrice
 
 - 資料更新時間 **每天 08:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 USStockPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/USStockPrice)
+- 資料維護紀錄：[查看 USStockPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockPrice)
 
 !!! example
     ```python

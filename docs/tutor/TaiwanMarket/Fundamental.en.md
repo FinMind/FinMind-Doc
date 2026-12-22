@@ -20,7 +20,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 1990-03-01 ~ now
 - Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
-- Data maintenance log: [View past TaiwanStockFinancialStatements corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockFinancialStatements)
+- Data maintenance log: [View past TaiwanStockFinancialStatements corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialStatements)
 
 ??? note "Amount unit, currency and how single-quarter values are derived"
     - **Currency**: all companies are reported in **New Taiwan Dollars (TWD)**, including foreign (KY) companies. No other currency is used.
@@ -213,7 +213,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2011-12-01 ~ now
 - Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
-- Data maintenance log: [View past TaiwanStockBalanceSheet corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockBalanceSheet)
+- Data maintenance log: [View past TaiwanStockBalanceSheet corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet)
 
 ??? note "Amount unit, currency and the `_per` items"
     - **Currency / unit**: all companies are reported in **New Taiwan Dollars (TWD)**, including foreign (KY) companies. `value` is in **TWD (dollars)** — the statements report thousand TWD, and this table multiplies by 1000.
@@ -392,7 +392,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2008-06-01 ~ now
 - Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
-- Data maintenance log: [View past TaiwanStockCashFlowsStatement corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockCashFlowsStatement)
+- Data maintenance log: [View past TaiwanStockCashFlowsStatement corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCashFlowsStatement)
 
 ??? note "Amount unit, currency and year-to-date cumulative values"
     - **Currency / unit**: all companies are reported in **New Taiwan Dollars (TWD)**, including foreign (KY) companies. `value` is in **TWD (dollars)** — the statements report thousand TWD, and this table multiplies by 1000.
@@ -570,7 +570,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 #### Dividend Policy Table TaiwanStockDividend
 
 - Data range: 2005-05-01 ~ now
-- Data maintenance log: [View past TaiwanStockDividend corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDividend)
+- Data maintenance log: [View past TaiwanStockDividend corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividend)
 
 !!! example
     === "Package"
@@ -776,7 +776,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 #### Ex-Dividend/Ex-Right Result Table TaiwanStockDividendResult
 
 - Data range: 2003-05-01 ~ now
-- Data maintenance log: [View past TaiwanStockDividendResult corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDividendResult)
+- Data maintenance log: [View past TaiwanStockDividendResult corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividendResult)
 
 !!! example
     === "Package"
@@ -959,7 +959,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2002-02-01 ~ now
 - Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
-- Data maintenance log: [View past TaiwanStockMonthRevenue corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMonthRevenue)
+- Data maintenance log: [View past TaiwanStockMonthRevenue corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue)
 
 ??? note "`create_time` only exists from 2026-04-21 onwards, and reflects when the row entered the FinMind database"
     `create_time` is the date (YYYY-MM-DD) on which the monthly revenue row **entered the FinMind database**. It has only been recorded since **2026-04-21**; rows older than that carry **no** `create_time` and the field is an empty string.
@@ -1142,7 +1142,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 #### Capital Reduction Resumption Reference Price TaiwanStockCapitalReductionReferencePrice
 
 - Data range: 2011-01-01 ~ now
-- Data maintenance log: [View past TaiwanStockCapitalReductionReferencePrice corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockCapitalReductionReferencePrice)
+- Data maintenance log: [View past TaiwanStockCapitalReductionReferencePrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCapitalReductionReferencePrice)
 
 ??? note "data_id (stock id) is not required"
     Omitting `data_id` and providing only the date range returns the capital reduction resumption reference prices of **all** stocks within that range. This whole-market query without `data_id` is available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members; free members should query a single stock with `data_id`.
@@ -1226,7 +1226,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2004-01-01 ~ now
 - Data update time: **Monday to Friday 23:30**. The actual update time is based on the API data.
-- Data maintenance log: [View past TaiwanStockMarketValue corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarketValue)
+- Data maintenance log: [View past TaiwanStockMarketValue corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValue)
 
 !!! example
     === "Package"
@@ -1380,7 +1380,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2001-01-01 ~ now
 - Data update time: **Monday to Friday 23:30**. The actual update time is based on the API data.
-- Data maintenance log: [View past TaiwanStockDelisting corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDelisting)
+- Data maintenance log: [View past TaiwanStockDelisting corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting)
 
 !!! example
     === "Package"
@@ -1473,7 +1473,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2024-10-30 ~ now
 - Data update time: **23:45 on the 1st, 2nd, 3rd, 28th, 29th, 30th, and 31st of each month**. The actual update time is based on the API data.
-- Data maintenance log: [View past TaiwanStockMarketValueWeight corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarketValueWeight)
+- Data maintenance log: [View past TaiwanStockMarketValueWeight corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValueWeight)
 
 !!! example
     === "Package"
@@ -1629,7 +1629,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Provides Taiwan stock post-split reference prices.
 - Data update time: Monday to Friday 18:00. The actual update time is based on the API data.
-- Data maintenance log: [View past TaiwanStockSplitPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockSplitPrice)
+- Data maintenance log: [View past TaiwanStockSplitPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSplitPrice)
 
 !!! example
     === "Python-request"
@@ -1696,7 +1696,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 #### Taiwan Stock Par Value Change Resumption Reference Price TaiwanStockParValueChange
 
 - Data range: 2020-01-01 ~ now
-- Data maintenance log: [View past TaiwanStockParValueChange corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockParValueChange)
+- Data maintenance log: [View past TaiwanStockParValueChange corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockParValueChange)
 
 !!! example
     === "Package"
@@ -1779,7 +1779,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 - Data range: financial reports 2013-03-31 ~ now (from 2013 Q1, one per quarter); annual reports 2013-12-31 ~ now (from fiscal year 2013, one per year)
 - Download one file per request via `/api/v4/storage_objects` with `data_id` (stock id), `year` (calendar year), `quarter` (1 to 4) and `report_category`; all four are required. Whole-market downloads are not supported.
 - `quarter=1` to `3` is the financial report for that quarter; `quarter=4` has the annual financial report (`financial_report`) and the annual shareholders' meeting report (`annual_report`).
-- Data maintenance log: [View past TaiwanStockFinancialReportFile corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockFinancialReportFile)
+- Data maintenance log: [View past TaiwanStockFinancialReportFile corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialReportFile)
 
 ??? note "Download parameters and response"
     | Parameter | Description |

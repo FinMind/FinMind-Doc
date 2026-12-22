@@ -21,7 +21,7 @@ FinMind 的資料來自官方公開揭露管道。為了確保您拿到的每一
 <span class="dq-pillar__no">03</span>
 **依官方來源即時更新**
 
-官方來源若有更新或補充，我們會同步更新資料，並在[更新公告](../WhatIsNew.md)說明，各資料集報告也會列出對應的資料維護紀錄。依資料集查看歷次資料校正與補上，請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/corrections)。
+官方來源若有更新或補充，我們會同步更新資料，並在[更新公告](../WhatIsNew.md)說明，各資料集報告也會列出對應的資料維護紀錄。依資料集查看歷次資料校正與補上，請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。
 </div>
 </div>
 

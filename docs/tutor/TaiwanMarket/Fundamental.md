@@ -20,7 +20,7 @@
 
 - 資料區間：1990-03-01 ~ now
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
-- 資料維護紀錄：[查看 TaiwanStockFinancialStatements 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockFinancialStatements)
+- 資料維護紀錄：[查看 TaiwanStockFinancialStatements 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialStatements)
 
 ??? note "金額單位、幣別與單季計算方式"
     - **幣別**：所有公司一律以**新台幣**列示，含 KY 外國公司，沒有其他幣別。
@@ -213,7 +213,7 @@
 
 - 資料區間：2011-12-01 ~ now
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
-- 資料維護紀錄：[查看 TaiwanStockBalanceSheet 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockBalanceSheet)
+- 資料維護紀錄：[查看 TaiwanStockBalanceSheet 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet)
 
 ??? note "金額單位、幣別與 `_per` 欄位"
     - **幣別／單位**：所有公司一律以**新台幣**列示（含 KY 外國公司），`value` 為**元**（財報原始單位新台幣千元，本表已乘以 1000）。
@@ -392,7 +392,7 @@
 
 - 資料區間：2008-06-01 ~ now
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
-- 資料維護紀錄：[查看 TaiwanStockCashFlowsStatement 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockCashFlowsStatement)
+- 資料維護紀錄：[查看 TaiwanStockCashFlowsStatement 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCashFlowsStatement)
 
 ??? note "金額單位、幣別與年初至今累計值"
     - **幣別／單位**：所有公司一律以**新台幣**列示（含 KY 外國公司），`value` 為**元**（財報原始單位新台幣千元，本表已乘以 1000）。
@@ -570,7 +570,7 @@
 #### 股利政策表 TaiwanStockDividend
 
 - 資料區間：2005-05-01 ~ now
-- 資料維護紀錄：[查看 TaiwanStockDividend 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDividend)
+- 資料維護紀錄：[查看 TaiwanStockDividend 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividend)
 
 !!! example
     === "Package"
@@ -776,7 +776,7 @@
 #### 除權除息結果表 TaiwanStockDividendResult
 
 - 資料區間：2003-05-01 ~ now
-- 資料維護紀錄：[查看 TaiwanStockDividendResult 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDividendResult)
+- 資料維護紀錄：[查看 TaiwanStockDividendResult 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDividendResult)
 
 !!! example
     === "Package"
@@ -959,7 +959,7 @@
 
 - 資料區間：2002-02-01 ~ now
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
-- 資料維護紀錄：[查看 TaiwanStockMonthRevenue 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMonthRevenue)
+- 資料維護紀錄：[查看 TaiwanStockMonthRevenue 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue)
 
 ??? note "`create_time` 自 2026-04-21 起才有值，且代表進入 FinMind 資料庫的時間"
     `create_time` 是**該筆月營收進入 FinMind 資料庫的日期**（YYYY-MM-DD），自 **2026-04-21** 起才開始記錄，在此之前的歷史資料**沒有** `create_time`，該欄位為空字串。
@@ -1142,7 +1142,7 @@
 #### 減資恢復買賣參考價格 TaiwanStockCapitalReductionReferencePrice
 
 - 資料區間：2011-01-01 ~ now
-- 資料維護紀錄：[查看 TaiwanStockCapitalReductionReferencePrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockCapitalReductionReferencePrice)
+- 資料維護紀錄：[查看 TaiwanStockCapitalReductionReferencePrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockCapitalReductionReferencePrice)
 
 ??? note "data_id（股票代碼）非必填"
     省略 `data_id`、只帶日期區間，即回傳該區間內**所有**股票的減資恢復買賣參考價格。此不帶 `data_id` 的全市場查詢限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員；免費會員請帶 `data_id` 查詢個股。
@@ -1226,7 +1226,7 @@
 
 - 資料區間：2004-01-01 ~ now
 - 資料更新時間 **星期一至五 23:30**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockMarketValue 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarketValue)
+- 資料維護紀錄：[查看 TaiwanStockMarketValue 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValue)
 
 !!! example
     === "Package"
@@ -1380,7 +1380,7 @@
 
 - 資料區間：2001-01-01 ~ now
 - 資料更新時間 **星期一至五 23:30**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockDelisting 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDelisting)
+- 資料維護紀錄：[查看 TaiwanStockDelisting 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting)
 
 !!! example
     === "Package"
@@ -1473,7 +1473,7 @@
 
 - 資料區間：2024-10-30 ~ now
 - 資料更新時間 **每月1,2,3,28,29,30,31 23:45**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockMarketValueWeight 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarketValueWeight)
+- 資料維護紀錄：[查看 TaiwanStockMarketValueWeight 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarketValueWeight)
 
 !!! example
     === "Package"
@@ -1629,7 +1629,7 @@
 
 - 提供台股分割後參考價。
 - 資料更新時間-星期一至五 18:00，實際更新時間以 API 資料為主。
-- 資料維護紀錄：[查看 TaiwanStockSplitPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockSplitPrice)
+- 資料維護紀錄：[查看 TaiwanStockSplitPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSplitPrice)
 
 !!! example
     === "Python-request"
@@ -1696,7 +1696,7 @@
 #### 台灣股票變更面額恢復買賣參考價格 TaiwanStockParValueChange
 
 - 資料區間：2020-01-01 ~ now
-- 資料維護紀錄：[查看 TaiwanStockParValueChange 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockParValueChange)
+- 資料維護紀錄：[查看 TaiwanStockParValueChange 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockParValueChange)
 
 !!! example
     === "Package"
@@ -1779,7 +1779,7 @@
 - 資料區間：財務報告書 2013-03-31 ~ now（2013 年第一季起，每季一份）；股東會年報 2013-12-31 ~ now（2013 年度起，每年一份）
 - 透過 `/api/v4/storage_objects` 一次下載一個檔案，輸入 `data_id`（股票代號）、`year`（西元年）、`quarter`（季別 1～4）、`report_category`（報告類別），四者皆必填；不提供全市場下載。
 - `quarter=1`～`3` 為該季財務報告書；`quarter=4` 有年度財務報告書（`financial_report`）與股東會年報（`annual_report`）。
-- 資料維護紀錄：[查看 TaiwanStockFinancialReportFile 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockFinancialReportFile)
+- 資料維護紀錄：[查看 TaiwanStockFinancialReportFile 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockFinancialReportFile)
 
 ??? note "下載參數與回應"
     | 參數 | 說明 |

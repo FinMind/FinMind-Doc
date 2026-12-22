@@ -10,7 +10,7 @@ For US Treasury bonds, we offer 12 US Treasury bond datasets, as follows:
 
 #### US Government Bonds Yield GovernmentBondsYield
 
-- Data maintenance log: [View past GovernmentBondsYield corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/GovernmentBondsYield)
+- Data maintenance log: [View past GovernmentBondsYield corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/GovernmentBondsYield)
 
 !!! example
     ```python

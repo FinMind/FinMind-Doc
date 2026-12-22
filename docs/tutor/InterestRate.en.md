@@ -9,7 +9,7 @@ In the interest rate market, we offer datasets from 12 central banks, as follows
 #### Interest Rate Table InterestRate
 
 - FED demonstration
-- Data maintenance log: [View past InterestRate corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/InterestRate)
+- Data maintenance log: [View past InterestRate corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/InterestRate)
 
 !!! example
   ```python

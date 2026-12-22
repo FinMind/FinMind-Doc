@@ -14,7 +14,7 @@ In addition, the following list summarizes the available crude oil benchmarks. T
 
 #### Gold Price Table GoldPrice
 
-- Data maintenance log: [View past GoldPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/GoldPrice)
+- Data maintenance log: [View past GoldPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/GoldPrice)
 
 !!! example
      ```python

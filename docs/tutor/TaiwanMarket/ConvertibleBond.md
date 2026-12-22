@@ -13,7 +13,7 @@
 
 #### 可轉債總覽 TaiwanStockConvertibleBondInfo(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料維護紀錄：[查看 TaiwanStockConvertibleBondInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockConvertibleBondInfo)
+- 資料維護紀錄：[查看 TaiwanStockConvertibleBondInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondInfo)
 
 !!! example
     === "Package"
@@ -81,7 +81,7 @@
 
 #### 可轉債日成交資訊 TaiwanStockConvertibleBondDaily(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料維護紀錄：[查看 TaiwanStockConvertibleBondDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockConvertibleBondDaily)
+- 資料維護紀錄：[查看 TaiwanStockConvertibleBondDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondDaily)
 
 !!! example
     === "Package"
@@ -255,7 +255,7 @@
 
 #### 可轉債三大法人日交易資訊 TaiwanStockConvertibleBondInstitutionalInvestors(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料維護紀錄：[查看 TaiwanStockConvertibleBondInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockConvertibleBondInstitutionalInvestors)
+- 資料維護紀錄：[查看 TaiwanStockConvertibleBondInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondInstitutionalInvestors)
 
 !!! example
     === "Package"
@@ -422,7 +422,7 @@
 
 #### 可轉債每日總覽資訊 TaiwanStockConvertibleBondDailyOverview(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料維護紀錄：[查看 TaiwanStockConvertibleBondDailyOverview 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockConvertibleBondDailyOverview)
+- 資料維護紀錄：[查看 TaiwanStockConvertibleBondDailyOverview 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondDailyOverview)
 
 ??? note "賣回權／強制贖回相關欄位多為空值的說明"
     `LatestInitialDateOfPut`（最近賣回權起日）、`LatestDueDateOfPut`（最近賣回權迄日）、`LatestPutPrice`（最近賣回權價格）、`InitialDateOfEarlyRedemption`（強制贖回起日）、`DueDateOfEarlyRedemption`（強制贖回迄日）、`EarlyRedemptionPrice`（強制贖回價格）等欄位，僅在該可轉債的賣回權或強制贖回程序公告期間才會有值，事件結束後即恢復為空值。因此多數日期、多數可轉債的這些欄位為空屬正常現象，並非資料缺漏。本資料集為每日總覽快照，不包含發行條款的完整靜態資訊（如完整賣回權時程、到期還本價格）。
@@ -616,7 +616,7 @@
 
 - 資料區間：2026-05-01 ~ now
 - 資料更新時間 **星期一至六 18:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockConvertibleBondMonthlyAnalysis 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockConvertibleBondMonthlyAnalysis)
+- 資料維護紀錄：[查看 TaiwanStockConvertibleBondMonthlyAnalysis 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondMonthlyAnalysis)
 
 !!! example
     === "Python-request"
@@ -691,7 +691,7 @@
 - 提供每檔可轉債的賣回基準日、賣回金額、賣回收益率。
 - **不需帶 `data_id`（可轉債代碼）**，只要指定日期區間，即回傳該區間內所有可轉債的賣回場次。
 - 資料更新時間 **星期一至五 19:00**，實際更新時間以 API 資料為主。
-- 資料維護紀錄：[查看 TaiwanStockConvertibleBondPutProvision 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockConvertibleBondPutProvision)
+- 資料維護紀錄：[查看 TaiwanStockConvertibleBondPutProvision 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondPutProvision)
 
 ??? note "不需帶 data_id（可轉債代碼）"
     查詢只需要 `start_date`、`end_date`：省略 `data_id` 即回傳該區間內**所有**可轉債的賣回場次（賣回權時程是每檔可轉債各自一年數次的事件，逐檔查詢並不方便）。若只想看單一可轉債，仍可加上 `data_id` 過濾。
@@ -774,7 +774,7 @@
 
 - 資料區間：2011-05-03 ~ now
 - 資料更新時間 **星期一至五 22:00 ~ 24:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanAssetSwapFixedIncomeDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanAssetSwapFixedIncomeDaily)
+- 資料維護紀錄：[查看 TaiwanAssetSwapFixedIncomeDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanAssetSwapFixedIncomeDaily)
 
 !!! example
     === "Python-request"
@@ -910,7 +910,7 @@
 
 - 資料區間：2011-05-03 ~ now
 - 資料更新時間 **星期一至五 22:00 ~ 24:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanAssetSwapOptionDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanAssetSwapOptionDaily)
+- 資料維護紀錄：[查看 TaiwanAssetSwapOptionDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanAssetSwapOptionDaily)
 
 !!! example
     === "Python-request"

@@ -40,7 +40,7 @@
 
 - 資料區間：2001-01-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockMarginPurchaseShortSale 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarginPurchaseShortSale)
+- 資料維護紀錄：[查看 TaiwanStockMarginPurchaseShortSale 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarginPurchaseShortSale)
 
 !!! example
     === "Package"
@@ -236,7 +236,7 @@
 
 - 資料區間：2001-01-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockTotalMarginPurchaseShortSale 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockTotalMarginPurchaseShortSale)
+- 資料維護紀錄：[查看 TaiwanStockTotalMarginPurchaseShortSale 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTotalMarginPurchaseShortSale)
 
 !!! example
     === "Package"
@@ -319,7 +319,7 @@
 
 - 資料區間：2003-08-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockTotalMarginPurchaseShortSaleTPEx 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockTotalMarginPurchaseShortSaleTPEx)
+- 資料維護紀錄：[查看 TaiwanStockTotalMarginPurchaseShortSaleTPEx 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTotalMarginPurchaseShortSaleTPEx)
 
 ??? note "資料範圍與單位"
     - 本表為**上櫃**市場整體融資融券合計，涵蓋所有上櫃有價證券（含 ETF、ETN 等可信用交易標的），數值為官方上櫃股票融資融券餘額表的合計列。
@@ -407,7 +407,7 @@
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
 - 權證：包含權證的三大法人買賣資料（`stock_id` 為權證代號），上市權證自 2012-05-02 起、上櫃權證自 2014-12-01 起
 - 資料更新時間 **星期一至五 20:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockInstitutionalInvestorsBuySell 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockInstitutionalInvestorsBuySell)
+- 資料維護紀錄：[查看 TaiwanStockInstitutionalInvestorsBuySell 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInstitutionalInvestorsBuySell)
 
 ??? note "數值可能於初次公布後微幅更新"
     本資料為各法人別當日的**原始成交統計**。少數交易（例如盤後定價、鉅額配對等成交）可能於初次公布後才被補計進當日統計，使某日的**買進／賣出總量事後略有增加**；當該筆成交的買、賣雙方屬同一法人別時，買進與賣出會等額增加、**買賣超（淨額）不受影響**。此屬當日原始成交的補計，並非數據錯誤，亦非錯帳更正。官方未提供固定的「最終定案時間」，請以 API 當下回傳者為最新值；若需已定案數字，建議於該交易日後一至兩個營業日再取用。
@@ -609,7 +609,7 @@
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
 - 權證：包含權證的三大法人買賣資料（`stock_id` 為權證代號），上市權證自 2012-05-02 起、上櫃權證自 2014-12-01 起
 - 資料更新時間 **星期一至五 20:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockInstitutionalInvestorsBuySellWide 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockInstitutionalInvestorsBuySellWide)
+- 資料維護紀錄：[查看 TaiwanStockInstitutionalInvestorsBuySellWide 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockInstitutionalInvestorsBuySellWide)
 
 ??? note "數值可能於初次公布後微幅更新"
     本資料為各法人別當日的**原始成交統計**。少數交易（例如盤後定價、鉅額配對等成交）可能於初次公布後才被補計進當日統計，使某日的**買進／賣出總量事後略有增加**；當該筆成交的買、賣雙方屬同一法人別時，買進與賣出會等額增加、**買賣超（淨額）不受影響**。此屬當日原始成交的補計，並非數據錯誤，亦非錯帳更正。官方未提供固定的「最終定案時間」，請以 API 當下回傳者為最新值；若需已定案數字，建議於該交易日後一至兩個營業日再取用。
@@ -719,7 +719,7 @@
 
 - 資料區間：2004-04-01 ~ now
 - 資料更新時間 **星期一至五 15:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockTotalInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockTotalInstitutionalInvestors)
+- 資料維護紀錄：[查看 TaiwanStockTotalInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTotalInstitutionalInvestors)
 
 !!! example
     === "Package"
@@ -802,7 +802,7 @@
 - 統計範圍為上櫃有價證券，包含上櫃股票、權證、ETF、ETN、TDR、受益證券，不含可轉換公司債
 - 欄位與 `name` 值和 [台灣市場整體法人買賣表 TaiwanStockTotalInstitutionalInvestors](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalinstitutionalinvestors)（上市）相同，兩表可直接合併使用
 - `buy`、`sell` 單位為元
-- 資料維護紀錄：[查看 TaiwanStockTotalInstitutionalInvestorsTPEx 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockTotalInstitutionalInvestorsTPEx)
+- 資料維護紀錄：[查看 TaiwanStockTotalInstitutionalInvestorsTPEx 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTotalInstitutionalInvestorsTPEx)
 
 ??? note "法人別分類的新舊制差異（查不到 `Dealer` 請先看這裡）"
     三大法人的分類方式歷年有調整，**某一分類在尚未實施的年代不會有對應的列**，並非資料缺漏：
@@ -902,7 +902,7 @@
 
 - 資料區間：2004-02-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockShareholding 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockShareholding)
+- 資料維護紀錄：[查看 TaiwanStockShareholding 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockShareholding)
 
 !!! example
     === "Package"
@@ -1094,7 +1094,7 @@
 #### 股東持股分級表 TaiwanStockHoldingSharesPer(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
 - 資料區間：2010-01-29 ~ now
-- 資料維護紀錄：[查看 TaiwanStockHoldingSharesPer 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockHoldingSharesPer)
+- 資料維護紀錄：[查看 TaiwanStockHoldingSharesPer 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockHoldingSharesPer)
 !!! example
     === "Package"
         ```python
@@ -1272,7 +1272,7 @@
 
 - 資料區間：2001-05-01 ~ now
 - 資料更新時間 **星期一至五 15:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockSecuritiesLending 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockSecuritiesLending)
+- 資料維護紀錄：[查看 TaiwanStockSecuritiesLending 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSecuritiesLending)
 
 !!! example
     === "Package"
@@ -1456,7 +1456,7 @@
 
 - 資料區間：2015-01-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockMarginShortSaleSuspension 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarginShortSaleSuspension)
+- 資料維護紀錄：[查看 TaiwanStockMarginShortSaleSuspension 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarginShortSaleSuspension)
 
 !!! example
     === "Python-request"
@@ -1607,7 +1607,7 @@
 
 - 資料區間：2005-07-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanDailyShortSaleBalances 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanDailyShortSaleBalances)
+- 資料維護紀錄：[查看 TaiwanDailyShortSaleBalances 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanDailyShortSaleBalances)
 
 !!! example
     === "Package"
@@ -1803,7 +1803,7 @@
 #### 證券商資訊表 TaiwanSecuritiesTraderInfo
 
 - 提供證券商相關資訊，用於台股分點資料表(TaiwanStockTradingDailyReport )，使用卷商代碼，查詢特定卷商所有股票進出。
-- 資料維護紀錄：[查看 TaiwanSecuritiesTraderInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanSecuritiesTraderInfo)
+- 資料維護紀錄：[查看 TaiwanSecuritiesTraderInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanSecuritiesTraderInfo)
 
 ??? note "分點名稱可能與證券商資訊表不同，請以 `securities_trader_id` 對應"
     上市、上櫃股票在分點資料表的 `securities_trader` 沿用每日買賣日報表上的分點簡稱（興櫃股票則與證券商資訊表相同），證券商資訊表則採證交所券商名錄的正式名稱。兩者更新時點不同，分點更名或遷址後，日報表可能仍沿用舊名；上市與上櫃的日報表簡稱也可能不同。
@@ -1887,7 +1887,7 @@
 - 由於資料量過大，單次請求只提供一天資料
 - 資料更新時間 **星期一至五 18:00**，實際更新時間以 API 資料為主
 - 開啟 Async 功能，可大幅縮短資料更新時間，colab 實測 2175 檔股票，只需 4 分 20 秒即可完成下載。
-- 資料維護紀錄：[查看 TaiwanStockTradingDailyReport 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockTradingDailyReport)
+- 資料維護紀錄：[查看 TaiwanStockTradingDailyReport 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDailyReport)
 
 ??? note "使用範圍：僅供用戶自行使用，不得提供予第三人"
     本資料來源為臺灣證券交易所與證券櫃檯買賣中心，來源機關對其利用另有限制：
@@ -2226,7 +2226,7 @@
 - 資料區間：2023-06-21 ~ now
 - 由於資料量過大，單次請求只提供一天資料
 - 資料更新時間 **星期一至五 18:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockWarrantTradingDailyReport 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockWarrantTradingDailyReport)
+- 資料維護紀錄：[查看 TaiwanStockWarrantTradingDailyReport 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockWarrantTradingDailyReport)
 
 ??? note "使用範圍：僅供用戶自行使用，不得提供予第三人"
     本資料來源為臺灣證券交易所與證券櫃檯買賣中心，來源機關對其利用另有限制：
@@ -2500,7 +2500,7 @@
 - 由於資料量過大，單次請求只提供一天資料
 - 資料更新時間 **星期一至五 18:30**，實際更新時間以 API 資料為主
 - 部分資料缺失，缺失日期為：2023-01-11（整日無資料）, 2023-03-16, 2023-04-06, 2023-10-25, 2025-03-26
-- 資料維護紀錄：[查看 TaiwanStockGovernmentBankBuySell 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockGovernmentBankBuySell)
+- 資料維護紀錄：[查看 TaiwanStockGovernmentBankBuySell 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockGovernmentBankBuySell)
 
 ??? note "bank_name 銀行名稱"
     `bank_name` 共 9 種值：合庫、華南、彰銀、第一、兆豐、臺銀、土銀、台企銀，以及 `八大官股`。`八大官股` 為前述八家行庫所有分點的合計，數值等於同一天、同一檔股票八家行庫各列的加總。
@@ -2582,7 +2582,7 @@
 
 - 資料區間：2001-01-05 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanTotalExchangeMarginMaintenance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanTotalExchangeMarginMaintenance)
+- 資料維護紀錄：[查看 TaiwanTotalExchangeMarginMaintenance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanTotalExchangeMarginMaintenance)
 
 !!! example
     === "Package"
@@ -2662,7 +2662,7 @@
 - 資料更新時間 **星期一至五 18:30**，實際更新時間以 API 資料為主
 - 必須同時帶 data_id（股票代號）與 securities_trader_id（券商分點代號），以及 start_date、end_date；缺少任一 id 會回傳 HTTP 400，錯誤原因請見回應的 `detail` 欄位
 - 如需一次取得當日所有股票、所有券商分點，請使用 [一次拿特定日期，所有資料](#taiwanstocktradingdailyreportsecidagg-sponsorpro)
-- 資料維護紀錄：[查看 TaiwanStockTradingDailyReportSecIdAgg 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockTradingDailyReportSecIdAgg)
+- 資料維護紀錄：[查看 TaiwanStockTradingDailyReportSecIdAgg 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDailyReportSecIdAgg)
 
 ??? note "使用範圍：僅供用戶自行使用，不得提供予第三人"
     本資料來源為臺灣證券交易所與證券櫃檯買賣中心，來源機關對其利用另有限制：
@@ -2845,7 +2845,7 @@
 
 - 資料區間：2026-04-28 ~ now
 - 只需輸入日期，不需股票代碼
-- 資料維護紀錄：[查看 TaiwanStockBlockTradingDailyReport 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockBlockTradingDailyReport)
+- 資料維護紀錄：[查看 TaiwanStockBlockTradingDailyReport 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBlockTradingDailyReport)
 
 ??? note "使用範圍：僅供用戶自行使用，不得提供予第三人"
     本資料來源為臺灣證券交易所與證券櫃檯買賣中心，來源機關對其利用另有限制：
@@ -2908,7 +2908,7 @@
 
 - 資料區間：2005-04-04 ~ now
 - 涵蓋上市櫃股票鉅額交易（逐筆）
-- 資料維護紀錄：[查看 TaiwanStockBlockTrade 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockBlockTrade)
+- 資料維護紀錄：[查看 TaiwanStockBlockTrade 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBlockTrade)
 
 !!! example
     === "Package"
@@ -2988,7 +2988,7 @@
 - 資料區間：2006-10-02 ~ now
 - 資料更新時間 **星期一至五 盤後**，實際更新時間以 API 資料為主
 - 包含上市(櫃)股票之融資、證券商證券業務借貸款項、證券商不限用途款項借貸、證金擔保放款、證金交割融資的擔保品餘額（仟股）
-- 資料維護紀錄：[查看 TaiwanStockLoanCollateralBalance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockLoanCollateralBalance)
+- 資料維護紀錄：[查看 TaiwanStockLoanCollateralBalance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockLoanCollateralBalance)
 
 !!! example
     === "Package"
@@ -3099,7 +3099,7 @@
 - 資料區間：2001-01-01 ~ now
 - 資料包含上市、上櫃、興櫃
 - 資料更新時間 **星期一至六 20:00~23:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockDispositionSecuritiesPeriod 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDispositionSecuritiesPeriod)
+- 資料維護紀錄：[查看 TaiwanStockDispositionSecuritiesPeriod 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDispositionSecuritiesPeriod)
 
 ??? note "處置迄日遇臨時休市"
     處置迄日 `period_end` 為公告當時的日期；處置期間遇臨時休市時，實際迄日依公告規定順延，本欄位維持原公告日期。
@@ -3261,7 +3261,7 @@
 
 - 資料區間：2015-06-01 ~ now
 - 資料更新時間 **星期一至五 19:00~22:00**，實際更新時間以 API 資料為主
-- 資料維護紀錄：[查看 TaiwanStockDayTradingBorrowingFeeRate 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDayTradingBorrowingFeeRate)
+- 資料維護紀錄：[查看 TaiwanStockDayTradingBorrowingFeeRate 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDayTradingBorrowingFeeRate)
 
 !!! example
     === "Package"
@@ -3417,7 +3417,7 @@
 - 這張資料表列出台灣掛牌的主動式 ETF（上市 TWSE + 上櫃 TPEX）清單與基本資料，包含 ETF 代號、名稱、ETF 分類與市場別！
 - `category` 為 ETF 分類：`domestic`（國內投資）／`foreign`（跨國投資）／`bfIncome`（債券／收益型）；上櫃（`tpex`）ETF 為空字串
 - `type` 為市場別：`twse`（上市）／`tpex`（上櫃）
-- 資料維護紀錄：[查看 TaiwanStockActiveETFInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockActiveETFInfo)
+- 資料維護紀錄：[查看 TaiwanStockActiveETFInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockActiveETFInfo)
 
 !!! example
     === "Package"
@@ -3494,7 +3494,7 @@
 - 備註：各檔起始日不一（依掛牌日與來源可回溯範圍），部分 ETF 自上線後起逐日累積
 - 備註：`shares`（股數）為整數；`market_value`（市值）僅**部分**主動式ETF於每日投資組合逐檔揭露，未揭露者該欄為 `0`，可自行以 `shares` 乘上成份股當日收盤價估算
 - 備註：主動式ETF 投資組合含衍生品與現金/負債科目，非僅股票。**賣出選擇權、期貨等空方部位的 `shares`（口數）與 `market_value` 可為負**；應付款項等負債科目 `market_value` 亦可為負。可用 `asset_type`（`stock`／`bond`／`futures`／`option`／`cash`／`etf`／`repo`／`other`）篩選，例如只看純股票持股取 `asset_type == "stock"`
-- 資料維護紀錄：[查看 TaiwanStockActiveETFHolding 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockActiveETFHolding)
+- 資料維護紀錄：[查看 TaiwanStockActiveETFHolding 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockActiveETFHolding)
 
 !!! example
     === "Package"
@@ -3579,7 +3579,7 @@
 - `buy` 為當日買進股數（成份股股數增加量，未買則 0）、`sell` 為當日賣出股數（成份股股數減少量、取正值，未賣則 0）；兩者皆為整數（股數無小數點），每列僅其一非 0
 - 可用 `data_id` 查詢單一 ETF（如 `00980A`），或僅用日期查詢當日全部主動式ETF持股異動
 - 備註：申購/贖回會讓成份股股數等比例變動，並計入 `buy`/`sell`；故 `buy`/`sell` 是「持股股數變化」，不等於「經理人主動買賣純額」
-- 資料維護紀錄：[查看 TaiwanStockActiveETFHoldingChange 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockActiveETFHoldingChange)
+- 資料維護紀錄：[查看 TaiwanStockActiveETFHoldingChange 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockActiveETFHoldingChange)
 
 !!! example
     === "Package"
@@ -3661,7 +3661,7 @@
 - `trading_money_pct` 分母為當日全市場個股成交金額（排除 ETF／ETN／受益證券／存託憑證等非個股）
 - **一次提供一天的資料**：以單一 `start_date` 查詢（無 `data_id`），回傳當日全部產業鏈
 - 備註：一檔股票可屬多條產業鏈，各產業鏈佔比加總會超過 100%，適合觀察產業鏈之間的相對資金強弱與輪動；歷史資料以目前的產業鏈分類回溯計算
-- 資料維護紀錄：[查看 TaiwanStockIndustryChainMoneyFlow 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockIndustryChainMoneyFlow)
+- 資料維護紀錄：[查看 TaiwanStockIndustryChainMoneyFlow 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockIndustryChainMoneyFlow)
 
 ??? note "一次只提供一天的資料"
     本資料集每個交易日約 558 列（產業鏈總計列 + 子產業明細列），因此單次查詢只提供一天：請帶單一 `start_date`，不要帶 `end_date`（帶了且與 `start_date` 不同會回傳錯誤，提示移除 `end_date`）。需要一段期間的資料請逐日查詢後自行合併。
@@ -3740,7 +3740,7 @@
 - 涵蓋上市、上櫃所有有融資餘額的標的（含 ETF／ETN／受益證券／存託憑證）；興櫃無信用交易，不在涵蓋範圍
 - 當日融資餘額為 0，或當日無成交（停牌／處置無量）的標的，不輸出該日資料
 - **一次拿特定日期，所有資料**：不帶 `data_id`、只帶 `start_date`，即可取得該日全市場個股的融資維持率
-- 資料維護紀錄：[查看 TaiwanStockMarginMaintenance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockMarginMaintenance)
+- 資料維護紀錄：[查看 TaiwanStockMarginMaintenance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMarginMaintenance)
 
 ??? note "計算方式"
     融資維持率：
@@ -3855,7 +3855,7 @@
 - 計算方式：從當日券商分點資料（TaiwanStockTradingDailyReport）計算每家券商淨買超（買 − 賣），取前 `top_k` 大買超加總為 `top_buy_volume`，前 `top_k` 大賣超加總為 `top_sell_volume`
 - 目前 `top_k` 固定為 **15**
 - 單位為**股**（非張）
-- 資料維護紀錄：[查看 TaiwanStockBrokerDailyConcentration 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockBrokerDailyConcentration)
+- 資料維護紀錄：[查看 TaiwanStockBrokerDailyConcentration 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBrokerDailyConcentration)
 
 !!! example
     === "Package"
@@ -3936,7 +3936,7 @@
 - 資料區間：2013-01 ~ now
 - 資料更新時間 **每月**，實際更新時間以 API 資料為主
 - 資料來源：公開資訊觀測站（MOPS）董監事持股餘額明細表
-- 資料維護紀錄：[查看 TaiwanStockDirectorShareholding 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanStockDirectorShareholding)
+- 資料維護紀錄：[查看 TaiwanStockDirectorShareholding 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDirectorShareholding)
 
 !!! example
     === "Python-request"
