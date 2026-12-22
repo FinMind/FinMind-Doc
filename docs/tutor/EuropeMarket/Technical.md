@@ -11,6 +11,7 @@
 #### 歐洲股票清單列表 EuropeStockInfo
 
 - 這張資料表主要是列出歐洲所有上市上櫃的股票名稱，代碼和產業類別
+- 資料維護紀錄：[查看 EuropeStockInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/EuropeStockInfo)
 
 !!! example
    ```python
@@ -48,6 +49,8 @@
         ```
 
 #### 歐洲股價資料表 EuropeStockPrice
+
+- 資料維護紀錄：[查看 EuropeStockPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/EuropeStockPrice)
 
 !!! example
    ```python

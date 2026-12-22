@@ -24,6 +24,8 @@
 ----------------------------------
 #### 期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo
 
+- 資料維護紀錄：[查看 TaiwanFutOptDailyInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFutOptDailyInfo)
+
 !!! example
     === "Package"
         ```python
@@ -90,6 +92,7 @@
 
 - 資料區間：1998-07-01 ~ now
 - 資料更新時間 **星期一至五 16:30**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesDaily)
 
 !!! example
     === "Package"
@@ -280,6 +283,7 @@
 - 一次只能查詢一天的資料
 - 必須帶 data_id（期貨代碼）；如需一次取得當日所有期貨商品，請使用 [一次拿特定日期，所有資料](#taiwanfutureskbar-sponsorpro)
 - 可加 `period` 參數取得 5 / 10 / 15 / 30 / 60 分 K，請見 [多週期分 K](#taiwanfutureskbar-period)
+- 資料維護紀錄：[查看 TaiwanFuturesKBar 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesKBar)
 
 !!! example
     === "Package"
@@ -550,6 +554,7 @@
 
 - 資料區間：2001-12-01 ~ now
 - 資料更新時間 **星期一至五 16:30**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionDaily)
 
 !!! example
     === "Package"
@@ -738,6 +743,7 @@
 - 必須帶 data_id（期貨代碼）；如需一次取得當日所有期貨商品，請使用 [一次拿特定日期，所有資料](#sponsorpro)
 - 資料區間：2011-01-03 ~ now
 - 資料更新時間 **星期一至五 6:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesTick 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesTick)
 
 ??? note "成交量（volume）計量方式"
     逐筆成交量採「雙邊」計量：每一筆撮合成交會同時記錄買方與賣方各一次。因此將逐筆 volume 加總後，約為日成交資料 TaiwanFuturesDaily（單邊口數）的 **2 倍**；若為價差／組合單，因同時含兩個腳（leg），逐筆量約為日線的 **4 倍**。比對逐筆與日線成交量時，請依此換算。
@@ -920,6 +926,7 @@
 - 資料區間：2026-04-27 ~ now（自上線後逐交易日累積）
 - :warning: 建議研究用途以 **2026-06-12** 起的資料為準；2026-06-11 以前的資料存在缺漏，無法補齊
 - 資料更新時間 **星期一至五 盤中、盤後**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesSpreadTick 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesSpreadTick)
 
 !!! example
     === "Package"
@@ -1005,6 +1012,7 @@
 - 必須帶 data_id（選擇權代碼）；如需一次取得當日所有選擇權商品，請使用 [一次拿特定日期，所有資料](#sponsorpro_1)
 - 資料區間：2011-01-03 ~ now
 - 資料更新時間 **星期一至五 6:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionTick 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionTick)
 
 ??? note "成交量（volume）計量方式"
     逐筆成交量採「雙邊」計量：每一筆撮合成交會同時記錄買方與賣方各一次，因此同一時間、同一序列（到期月份／週別、履約價、買賣權）、同一價格的逐筆 volume 加總必為偶數，常見為兩筆內容相同的紀錄。將逐筆 volume 加總後，約為日成交資料 TaiwanOptionDaily（單邊口數）的 **2 倍**，並非重複紀錄。比對逐筆與日線成交量時，請依此換算。
@@ -1206,6 +1214,7 @@
 
 - 資料區間：2018-06-05 ~ now
 - 資料更新時間 **星期一至五 18:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesInstitutionalInvestors)
 
 !!! example
     === "Package"
@@ -1389,6 +1398,7 @@
 
 - 資料區間：2018-06-05 ~ now
 - 資料更新時間 **星期一至五 16:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionInstitutionalInvestors)
 
 !!! example
     === "Package"
@@ -1577,6 +1587,7 @@
 
 - 資料區間：2021-10-12 ~ now
 - 資料更新時間 **星期一至六 05:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesInstitutionalInvestorsAfterHours 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesInstitutionalInvestorsAfterHours)
 
 !!! example
     === "Python-request"
@@ -1729,6 +1740,7 @@
 
 - 資料區間：2021-10-12 ~ now
 - 資料更新時間 **星期一至六 05:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionInstitutionalInvestorsAfterHours 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionInstitutionalInvestorsAfterHours)
 
 !!! example
     === "Python-request"
@@ -1888,6 +1900,7 @@
 
 - 資料區間：2021-04-01 ~ now
 - 資料更新時間 **星期一至五 19:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesDealerTradingVolumeDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesDealerTradingVolumeDaily)
 
 !!! example
     === "Package"
@@ -2061,6 +2074,7 @@
 
 - 資料區間：2021-04-01 ~ now
 - 資料更新時間 **星期一至五 18:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionDealerTradingVolumeDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionDealerTradingVolumeDaily)
 
 !!! example
     === "Package"
@@ -2235,6 +2249,7 @@
 
 - 資料區間：1998-07-01 ~ now
 - 資料更新時間 **星期一至五 16:30**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesOpenInterestLargeTraders 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesOpenInterestLargeTraders)
 
 !!! example
     === "Package"
@@ -2435,6 +2450,7 @@
 
 - 資料區間：1998-07-01 ~ now
 - 資料更新時間 **星期一至五 16:30**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionOpenInterestLargeTraders 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionOpenInterestLargeTraders)
 
 !!! example
     === "Package"
@@ -2638,6 +2654,7 @@
 
 - 資料區間：2007-10-08 ~ now
 - 資料更新時間 **星期一至五 每3小時**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesSpreadTrading 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesSpreadTrading)
 
 !!! example
     === "Python-request"
@@ -2732,6 +2749,7 @@
 
 - 資料區間：1998-01-01 ~ now
 - 資料更新時間 **星期一至五 每3小時**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanFuturesFinalSettlementPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanFuturesFinalSettlementPrice)
 
 !!! example
     === "Python-request"
@@ -2822,6 +2840,7 @@
 
 - 資料區間：2001-01-01 ~ now
 - 資料更新時間 **星期一至五 每3小時**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionFinalSettlementPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionFinalSettlementPrice)
 
 !!! example
     === "Python-request"
@@ -2911,6 +2930,7 @@
 
 - 資料區間：2026-03-01 ~ now
 - 資料更新時間 **星期一至六 18:00**，實際更新時間以 API 資料為主
+- 資料維護紀錄：[查看 TaiwanOptionVix 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/TaiwanOptionVix)
 
 !!! example
     === "Python-request"

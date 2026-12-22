@@ -9,6 +9,7 @@
 #### 利率資料表 InterestRate
 
 - 針對 FED 做示範
+- 資料維護紀錄：[查看 InterestRate 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/InterestRate)
 
 !!! example
   ```python

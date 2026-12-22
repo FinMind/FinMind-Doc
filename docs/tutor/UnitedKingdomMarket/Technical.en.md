@@ -11,6 +11,7 @@ The usage of each dataset is explained one by one below. For the specific datase
 #### UK Stock List UKStockInfo
 
 - This dataset primarily lists the names, codes, and industry categories of all UK listed and OTC stocks.
+- Data maintenance log: [View past UKStockInfo corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/UKStockInfo)
 
 !!! example
    ```python
@@ -49,6 +50,8 @@ The usage of each dataset is explained one by one below. For the specific datase
 
 
 #### UK Stock Price Table UKStockPrice
+
+- Data maintenance log: [View past UKStockPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/corrections/UKStockPrice)
 
 !!! example
    ```python

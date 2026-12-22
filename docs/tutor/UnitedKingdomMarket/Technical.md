@@ -11,6 +11,7 @@
 #### 英國股票清單列表 UKStockInfo
 
 - 這張資料表主要是列出英國所有上市上櫃的股票名稱，代碼和產業類別
+- 資料維護紀錄：[查看 UKStockInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/UKStockInfo)
 
 !!! example
    ```python
@@ -49,6 +50,8 @@
 
 
 #### 英國股價資料表 UKStockPrice
+
+- 資料維護紀錄：[查看 UKStockPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/corrections/UKStockPrice)
 
 !!! example
    ```python
