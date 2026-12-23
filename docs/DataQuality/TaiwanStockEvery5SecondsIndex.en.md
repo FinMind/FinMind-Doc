@@ -38,6 +38,7 @@ No coverage notes for this dataset in this edition.
 - 2026-10-04: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-10-04))
 - 2026-09-28: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-28))
 - 2026-09-25: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-25))
+- 2026-09-01: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-01))
 
 ## Reproduce this check
 

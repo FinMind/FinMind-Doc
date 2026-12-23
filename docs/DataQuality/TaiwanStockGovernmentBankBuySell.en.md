@@ -35,6 +35,7 @@ No coverage notes for this dataset in this edition.
 
 ## Data maintenance log
 
+- 2026-12-22: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-12-22))
 - 2026-12-07: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-12-07))
 
 ## Reproduce this check

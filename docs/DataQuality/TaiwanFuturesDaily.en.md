@@ -36,7 +36,7 @@
 
 ## Data maintenance log
 
-No recent maintenance notices for this dataset; see [What's New](https://finmind.github.io/en/WhatIsNew/) for all notices.
+- 2026-09-20: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-20))
 
 ## Reproduce this check
 
