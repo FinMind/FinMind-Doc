@@ -35,6 +35,7 @@
 
 ## 資料維護紀錄
 
+- 2026-12-22：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-12-22)）
 - 2026-09-20：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-20)）
 - 2026-09-19：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-19)）
 - 2026-09-17：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-17)）

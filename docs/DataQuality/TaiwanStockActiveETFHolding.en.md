@@ -37,6 +37,7 @@
 
 ## Data maintenance log
 
+- 2026-12-22: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-12-22))
 - 2026-09-24: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-24))
 
 ## Reproduce this check

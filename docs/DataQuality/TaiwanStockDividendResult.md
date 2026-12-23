@@ -35,7 +35,7 @@
 
 ## 資料維護紀錄
 
-本資料集近期沒有資料維護公告；所有公告見[更新公告](https://finmind.github.io/WhatIsNew/)。
+- 2026-09-06：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-06)）
 
 ## 可重現查詢
 

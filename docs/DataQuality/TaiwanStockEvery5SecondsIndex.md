@@ -38,6 +38,7 @@
 - 2026-10-04：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-10-04)）
 - 2026-09-28：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-28)）
 - 2026-09-25：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-25)）
+- 2026-09-01：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-01)）
 
 ## 可重現查詢
 
