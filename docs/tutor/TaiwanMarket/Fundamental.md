@@ -867,12 +867,12 @@
             date: str, # 日期
             stock_id: str, # 股票代碼
             before_price: float32, # 除權息前收盤價
-            after_price: float32, # 除權息後收盤價
+            after_price: float32, # 除權息參考價（交易所公布值，非實際成交價）
             stock_and_cache_dividend: float32, # 權息值
-            stock_or_cache_dividend: float32, # 權/息
+            stock_or_cache_dividend: str, # 權/息（上市：權、息、權息；上櫃：除權、除息、除權息）
             max_price: float32, # 漲停價格
             min_price: float32, # 跌停價格
-            open_price: float32, # 開盤價
+            open_price: float32, # 開盤競價基準（交易所公布值，非實際開盤價）
             reference_price: float32 # 減除股利參考價
         }
         ```
@@ -944,12 +944,12 @@
             date: str, # 日期
             stock_id: str, # 股票代碼
             before_price: float32, # 除權息前收盤價
-            after_price: float32, # 除權息後收盤價
+            after_price: float32, # 除權息參考價（交易所公布值，非實際成交價）
             stock_and_cache_dividend: float32, # 權息值
-            stock_or_cache_dividend: float32, # 權/息
+            stock_or_cache_dividend: str, # 權/息（上市：權、息、權息；上櫃：除權、除息、除權息）
             max_price: float32, # 漲停價格
             min_price: float32, # 跌停價格
-            open_price: float32, # 開盤價
+            open_price: float32, # 開盤競價基準（交易所公布值，非實際開盤價）
             reference_price: float32 # 減除股利參考價
         }
         ```

@@ -867,12 +867,12 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
             date: str, # date
             stock_id: str, # stock code
             before_price: float32, # closing price before ex-dividend/ex-right
-            after_price: float32, # closing price after ex-dividend/ex-right
+            after_price: float32, # ex-right/ex-dividend reference price (exchange-published, not a traded price)
             stock_and_cache_dividend: float32, # dividend value
-            stock_or_cache_dividend: float32, # right/dividend
+            stock_or_cache_dividend: str, # right/dividend type (TWSE: 權, 息, 權息; TPEx: 除權, 除息, 除權息)
             max_price: float32, # limit-up price
             min_price: float32, # limit-down price
-            open_price: float32, # open price
+            open_price: float32, # opening auction reference price (exchange-published, not the traded open)
             reference_price: float32 # reference price after dividend deduction
         }
         ```
@@ -944,12 +944,12 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
             date: str, # date
             stock_id: str, # stock code
             before_price: float32, # closing price before ex-dividend/ex-right
-            after_price: float32, # closing price after ex-dividend/ex-right
+            after_price: float32, # ex-right/ex-dividend reference price (exchange-published, not a traded price)
             stock_and_cache_dividend: float32, # dividend value
-            stock_or_cache_dividend: float32, # right/dividend
+            stock_or_cache_dividend: str, # right/dividend type (TWSE: 權, 息, 權息; TPEx: 除權, 除息, 除權息)
             max_price: float32, # limit-up price
             min_price: float32, # limit-down price
-            open_price: float32, # open price
+            open_price: float32, # opening auction reference price (exchange-published, not the traded open)
             reference_price: float32 # reference price after dividend deduction
         }
         ```
