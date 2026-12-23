@@ -5,17 +5,17 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-12-03 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 2015-09-24 ～ 2026-12-02 |
-| 本期驗證規模 | 查詢 106 次、檢查 5,605 列 |
+| 資料期間 | 2015-07-21 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 103 次、檢查 6,127 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-02，與最近交易日同步 |
-| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 54 個交易日，有資料 54（100.0%） |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-18，與最近交易日同步 |
+| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 52 個交易日，有資料 52（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--pass">通過</span> | 期間內 8 個週六補行交易日全數查核，有資料 8（100.0%） |
 | 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11-02、2026-11-30、2021-11-01、2021-11-30、2016-11-01、2016-11-30，逐筆對照官方公開資料：交叉核對 580 筆，一致 580 筆（100.00%） |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入跨資料集交叉核對 |
@@ -26,12 +26,12 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 5,605 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 6,127 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
 
-- 借券費率依官方公布的數值，多數為整數或 1 位小數，只有少數為 2～3 位小數；每年出現多位小數的筆數不同，因此各年度費率的小數位數分布不同。
+- 借券費率依官方公布的數值，多數為整數或 1 位小數，只有少數為 2～3 位小數；每年出現多位小數的筆數不同，因此各年度費率的小數位數分布不同。（說明查證日期 2026-11-14）
 
 ## 資料維護紀錄
 
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockDayTradingBorrowingFeeRate&start_date=2026-12-02&end_date=2026-12-02
+dataset=TaiwanStockDayTradingBorrowingFeeRate&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

@@ -13,6 +13,8 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 
 #### Convertible Bond Overview TaiwanStockConvertibleBondInfo (only available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
+- Data maintenance log: [View past TaiwanStockConvertibleBondInfo corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondInfo)
+
 !!! example
     === "Package"
         ```python
@@ -78,6 +80,8 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 ---
 
 #### Convertible Bond Daily Trading Information TaiwanStockConvertibleBondDaily (only available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+- Data maintenance log: [View past TaiwanStockConvertibleBondDaily corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondDaily)
 
 !!! example
     === "Package"
@@ -251,6 +255,8 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 
 #### Convertible Bond Institutional Investors Daily Trading TaiwanStockConvertibleBondInstitutionalInvestors (only available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
+- Data maintenance log: [View past TaiwanStockConvertibleBondInstitutionalInvestors corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondInstitutionalInvestors)
+
 !!! example
     === "Package"
         ```python
@@ -415,6 +421,8 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 ---
 
 #### Convertible Bond Daily Overview TaiwanStockConvertibleBondDailyOverview (only available to [backer/sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+- Data maintenance log: [View past TaiwanStockConvertibleBondDailyOverview corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondDailyOverview)
 
 ??? note "Why the put / early-redemption fields are mostly empty"
     The fields `LatestInitialDateOfPut`, `LatestDueDateOfPut`, `LatestPutPrice`, `InitialDateOfEarlyRedemption`, `DueDateOfEarlyRedemption`, and `EarlyRedemptionPrice` are only populated while a put or early-redemption process is publicly announced for that convertible bond; they revert to empty once the event window ends. Empty values for most bonds on most dates are therefore expected behavior, not missing data. This dataset is a daily overview snapshot and does not include full static issuance terms (e.g., the complete put schedule or the redemption price at maturity).
@@ -608,6 +616,7 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 
 - Data range: 2026-05-01 ~ now
 - Data update time: **Monday to Saturday, 18:00**. The actual update time is based on the API data.
+- Data maintenance log: [View past TaiwanStockConvertibleBondMonthlyAnalysis corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondMonthlyAnalysis)
 
 !!! example
     === "Python-request"
@@ -682,6 +691,7 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 - Provides each convertible bond's put record date, put price, and put yield rate.
 - **`data_id` (convertible bond id) is not required** — provide only the date range to retrieve every convertible bond's put dates within that range.
 - Data update time: **Mon-Fri 19:00**; the actual update time is subject to the API data.
+- Data maintenance log: [View past TaiwanStockConvertibleBondPutProvision corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondPutProvision)
 
 ??? note "data_id (convertible bond id) is not required"
     The query only needs `start_date` and `end_date`: omitting `data_id` returns the put dates of **all** convertible bonds within the range (a put provision is a per-bond event happening only a few times a year, so querying bond by bond is impractical). Add `data_id` if you want a single convertible bond.
@@ -764,6 +774,7 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 
 - Data range: 2011-05-03 ~ now
 - Data update time: **Monday to Friday 22:00 ~ 24:00**. The actual update time is based on the API data.
+- Data maintenance log: [View past TaiwanAssetSwapFixedIncomeDaily corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanAssetSwapFixedIncomeDaily)
 
 !!! example
     === "Python-request"
@@ -899,6 +910,7 @@ For Taiwan stock convertible bonds, we have 8 datasets, as listed below:
 
 - Data range: 2011-05-03 ~ now
 - Data update time: **Monday to Friday 22:00 ~ 24:00**. The actual update time is based on the API data.
+- Data maintenance log: [View past TaiwanAssetSwapOptionDaily corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanAssetSwapOptionDaily)
 
 !!! example
     === "Python-request"

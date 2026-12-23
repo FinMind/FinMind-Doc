@@ -5,20 +5,20 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Daily (trading days) |
-| Data period | 1999-01-05 to 2026-12-02 |
-| Scope of this run | 210 queries, 234,219 rows checked |
+| Data period | 1999-01-05 to 2026-12-18 |
+| Scope of this run | 208 queries, 235,188 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 86 trading days sampled, 86 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 74 Saturday make-up trading days checked, 74 with data (100.0%) |
 | Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11; same month 5 and 10 years earlier — compared row by row with official public data: 18 of 18 match (100.00%) |
-| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 9,700 of 9,700 match (100.00%): Adjusted prices × dividends 9,700/9,700 |
+| Cross-dataset consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 34,019 of 34,019 match (100.00%): Adjusted prices × dividends 34,019/34,019 |
 
 ## Additional checks
 
@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 234,219 rows checked, consistent with the coverage notes below |
+| Value and key consistency | <span class="dq-pill dq-pill--note">Coverage note</span> | 235,188 rows checked, consistent with the coverage notes below |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-- For Emerging Stock Board stocks, the opening reference price is the previous trading day's average trade price, so it can fall outside the day's high/low range.
+- For Emerging Stock Board stocks, the opening reference price is the previous trading day's average trade price, so it can fall outside the day's high/low range. (Verified on 2026-11-12)
 
 ## Data maintenance log
 
@@ -42,7 +42,7 @@
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockPriceAdj&start_date=2026-12-02&end_date=2026-12-02
+dataset=TaiwanStockPriceAdj&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

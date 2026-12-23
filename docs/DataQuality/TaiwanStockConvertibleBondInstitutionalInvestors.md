@@ -5,16 +5,16 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證・附資料特性說明</span> |
-| 檢測日期 | 2026-12-03 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 2009-04-01 ～ 2026-12-02 |
-| 本期驗證規模 | 查詢 144 次、檢查 8,352 列 |
+| 資料期間 | 2009-04-01 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 145 次、檢查 8,069 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-02，與最近交易日同步 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-18，與最近交易日同步 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 66 個交易日，有資料 66（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--note">資料特性說明</span> | 期間內 16 個週六補行交易日全數查核，有資料 0（0.0%）；差異日期屬資料特性，見下方說明 |
 | 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 上個月最後 3 個交易日；1、3 年前同月最後交易日，逐筆對照官方公開資料：交叉核對 760 筆，一致 760 筆（100.00%） |
@@ -26,12 +26,12 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 8,352 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 8,069 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
 
-- 2018 年（含）以前的週六補行交易日沒有可轉債三大法人買賣資料；公開來源目前只提供約 2022 年起的資料，這些日期無法補回。
+- 2018 年（含）以前的週六補行交易日沒有可轉債三大法人買賣資料；公開來源目前只提供約 2022 年起的資料，這些日期無法補回。（說明查證日期 2026-11-12）
 
 ## 資料維護紀錄
 
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockConvertibleBondInstitutionalInvestors&start_date=2026-12-02&end_date=2026-12-02
+dataset=TaiwanStockConvertibleBondInstitutionalInvestors&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

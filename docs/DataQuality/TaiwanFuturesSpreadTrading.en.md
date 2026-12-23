@@ -5,19 +5,19 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated · with coverage notes</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Daily (trading days) |
-| Data period | 2007-10-08 to 2026-12-02 |
-| Scope of this run | 149 queries, 2,699 rows checked |
+| Data period | 2007-10-26 to 2026-12-18 |
+| Scope of this run | 150 queries, 2,633 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 70 trading days sampled, 70 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--note">Coverage note</span> | All 18 Saturday make-up trading days checked, 17 with data (94.4%); see coverage notes below |
-| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-26; 2026-11-27; 2026-11-30; 2021-11-30; 2016-11-30 — compared row by row with official public data: 167 of 167 match (100.00%) |
+| Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-26; 2026-11-27; 2026-11-30; 2021-11-30; 2016-11-30 — compared row by row with official public data: 81 of 81 match (100.00%) |
 | Cross-dataset consistency | <span class="dq-pill dq-pill--planned">Planned</span> | Planned for cross-dataset checks |
 
 ## Additional checks
@@ -26,12 +26,12 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 2,699 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 2,633 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
 
-- There were no spread-order trades on 2012-12-22 (a Saturday make-up trading day); the public market report lists no spread trades, so there is no data for that date.
+- There were no spread-order trades on 2012-12-22 (a Saturday make-up trading day); the public market report lists no spread trades, so there is no data for that date. (Verified on 2026-11-12)
 
 ## Data maintenance log
 
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanFuturesSpreadTrading&start_date=2026-12-02&end_date=2026-12-02
+dataset=TaiwanFuturesSpreadTrading&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Reference list |
 | Data period | 1995-09-23 to 2026-11-18 |
 | Scope of this run | 2 queries, 729 rows checked |
