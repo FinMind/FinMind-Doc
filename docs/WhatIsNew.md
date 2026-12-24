@@ -1,3 +1,6 @@
+#### 2026-12-24
+* [商業使用 Q&A](https://finmind.github.io/CommercialUse/) 新增說明：個人使用、沒有收費、沒有盈利，Sponsor 即可；公司使用（即使不收費，例如在公司網站發表研究或回測結果）視為商業用途，請選 Sponsor Pro；個人有變現（付費內容、販售策略或訊號、付費服務、對外販售的產品等）也請升級 Sponsor Pro
+
 #### 2026-12-22
 * [資料品質保證](https://finmind.github.io/DataQuality/) 更新 2026-12 檢測報告：涵蓋 106 個資料集，其中 104 個通過檢測，並與官方公開資料或資料來源原始值逐筆比對；另 2 個（[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)、每日個股主力集中度 TaiwanStockBrokerDailyConcentration）為資料補上中：部分早期 ETF、受益證券、存託憑證的分點資料陸續補上
 * **資料校正公告**：以下資料集已修正並重新產製（API 與整日下載檔皆已更新），各資料集的日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
