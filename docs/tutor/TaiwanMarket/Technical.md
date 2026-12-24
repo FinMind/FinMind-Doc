@@ -2736,7 +2736,7 @@
 ----------------------------------
 #### 台股暫停交易公告 TaiwanStockSuspended (只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料區間：2011-10-06 ~ now
+- 資料區間：2011-09-29 ~ now
 - 記錄個股因重大訊息、股東會、處置等原因暫停交易之公告，包含暫停交易日期時間及預計恢復交易日期時間
 - 資料維護紀錄：[查看 TaiwanStockSuspended 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSuspended)
 

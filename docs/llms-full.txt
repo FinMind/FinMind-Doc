@@ -302,7 +302,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ### TaiwanStockSuspended (台股暫停交易公告)
 - Tier: Backer/Sponsor
-- Data range: 2011-10-06 ~ now
+- Data range: 2011-09-29 ~ now
 - Params: dataset=TaiwanStockSuspended, start_date=2017-04-01, end_date=2025-01-01
 - Columns: stock_id (str), date (str), suspension_time (str), resumption_date (str), resumption_time (str)
 
