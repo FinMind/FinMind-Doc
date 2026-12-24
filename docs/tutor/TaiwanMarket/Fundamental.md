@@ -1378,7 +1378,7 @@
 ----------------------------------
 #### 台灣股票下市櫃表 TaiwanStockDelisting
 
-- 資料區間：2001-01-01 ~ now
+- 資料區間：1995-09-23 ~ now
 - 資料更新時間 **星期一至五 23:30**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanStockDelisting 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting)
 
@@ -1695,7 +1695,7 @@
 ----------------------------------
 #### 台灣股票變更面額恢復買賣參考價格 TaiwanStockParValueChange
 
-- 資料區間：2020-01-01 ~ now
+- 資料區間：2019-09-09 ~ now
 - 資料維護紀錄：[查看 TaiwanStockParValueChange 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockParValueChange)
 
 !!! example

@@ -640,7 +640,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ### TaiwanStockDelisting (台灣股票下市櫃表)
 - Tier: Free
-- Data range: 2001-01-01 ~ now
+- Data range: 1995-09-23 ~ now
 - Params: dataset=TaiwanStockDelisting
 - Columns: date (str), stock_id (str), stock_name (str)
 
@@ -658,7 +658,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ### TaiwanStockParValueChange (台灣股票變更面額恢復買賣參考價格)
 - Tier: Free
-- Data range: 2020-01-01 ~ now
+- Data range: 2019-09-09 ~ now
 - Params: dataset=TaiwanStockParValueChange, start_date=2020-01-01
 - Columns: date (str), stock_id (str), stock_name (str), before_close (float64), after_ref_close (float64), after_ref_max (float64), after_ref_min (float64), after_ref_open (float64)
 
