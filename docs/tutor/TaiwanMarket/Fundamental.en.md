@@ -1378,7 +1378,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 ----------------------------------
 #### Taiwan Stock Delisting Table TaiwanStockDelisting
 
-- Data range: 2001-01-01 ~ now
+- Data range: 1995-09-23 ~ now
 - Data update time: **Monday to Friday 23:30**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanStockDelisting corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting)
 
@@ -1695,7 +1695,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 ----------------------------------
 #### Taiwan Stock Par Value Change Resumption Reference Price TaiwanStockParValueChange
 
-- Data range: 2020-01-01 ~ now
+- Data range: 2019-09-09 ~ now
 - Data maintenance log: [View past TaiwanStockParValueChange corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockParValueChange)
 
 !!! example
