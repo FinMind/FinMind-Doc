@@ -2736,7 +2736,7 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
 ----------------------------------
 #### Taiwan Stock Suspension Announcement TaiwanStockSuspended (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
-- Data range: 2011-10-06 ~ now
+- Data range: 2011-09-29 ~ now
 - Records announcements of trading suspension on individual stocks due to material information, shareholder meetings, disposition, etc., including suspension start date/time and expected resumption date/time.
 - Data maintenance log: [View past TaiwanStockSuspended corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSuspended)
 
