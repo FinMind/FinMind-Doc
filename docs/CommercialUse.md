@@ -1,5 +1,5 @@
 ---
-description: FinMind 商業使用 Q&A：商業用途方案、整合產品用於商業行為、使用者以自己的 FinMind 帳號使用、財報 PDF 與來源標示。
+description: FinMind 商業使用 Q&A：商業用途方案、無盈利使用（如發表研究或回測結果）、整合產品用於商業行為、使用者以自己的 FinMind 帳號使用、財報 PDF 與來源標示。
 hide:
     - toc
 ---
@@ -15,6 +15,16 @@ hide:
       <span class="qa-v qa-v--plan">Sponsor Pro</span>
       <div class="qa-body">
       <p>SaaS、AI、App、公司內部系統等商業用途，請選 Sponsor Pro。</p>
+      </div>
+    </div>
+  </div>
+  <div class="qa-item">
+    <p class="qa-q">沒有收費、沒有盈利，例如在公司網站發表研究或回測結果，需要 Sponsor Pro 嗎？</p>
+    <div class="qa-a">
+      <span class="qa-v qa-v--plan">Sponsor 即可</span>
+      <div class="qa-body">
+      <p>不需要。公司身分、發在公司網站，不等於商業用途；沒有變現，Sponsor 即可。有付費內容、販售策略或訊號、付費服務、對外販售的產品等變現時，再升級 Sponsor Pro。</p>
+      <p class="qa-note">仍請標示資料來源「FinMind」，勿再散布原始資料，即時資料不得直接呈現於對外介面。</p>
       </div>
     </div>
   </div>

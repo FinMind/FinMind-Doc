@@ -1,5 +1,5 @@
 ---
-description: FinMind commercial use Q&A — which plan to choose, integrating data into products for commercial use, users with their own FinMind accounts, financial report PDFs, and attribution.
+description: FinMind commercial use Q&A — which plan to choose, no-profit use (e.g. publishing research or backtest results), integrating data into products for commercial use, users with their own FinMind accounts, financial report PDFs, and attribution.
 hide:
     - toc
 ---
@@ -15,6 +15,16 @@ Building a product or serving clients with FinMind? These questions cover it.
       <span class="qa-v qa-v--plan">Sponsor Pro</span>
       <div class="qa-body">
       <p>Commercial use such as SaaS, AI, apps, and internal company systems requires Sponsor Pro.</p>
+      </div>
+    </div>
+  </div>
+  <div class="qa-item">
+    <p class="qa-q">No fees, no profit, e.g. publishing research or backtest results on our company website. Do we need Sponsor Pro?</p>
+    <div class="qa-a">
+      <span class="qa-v qa-v--plan">Sponsor</span>
+      <div class="qa-body">
+      <p>No. Being a company or publishing on a company website doesn't by itself make it commercial use; if it isn't monetized, Sponsor is enough. Upgrade to Sponsor Pro once you monetize, e.g. paid content, selling strategies or signals, paid services, or products sold to others.</p>
+      <p class="qa-note">Still credit "FinMind", don't redistribute the raw data, and don't display real-time data directly on public interfaces.</p>
       </div>
     </div>
   </div>
