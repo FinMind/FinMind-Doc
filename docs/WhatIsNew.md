@@ -1,3 +1,8 @@
+#### 2026-12-26
+* **資料校正公告**：以下資料集已修正並重新產製（API 與整日下載檔皆已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
+    * 逐筆與分 K：[TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)
+* 補上 [TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period) 部分個股的 14:30 盤後定價成交（API 與整日下載檔皆可取得），日期區間請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)，曾下載這些日期的使用者可重新取得
+
 #### 2026-12-24
 * [商業使用 Q&A](https://finmind.github.io/CommercialUse/) 新增說明：個人使用、沒有收費、沒有盈利，Sponsor 即可；公司使用（即使不收費，例如在公司網站發表研究或回測結果）視為商業用途，請選 Sponsor Pro；個人有變現（付費內容、販售策略或訊號、付費服務、對外販售的產品等）也請升級 Sponsor Pro
 
