@@ -11,6 +11,7 @@ The usage of each dataset is explained one by one below. For the specific datase
 #### Europe Stock List EuropeStockInfo
 
 - This dataset primarily lists the names, codes, and industry categories of all European listed and OTC stocks.
+- Data maintenance log: [View past EuropeStockInfo corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/EuropeStockInfo)
 
 !!! example
    ```python
@@ -48,6 +49,8 @@ The usage of each dataset is explained one by one below. For the specific datase
         ```
 
 #### Europe Stock Price Table EuropeStockPrice
+
+- Data maintenance log: [View past EuropeStockPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/EuropeStockPrice)
 
 !!! example
    ```python

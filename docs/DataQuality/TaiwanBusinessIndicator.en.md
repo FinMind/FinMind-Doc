@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Time series |
 | Data period | 1990-01-01 to 2026-10-01 |
 | Scope of this run | 9 queries, 442 rows checked |
@@ -31,7 +31,7 @@
 
 ## Coverage notes
 
-- The data source does not provide the monitoring score or light for 1982-01 to 1983-12, so monitoring is 0 and monitoring_color is "-" for this period.
+- The data source does not provide the monitoring score or light for 1982-01 to 1983-12, so monitoring is 0 and monitoring_color is "-" for this period. (Verified on 2026-12-01)
 
 ## Data maintenance log
 

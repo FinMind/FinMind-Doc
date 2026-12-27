@@ -5,16 +5,16 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Daily (trading days) |
-| Data period | 2007-01-02 to 2026-12-02 |
-| Scope of this run | 158 queries, 44,329 rows checked |
+| Data period | 2007-01-02 to 2026-12-18 |
+| Scope of this run | 157 queries, 44,586 rows checked |
 
 ## Key indicators
 
 | Check | Result | Details |
 |---|---|---|
-| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-02, in sync with the most recent trading day |
+| Update timeliness | <span class="dq-pill dq-pill--pass">Passed</span> | Latest date 2026-12-18, in sync with the most recent trading day |
 | Trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | 70 trading days sampled, 70 with data (100.0%) |
 | Make-up trading-day coverage | <span class="dq-pill dq-pill--pass">Passed</span> | All 22 Saturday make-up trading days checked, 22 with data (100.0%) |
 | Match rate vs. official sources | <span class="dq-pill dq-pill--pass">Passed</span> | Sampled 2026-11-27; 2026-11-30; 2021-11-30; 2016-11-30 — recomputed from official public data and compared row by row: 2366 of 2366 match (100.00%) |
@@ -26,7 +26,7 @@
 |---|---|---|
 | Consistency across query styles | <span class="dq-pill dq-pill--pass">Passed</span> | Single-day, range and per-id queries return the same data |
 | Field format consistency | <span class="dq-pill dq-pill--pass">Passed</span> | Field formats consistent across years |
-| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 44,329 rows checked, all rules passed |
+| Value and key consistency | <span class="dq-pill dq-pill--pass">Passed</span> | 44,586 rows checked, all rules passed |
 | Day-level content uniqueness | <span class="dq-pill dq-pill--pass">Passed</span> | Each day's content is distinct |
 
 ## Coverage notes
@@ -42,7 +42,7 @@ No recent maintenance notices for this dataset; see [What's New](https://finmind
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanFuturesOpenInterestLargeTraders&start_date=2026-12-02&end_date=2026-12-02
+dataset=TaiwanFuturesOpenInterestLargeTraders&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

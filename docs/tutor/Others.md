@@ -3,6 +3,7 @@
 #### CnnFearGreedIndex 恐懼與貪婪指數(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
 - 資料區間：2011-01-03 ~ now
+- 資料維護紀錄：[查看 CnnFearGreedIndex 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/CnnFearGreedIndex)
 
 !!! example
     ```python

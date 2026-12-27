@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Reference list |
 | Data period | 1995-09-23 to 2026-11-18 |
 | Scope of this run | 2 queries, 729 rows checked |
@@ -35,7 +35,7 @@ No coverage notes for this dataset in this edition.
 
 ## Data maintenance log
 
-No recent maintenance notices for this dataset; see [What's New](https://finmind.github.io/en/WhatIsNew/) for all notices.
+- 2026-09-01: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-01))
 
 ## Reproduce this check
 

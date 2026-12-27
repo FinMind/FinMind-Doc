@@ -12,6 +12,7 @@ The usage of each dataset is explained one by one below. For the specific datase
 #### US Stock List USStockInfo
 
 - This dataset primarily lists the names, codes, and industry categories of all US listed and OTC stocks.
+- Data maintenance log: [View past USStockInfo corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockInfo)
 
 !!! example
     ```python
@@ -55,6 +56,7 @@ The usage of each dataset is explained one by one below. For the specific datase
 #### US Stock Minute K Price Table USStockPriceMinute (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
 - Data update time **08:00 daily**. Actual update time is based on the API data.
+- Data maintenance log: [View past USStockPriceMinute corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockPriceMinute)
 
 !!! example
     ```python
@@ -99,6 +101,7 @@ The usage of each dataset is explained one by one below. For the specific datase
 #### US Stock Price Table USStockPrice
 
 - Data update time **08:00 daily**. Actual update time is based on the API data.
+- Data maintenance log: [View past USStockPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockPrice)
 
 !!! example
     ```python

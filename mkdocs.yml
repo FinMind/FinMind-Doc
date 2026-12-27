@@ -66,6 +66,7 @@ nav:
     - 方案與價格:
         - 方案說明: "Pricing.md"
         - 商業使用 Q&A: "CommercialUse.md"
+        - 經銷商合作方案: "Partner.md"
     - 資料集:
         - 台灣市場:
             - 總覽: "tutor/TaiwanMarket/DataList.md"
@@ -196,6 +197,7 @@ plugins:
                 方案與價格: Pricing
                 方案說明: Plans
                 商業使用 Q&A: Commercial Use Q&A
+                經銷商合作方案: Reseller Program
                 資料集: Datasets
                 台灣市場: Taiwan Market
                 技術面: Technical

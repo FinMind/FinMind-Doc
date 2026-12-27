@@ -5,16 +5,16 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-12-03 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 事件日 |
-| 資料期間 | 2011-06-22 ～ 2026-12-01 |
+| 資料期間 | 2011-06-22 ～ 2026-12-18 |
 | 本期驗證規模 | 查詢 36 次、檢查 984 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-01 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-18 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 上個月起往前 3 個月；5、10 年前同期間，逐筆對照官方公開資料：交叉核對 73 筆，一致 73 筆（100.00%） |
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockConvertibleBondPutProvision&start_date=2026-12-01&end_date=2026-12-01
+dataset=TaiwanStockConvertibleBondPutProvision&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

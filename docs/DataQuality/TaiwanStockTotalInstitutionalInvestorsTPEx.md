@@ -5,28 +5,28 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-12-12 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 日頻（交易日） |
-| 資料期間 | 2007-01-02 ～ 2026-12-11 |
-| 本期驗證規模 | 查詢 36 次、檢查 24,697 列 |
+| 資料期間 | 2007-01-02 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 154 次、檢查 481 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-11，與最近交易日同步 |
-| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 全期 4,899 個交易日逐日查核，有資料 4,899（100.0%） |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新資料日 2026-12-18，與最近交易日同步 |
+| 交易日涵蓋率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 70 個交易日，有資料 70（100.0%） |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--pass">通過</span> | 期間內 22 個週六補行交易日全數查核，有資料 22（100.0%） |
-| 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 21 個交易日（含 2007-01-02、2014-12-01、2017-01-03、2018-01-12、2026-12-11 等各時期代表日），逐欄對照官方公開資料：交叉核對 200 欄，一致 200 欄（100.00%） |
+| 與官方來源一致率 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入官方來源交叉核對 |
 | 跨資料集一致性 | <span class="dq-pill dq-pill--planned">規劃中</span> | 規劃於後續納入跨資料集交叉核對 |
 
 ## 其他檢查
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間查詢結果一致：抽樣 10 個單日、4 個年度區間，與全期查詢同日資料逐列相同 |
-| 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致；各時期的法人類別依官方報表分類 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 24,697 列，全部規則通過：數值非負，合計（total）等於外資及陸資（不含外資自營商）、投信、自營商各項加總，買進與賣出各 9,798 筆全數相符 |
+| 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
+| 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 481 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--pass">通過</span> | 各日內容皆獨立 |
 
 ## 資料特性說明
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockTotalInstitutionalInvestorsTPEx&start_date=2026-12-11&end_date=2026-12-11
+dataset=TaiwanStockTotalInstitutionalInvestorsTPEx&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

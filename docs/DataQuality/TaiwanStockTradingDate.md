@@ -5,9 +5,9 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-12-03 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 清單型 |
-| 資料期間 | 1999-01-05 ～ 2026-12-03 |
+| 資料期間 | 1999-01-05 ～ 2026-12-18 |
 | 本期驗證規模 | 查詢 2 次、檢查 7,177 列 |
 
 ## 主要指標
@@ -35,14 +35,14 @@
 
 ## 資料維護紀錄
 
-本資料集近期沒有資料維護公告；所有公告見[更新公告](https://finmind.github.io/WhatIsNew/)。
+- 2026-09-20：依官方來源更新（詳見[更新公告](https://finmind.github.io/WhatIsNew/#2026-09-20)）
 
 ## 可重現查詢
 
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockTradingDate&start_date=2026-12-03&end_date=2026-12-03
+dataset=TaiwanStockTradingDate&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

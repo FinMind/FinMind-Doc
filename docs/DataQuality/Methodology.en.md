@@ -21,7 +21,7 @@ Every month each dataset goes through 9 automated checks covering update timelin
 <span class="dq-pillar__no">03</span>
 **Kept in sync with official sources**
 
-When an official source updates or supplements its data, we update ours and explain it in [What's New](../WhatIsNew.md); each dataset report lists the related data maintenance entries.
+When an official source updates or supplements its data, we update ours and explain it in [What's New](../WhatIsNew.md); each dataset report lists the related data maintenance entries. To browse past corrections and backfills by dataset, see the [data maintenance log](https://finmindtrade.com/analysis/#/data/data_quality/corrections) on the FinMind website.
 </div>
 </div>
 
@@ -48,6 +48,9 @@ Each dataset runs the checks that apply to its type; checks that do not apply (f
 | <span class="dq-pill dq-pill--ok">Validated</span> | Every applicable check passed for this dataset in this edition. |
 | <span class="dq-pill dq-pill--pass">Passed</span> | The check passed in this edition. |
 | <span class="dq-pill dq-pill--note">Coverage note</span> | The result reflects a characteristic of the data itself (for example, when the official source began publishing, or market trading rules); the report explains it. |
+| <span class="dq-pill dq-pill--in_progress">Being completed</span> | Some data for this check is still being added; not counted as passed. |
+| <span class="dq-pill dq-pill--under_review">Under review</span> | The check was run and its result is being reviewed; not counted as passed. The report is updated afterwards. |
+| <span class="dq-pill dq-pill--not_compared">Not compared this edition</span> | The comparison was not run in this edition; not counted as passed. It is included again in the next edition. |
 | <span class="dq-pill dq-pill--na">N/A</span> | The check does not apply to this type of data. |
 | <span class="dq-pill dq-pill--planned">Planned</span> | The dataset will be added to this check in a later edition (currently used for cross-dataset consistency). |
 

@@ -15,11 +15,11 @@ Uptime is measured from real API traffic, **request by request**. The full formu
 **1. Valid requests**
 
 ```text
-valid requests = successful requests (2xx / 3xx) + server-side errors
+valid requests = successful requests (2xx / 3xx) + failed requests (5xx / 499)
 ```
 
-- A **server-side error** means an HTTP **5xx** response.
-- **Client errors** (e.g. `400` / `403` / `404` / `429`), along with connections closed by the client before a response was delivered, are **not** counted as valid requests and do **not** affect uptime.
+- A **failed request** means an HTTP **5xx** response, or a connection closed before a response was delivered (HTTP **499**).
+- Other **client errors** (e.g. `400` / `403` / `404` / `429`) are **not** counted as valid requests and do **not** affect uptime.
 
 **2. Uptime**
 
@@ -33,7 +33,7 @@ uptime % = successful requests ÷ valid requests × 100
 
 ??? note "Why uptime is request-based"
 
-    With requests as the denominator, an error rate is reflected **proportionally** in uptime: if 1.6% of the requests in a window end in a server-side error, uptime for that window is 98.4%.
+    With requests as the denominator, an error rate is reflected **proportionally** in uptime: if 1.6% of the requests in a window fail, uptime for that window is 98.4%.
 
     If uptime were instead measured by whether each block of time counts as "down", a persistent but low error rate would leave every block looking healthy and uptime pinned at 100%, hiding an ongoing degradation. Counting requests avoids that blind spot and matches the failure rate you actually experience.
 

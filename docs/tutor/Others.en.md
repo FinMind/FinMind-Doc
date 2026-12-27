@@ -3,6 +3,7 @@
 #### CnnFearGreedIndex (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
 - Data range: 2011-01-03 ~ now
+- Data maintenance log: [View past CnnFearGreedIndex corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/CnnFearGreedIndex)
 
 !!! example
     ```python

@@ -5,16 +5,16 @@
 | 項目 | 內容 |
 |---|---|
 | 驗證結果 | <span class="dq-pill dq-pill--ok">已驗證</span> |
-| 檢測日期 | 2026-12-03 |
+| 檢測日期 | 2026-12-20 |
 | 資料類型 | 事件日 |
-| 資料期間 | 2015-01-20 ～ 2026-12-02 |
-| 本期驗證規模 | 查詢 32 次、檢查 39,234 列 |
+| 資料期間 | 2015-01-20 ～ 2026-12-18 |
+| 本期驗證規模 | 查詢 32 次、檢查 39,275 列 |
 
 ## 主要指標
 
 | 檢測項目 | 結果 | 說明 |
 |---|---|---|
-| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-02 |
+| 資料更新時效 | <span class="dq-pill dq-pill--pass">通過</span> | 最新事件日 2026-12-18 |
 | 交易日涵蓋率 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 補行交易日涵蓋 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 | 與官方來源一致率 | <span class="dq-pill dq-pill--pass">通過</span> | 抽樣 2026-11、2021-11，逐筆對照官方公開資料：交叉核對 414 筆，一致 414 筆（100.00%） |
@@ -26,7 +26,7 @@
 |---|---|---|
 | 查詢方式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 單日、區間、指定代號查詢結果一致 |
 | 欄位格式一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 各年度欄位格式一致 |
-| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 39,234 列，全部規則通過 |
+| 數值與主鍵一致性 | <span class="dq-pill dq-pill--pass">通過</span> | 檢查 39,275 列，全部規則通過 |
 | 每日內容獨立性 | <span class="dq-pill dq-pill--na">不適用</span> | 此類資料不適用 |
 
 ## 資料特性說明
@@ -42,7 +42,7 @@
 以下參數可直接帶入 `https://api.finmindtrade.com/api/v4/data` 自行驗證（需自備 token）：
 
 ```text
-dataset=TaiwanStockMarginShortSaleSuspension&start_date=2026-12-02&end_date=2026-12-02
+dataset=TaiwanStockMarginShortSaleSuspension&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

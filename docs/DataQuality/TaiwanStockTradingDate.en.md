@@ -5,9 +5,9 @@
 | Item | Value |
 |---|---|
 | Result | <span class="dq-pill dq-pill--ok">Validated</span> |
-| Check date | 2026-12-03 |
+| Check date | 2026-12-20 |
 | Data type | Reference list |
-| Data period | 1999-01-05 to 2026-12-03 |
+| Data period | 1999-01-05 to 2026-12-18 |
 | Scope of this run | 2 queries, 7,177 rows checked |
 
 ## Key indicators
@@ -35,14 +35,14 @@ No coverage notes for this dataset in this edition.
 
 ## Data maintenance log
 
-No recent maintenance notices for this dataset; see [What's New](https://finmind.github.io/en/WhatIsNew/) for all notices.
+- 2026-09-20: updated from official sources (see [What's New](https://finmind.github.io/en/WhatIsNew/#2026-09-20))
 
 ## Reproduce this check
 
 Send these parameters to `https://api.finmindtrade.com/api/v4/data` to verify on your own (your own token is required):
 
 ```text
-dataset=TaiwanStockTradingDate&start_date=2026-12-03&end_date=2026-12-03
+dataset=TaiwanStockTradingDate&start_date=2026-12-18&end_date=2026-12-18
 ```
 
 ---

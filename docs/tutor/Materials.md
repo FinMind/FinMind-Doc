@@ -14,6 +14,8 @@
 
 #### 黃金價格表 GoldPrice
 
+- 資料維護紀錄：[查看 GoldPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/GoldPrice)
+
 !!! example
      ```python
      import requests

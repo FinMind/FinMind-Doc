@@ -12,6 +12,7 @@
 #### 外幣對台幣資料表 TaiwanExchangeRate
 
 - 針對 USD 做示範
+- 資料維護紀錄：[查看 TaiwanExchangeRate 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanExchangeRate)
 
 !!! example
      ```python
