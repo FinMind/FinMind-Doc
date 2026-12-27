@@ -944,7 +944,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Data range: 2015-01-05 ~ now
 - Update: Mon-Fri 17:30
 - Params: dataset=TaiwanGoldSpotPrice, data_id=AU9901, start_date=2015-01-05, end_date=2015-01-09
-- Params (all codes, Backer/Sponsor): dataset=TaiwanGoldSpotPrice, start_date=2026-12-17, end_date=2026-12-17 (不帶 data_id，取得該日所有黃金現貨資料；不帶 end_date 則回傳 start_date 起的全部資料)
+- Params (all codes, Backer/Sponsor): dataset=TaiwanGoldSpotPrice, start_date=2026-12-17 (不帶 data_id，取得該日所有黃金現貨資料)
 - data_id: AU9901 (臺銀金, Bank of Taiwan gold), AU9902 (一銀金, First Bank gold)
 - Columns: date (str), stock_id (str), max (float64, highest trade price), min (float64, lowest trade price), average_price (float64, average trade price), Trading_Volume (int64, mace), Trading_turnover (int64, number of trades)
 - Note: prices are in TWD per mace (台錢; 1 mace = 3.75 grams) and Trading_Volume is in mace. Volumes before 2025-10-01 (when the trading unit changed from tael 台兩 to mace) have been converted to mace. This differs from GoldPrice (international gold price).
