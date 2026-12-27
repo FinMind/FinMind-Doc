@@ -58,8 +58,7 @@ paths:
             TaiwanVariousIndicators5Seconds, TaiwanStockStatisticsOfOrderBookAndTrade,
             TaiwanStockTradingDate, TaiwanStock10Year, TaiwanStockEvery5SecondsIndex,
             TaiwanStockInfoWithWarrant, TaiwanStockInfoWithWarrantSummary,
-            TaiwanStockSuspended, TaiwanStockDayTradingSuspension, TaiwanStockPriceLimit,
-            TaiwanGoldSpotPrice.
+            TaiwanStockSuspended, TaiwanStockDayTradingSuspension, TaiwanStockPriceLimit.
             Taiwan Chip: TaiwanStockMarginPurchaseShortSale, TaiwanStockTotalMarginPurchaseShortSale,
             TaiwanStockTotalMarginPurchaseShortSaleTPEx,
             TaiwanStockInstitutionalInvestorsBuySell, TaiwanStockTotalInstitutionalInvestors,
@@ -87,7 +86,8 @@ paths:
             Taiwan Convertible Bond: TaiwanStockConvertibleBondInfo, TaiwanStockConvertibleBondDaily,
             TaiwanStockConvertibleBondInstitutionalInvestors, TaiwanStockConvertibleBondDailyOverview,
             TaiwanAssetSwapFixedIncomeDaily, TaiwanAssetSwapOptionDaily.
-            Taiwan Others: TaiwanStockNews, TaiwanBusinessIndicator, TaiwanStockIndustryChain.
+            Taiwan Others: TaiwanStockNews, TaiwanBusinessIndicator, TaiwanStockIndustryChain,
+            TaiwanGoldSpotPrice.
             International: USStockInfo, USStockPrice, USStockPriceMinute,
             UKStockInfo, UKStockPrice, EuropeStockInfo, EuropeStockPrice,
             JapanStockInfo, JapanStockPrice.

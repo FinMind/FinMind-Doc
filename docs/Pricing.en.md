@@ -50,11 +50,11 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 
 ### Free
 
-- **Technical**: Taiwan stock info (incl. warrants), active ETF list, daily stock price, after-hours fixed-price trading, trading dates, sector price index, PER/PBR, 5-second order/trade statistics, TAIEX, day-trading targets and volume, total return indices, gold spot daily price
+- **Technical**: Taiwan stock info (incl. warrants), active ETF list, daily stock price, after-hours fixed-price trading, trading dates, sector price index, PER/PBR, 5-second order/trade statistics, TAIEX, day-trading targets and volume, total return indices
 - **Chip**: margin purchase / short sale (per stock, and market-wide for TWSE and TPEx), institutional investors buy/sell (per stock and market-wide), foreign shareholding, securities lending, short-sale suspension, margin quota balance, securities trader info
 - **Fundamental**: cash flow statement, income statement, balance sheet, dividend policy, ex-dividend results, monthly revenue, capital reduction / split / par-value change reference prices, delisting
 - **Derivative**: futures & options daily overview, futures & options real-time quote overview, futures daily, options daily, futures / options institutional investors, futures / options dealer daily volume
-- **Others**: news, gold price, crude oil (Brent, WTI), US stock price, exchange rates (19 currencies), central bank interest rates (12 countries), US government bond yields (1M–30Y, 12 maturities)
+- **Others**: news, gold price, Taiwan gold spot daily price, crude oil (Brent, WTI), US stock price, exchange rates (19 currencies), central bank interest rates (12 countries), US government bond yields (1M–30Y, 12 maturities)
 
 ### Backer (includes Free)
 
