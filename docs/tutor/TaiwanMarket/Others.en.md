@@ -1,5 +1,5 @@
 
-For Taiwan stock news and other data, we have 4 datasets, as listed below:
+For other Taiwan data, we have 4 datasets, as listed below:
 
 - [Related News Table TaiwanStockNews](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#related-news-table-taiwanstocknews)
 - [Taiwan Monthly Business Indicator Table TaiwanBusinessIndicator](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-monthly-business-indicator-table-taiwanbusinessindicator-only-available-to-backersponsor-members)

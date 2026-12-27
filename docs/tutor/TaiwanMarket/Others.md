@@ -1,5 +1,5 @@
 
-在台灣股票新聞面，我們擁有 4 種資料集，如下:
+在台灣其他資料，我們擁有 4 種資料集，如下:
 
 - [相關新聞表 TaiwanStockNews](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwanstocknews)
 - [台灣每月景氣對策信號表 TaiwanBusinessIndicator](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwanbusinessindicator-backersponsor)
