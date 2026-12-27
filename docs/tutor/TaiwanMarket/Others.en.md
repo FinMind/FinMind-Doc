@@ -234,6 +234,7 @@ For Taiwan stock news and other data, we have 4 datasets, as listed below:
         df = api.taiwan_gold_spot_price(
             stock_id='AU9901',
             start_date='2015-01-05',
+            end_date='2015-01-09',
         )
         ```
     === "Python-request"
@@ -247,6 +248,7 @@ For Taiwan stock news and other data, we have 4 datasets, as listed below:
             "dataset": "TaiwanGoldSpotPrice",
             "data_id": "AU9901",
             "start_date": "2015-01-05",
+            "end_date": "2015-01-09",
         }
         resp = requests.get(url, headers=headers, params=parameter)
         data = resp.json()
@@ -266,7 +268,8 @@ For Taiwan stock news and other data, we have 4 datasets, as listed below:
             query = list(
                 dataset="TaiwanGoldSpotPrice",
                 data_id= "AU9901",
-                start_date= "2015-01-05"
+                start_date= "2015-01-05",
+                end_date= "2015-01-09"
             ),
             add_headers(Authorization = paste("Bearer", token))
         )
