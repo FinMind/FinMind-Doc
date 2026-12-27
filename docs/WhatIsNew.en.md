@@ -1,3 +1,6 @@
+#### 2026-12-28
+* Added [Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-gold-spot-daily-price-taiwangoldspotprice), data range 2015-01-05 ~ now, with daily highest, lowest and average prices (TWD per mace), trading volume (mace) and number of trades for AU9901 (Bank of Taiwan gold) and AU9902 (First Bank gold)
+
 #### 2026-12-26
 * **Data correction notice**: the datasets below have been fixed and regenerated (both the API and whole-day download files are updated); see the [data maintenance log](https://finmindtrade.com/analysis/#/data/data_quality/corrections) on the FinMind website for the date ranges and details. **If you downloaded or queried data for the affected dates, please fetch it again**
     * Tick and minute K: [TaiwanStockPriceTick](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-historical-tick-data-table-taiwanstockpricetick-available-only-to-backer-sponsor-members), [TaiwanStockKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)

@@ -1,3 +1,6 @@
+#### 2026-12-28
+* 新增 [台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwangoldspotprice)，資料區間 2015-01-05 ~ now，提供 AU9901 臺銀金、AU9902 一銀金每日最高價、最低價、成交均價（元／台錢）、成交量（台錢）與成交筆數
+
 #### 2026-12-26
 * **資料校正公告**：以下資料集已修正並重新產製（API 與整日下載檔皆已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
     * 逐筆與分 K：[TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)

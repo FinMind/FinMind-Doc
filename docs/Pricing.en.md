@@ -30,10 +30,10 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 
 | Plan | Monthly | Yearly | API / Download Limit | Datasets | License |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| Free | Free | Free | 300 req/hour (600 req/hour for registered members) | 47 | Non-commercial |
-| Backer | NT$699 | NT$5,499 | 1,600 req/hour | 84 | Non-commercial |
-| **Sponsor** (recommended) | NT$999 | NT$8,888 | 6,000 req/hour | 103 | Non-commercial |
-| Sponsor Pro | NT$3,330 | NT$29,620 | 20,000 req/hour | 103 + whole-day all-symbol download | **Commercial** |
+| Free | Free | Free | 300 req/hour (600 req/hour for registered members) | 48 | Non-commercial |
+| Backer | NT$699 | NT$5,499 | 1,600 req/hour | 85 | Non-commercial |
+| **Sponsor** (recommended) | NT$999 | NT$8,888 | 6,000 req/hour | 104 | Non-commercial |
+| Sponsor Pro | NT$3,330 | NT$29,620 | 20,000 req/hour | 104 + whole-day all-symbol download | **Commercial** |
 
 - Each higher plan includes everything in the lower plans (Backer ⊃ Free, Sponsor ⊃ Backer, Sponsor Pro ⊃ Sponsor).
 - Check your current usage and quota via [API Usage Count](api_usage_count.md).
@@ -54,7 +54,7 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 - **Chip**: margin purchase / short sale (per stock, and market-wide for TWSE and TPEx), institutional investors buy/sell (per stock and market-wide), foreign shareholding, securities lending, short-sale suspension, margin quota balance, securities trader info
 - **Fundamental**: cash flow statement, income statement, balance sheet, dividend policy, ex-dividend results, monthly revenue, capital reduction / split / par-value change reference prices, delisting
 - **Derivative**: futures & options daily overview, futures & options real-time quote overview, futures daily, options daily, futures / options institutional investors, futures / options dealer daily volume
-- **Others**: news, gold price, crude oil (Brent, WTI), US stock price, exchange rates (19 currencies), central bank interest rates (12 countries), US government bond yields (1M–30Y, 12 maturities)
+- **Others**: news, gold price, Taiwan gold spot daily price, crude oil (Brent, WTI), US stock price, exchange rates (19 currencies), central bank interest rates (12 countries), US government bond yields (1M–30Y, 12 maturities)
 
 ### Backer (includes Free)
 

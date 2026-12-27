@@ -86,7 +86,8 @@ paths:
             Taiwan Convertible Bond: TaiwanStockConvertibleBondInfo, TaiwanStockConvertibleBondDaily,
             TaiwanStockConvertibleBondInstitutionalInvestors, TaiwanStockConvertibleBondDailyOverview,
             TaiwanAssetSwapFixedIncomeDaily, TaiwanAssetSwapOptionDaily.
-            Taiwan Others: TaiwanStockNews, TaiwanBusinessIndicator, TaiwanStockIndustryChain.
+            Taiwan Others: TaiwanStockNews, TaiwanBusinessIndicator, TaiwanStockIndustryChain,
+            TaiwanGoldSpotPrice.
             International: USStockInfo, USStockPrice, USStockPriceMinute,
             UKStockInfo, UKStockPrice, EuropeStockInfo, EuropeStockPrice,
             JapanStockInfo, JapanStockPrice.
@@ -100,6 +101,7 @@ paths:
           description: >
             Stock ID, futures ID, currency code, or other identifier.
             Examples: 2330 (TSMC), 2317 (Foxconn), TX (TAIEX Futures), TXO (TAIEX Options),
+            AU9901 (Taiwan gold spot),
             USD, EUR, JPY, FED, WTI, Brent, "United States 10-Year".
           schema:
             type: string
