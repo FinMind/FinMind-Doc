@@ -3049,6 +3049,11 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
         ```
 
 !!! output
+    === "DataFrame"
+        |    | date | futures_id | contract_date | price | dealer_code | dealer_name | buy | sell | trading_session |
+        |---:|:---|:---|:---|---:|:---|:---|---:|---:|:---|
+        |  0 | 2026-12-24 | TX | 202701 | 38200 | F002000 | 永豐期貨 | 0 | 1 | position |
+        |  1 | 2026-12-24 | TX | 202701 | 38200 | F034999 | 澳帝華期貨自營 | 1 | 0 | position |
     === "Schema"
         ```
         {
