@@ -2749,6 +2749,13 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
 - Data update time: **Monday to Friday every 3 hours**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanFuturesFinalSettlementPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesFinalSettlementPrice)
 
+??? note "Futures type `futures_type` and data range by futures category"
+    - `index`: stock index futures (e.g. TX)
+    - `stock`: single stock futures, from 2010-01 (the first contract month is 2010-02)
+    - `commodity`: commodity futures
+    - `fx`: currency futures — RHF and RTF from 2015-08-19; XEF and XJF from 2016-12-21; XBF and XAF from 2018-03-21
+    - `interest_rate`: interest rate futures — CPF (30-day commercial paper interest rate futures) 2003-01-16 ~ 2013-06-19, GBF (10-year government bond futures) 2004-03-10 ~ 2019-09-11
+
 !!! example
     === "Python-request"
         ```python
@@ -2823,7 +2830,7 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
         {
             date: str, # expiration date
             contract_month: str, # contract month
-            futures_type: str, # futures type (index/stock/commodity)
+            futures_type: str, # futures type (index/stock/commodity/fx/interest_rate)
             futures_id: str, # futures code
             futures_name: str, # futures name
             settlement_price: float64, # final settlement price

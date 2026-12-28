@@ -211,8 +211,8 @@
 ----------------------------------
 #### 資產負債表 TaiwanStockBalanceSheet
 
-- 資料區間：2011-12-01 ~ now
-- 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
+- 資料區間：1989-03-31 ~ now
+- 資料涵蓋：上市、上櫃、興櫃、公開發行公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
 - 資料維護紀錄：[查看 TaiwanStockBalanceSheet 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet)
 
 ??? note "金額單位、幣別與 `_per` 欄位"
@@ -220,6 +220,12 @@
     - **時點值**：資產負債表為各季末當日的餘額，沒有單季／累計之分。
     - **各季數值**：與公開資訊觀測站該季財報相同，不採用隔年財報比較欄的重編數字。
     - **`_per` 結尾的 `type`**（例如 `TotalAssets_per`）：該科目占資產總額的百分比，單位為 %，不是金額；`TotalAssets_per` 即為 100。
+
+??? note "2011 年以前（舊制財報）的科目"
+    - **報表別**：2011 年（含）以前各季為個別報表，2012 年起為 IFRS 合併報表（少數 2011 年已採用 IFRS 的公司，依其該季財報格式列示）。
+    - **科目**：1989 ~ 2011 各季提供舊制財報的主要科目，共 13 個 `type`：`CashAndCashEquivalents`、`CurrentAssets`、`PropertyPlantAndEquipment`、`IntangibleAssets`、`TotalAssets`、`CurrentLiabilities`、`BondsPayable`、`Liabilities`、`CapitalStock`、`CapitalSurplus`、`RetainedEarnings`、`NoncontrollingInterests`、`Equity`；個別公司只列出該季財報有揭露的科目。
+    - **`origin_name`**：為舊制財報的科目名稱（例如「固定資產」「股東權益總計」）。
+    - **沒有 `_per` 欄位**：舊制財報期間不提供 `_per` 結尾的百分比 `type`。
 
 !!! example
     === "Package"
@@ -959,6 +965,7 @@
 
 - 資料區間：2002-02-01 ~ now
 - 資料涵蓋：上市、上櫃、興櫃公司，以 `stock_id` 區分（可搭配 `TaiwanStockInfo` 查詢市場別）
+- 已下市公司：2013 年以後下市的公司收錄至下市為止（例：2311、2325 至 2018-05）
 - 資料維護紀錄：[查看 TaiwanStockMonthRevenue 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue)
 
 ??? note "`create_time` 自 2026-04-21 起才有值，且代表進入 FinMind 資料庫的時間"
