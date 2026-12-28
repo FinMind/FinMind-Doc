@@ -1389,6 +1389,13 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 - Data update time: **Monday to Friday 23:30**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanStockDelisting corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockDelisting)
 
+??? note "Market, delisting reason, transfer date and date source"
+    - **One row per stock ID**: if a stock ID was terminated more than once, `date` is the last day it left regular trading. For companies that moved to the TPEx managed-stock board after delisting from TWSE, `date` is the TWSE delisting date.
+    - `market`: the market the stock was delisted from, `twse` (delisted from TWSE) or `tpex` (delisted from TPEx), same values as `type` in `TaiwanStockInfo`.
+    - `reason`: the official TPEx delisting category (in Chinese), one of 7: 被合併或參與股份轉換而終止上櫃之公司 (merger or share swap), 參與轉換設立金控而終止上櫃之公司 (financial holding company formation), 轉上市而終止上櫃之公司 (transferred to TWSE), 取消第二類股時，轉列興櫃或公開發行公司 (moved to emerging / public company when Class II stocks were abolished), 因有拒絕往來或退票紀錄而終止上櫃之公司 (bank account rejection or bounced checks), 因其他原因終止上櫃者 (other reasons), 管理股票終止上櫃者 (managed stock terminated). The TWSE delisting list does not provide a reason, so `reason` is an empty string when `market` is `twse`.
+    - `transfer_date`: the date the stock moved from TPEx to TWSE. For rows whose `reason` is 轉上市而終止上櫃之公司 it equals `date` (early transfers usually switched to a new stock ID, so the old ID stopped trading); for TWSE-delisted companies that had earlier moved from TPEx, it is that transfer date. Empty string otherwise.
+    - `date_source`: `official` means the date comes from the official TWSE / TPEx delisting lists; `estimated` means the stock is not on the official lists (some ETFs and a few delisted companies) and the date is estimated as its last trading day.
+
 !!! example
     === "Package"
         ```python
@@ -1458,19 +1465,23 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 !!! output
     === "DataFrame"
-        |    | date       |   stock_id |   stock_name |
-        |---:|:-----------|-----------:|-------------:|
-        |  0 | 2005-10-04 |       1204 |          津津 |
-        |  1 | 2001-11-01 |       1230 |      聯成食品 |
-        |  2 | 2005-10-04 |       1306 |      合發興業 |
-        |  3 | 2006-06-26 |       1408 |      中興紡織 |
-        |  4 | 2002-11-08 |       1431 |      新燕實業 |
+        |    | date       |   stock_id | stock_name   | market   | reason                             | transfer_date   | date_source   |
+        |---:|:-----------|-----------:|:-------------|:---------|:-----------------------------------|:----------------|:--------------|
+        |  0 | 2026-03-27 |       3454 | 晶睿         | twse     |                                    | 2011-07-22      | official      |
+        |  1 | 2006-06-26 |       1408 | 中興紡織     | twse     |                                    |                 | official      |
+        |  2 | 2002-08-26 |       4901 | 台灣大哥大   | tpex     | 轉上市而終止上櫃之公司             | 2002-08-26      | official      |
+        |  3 | 2022-04-29 |       8406 | 金可-KY      | tpex     | 被合併或參與股份轉換而終止上櫃之公司 |                 | official      |
+        |  4 | 2014-09-18 |       5326 | 漢磊         | tpex     |                                    |                 | estimated     |
     === "Schema"
         ```
         {
             date: str, # date
             stock_id: str, # stock code
-            stock_name: str # stock name
+            stock_name: str, # stock name
+            market: str, # market
+            reason: str, # delisting reason
+            transfer_date: str, # market transfer date
+            date_source: str # delisting date source
         }
         ```
 
