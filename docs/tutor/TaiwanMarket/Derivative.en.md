@@ -1,5 +1,5 @@
 
-In Taiwan stock derivatives data, we have 19 datasets, as follows:
+In Taiwan stock derivatives data, we have 21 datasets, as follows:
 
 - [Futures and Options Daily Trading Information Overview TaiwanFutOptDailyInfo](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-and-options-daily-trading-information-overview-taiwanfutoptdailyinfo)
 - [Futures Daily Trading Information TaiwanFuturesDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-daily-trading-information-taiwanfuturesdaily)
@@ -20,6 +20,8 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
 - [Futures Final Settlement Price TaiwanFuturesFinalSettlementPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-final-settlement-price-taiwanfuturesfinalsettlementprice-available-only-to-backer-sponsor-members)
 - [Options Final Settlement Price TaiwanOptionFinalSettlementPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-final-settlement-price-taiwanoptionfinalsettlementprice-available-only-to-backer-sponsor-members)
 - [TAIEX Options Volatility Index TaiwanOptionVix](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#taiex-options-volatility-index-taiwanoptionvix-available-only-to-backer-sponsor-members)
+- [Futures Block Trading Daily Report TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-block-trading-daily-report-taiwanfuturesblocktradingdailyreport-available-only-to-backer-sponsor-members)
+- [Options Block Trading Daily Report TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-block-trading-daily-report-taiwanoptionblocktradingdailyreport-available-only-to-backer-sponsor-members)
 
 ----------------------------------
 #### Futures and Options Daily Trading Information Overview TaiwanFutOptDailyInfo
@@ -2993,5 +2995,176 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
             vix: float64 # volatility index
         }
         ```
+
+----------------------------------
+#### Futures Block Trading Daily Report TaiwanFuturesBlockTradingDailyReport (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+- Buy and sell volume of futures block trades by futures dealer, for each contract and price
+- Data range: 2026-12-24 ~ now
+- Each request returns one day of data: only `start_date` is required, and `end_date` is not needed
+- `data_id` is the futures code (e.g. `TX`) and is optional; omit it to get all products for that day
+
+??? note "How to read this data"
+    - Each row is one futures dealer's total for one contract at one price, not an individual trade. When several dealers buy or sell at the same price, the data does not show who traded with whom.
+    - Rows whose `dealer_code` ends in `999` and whose `dealer_name` contains 「自營」 are the futures dealer's proprietary trades. Other rows should not be treated as the dealer's own positions.
+    - Days without block trades have no data.
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesBlockTradingDailyReport",
+            "data_id": "TX", # optional; omit it to get all products for that day
+            "start_date": "2026-12-24",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # Refer to login to obtain the token
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesBlockTradingDailyReport",
+                data_id="TX", # optional; omit it to get all products for that day
+                start_date="2026-12-24"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+
+!!! output
+    === "Schema"
+        ```
+        {
+            date: str, # trading date
+            futures_id: str, # futures code, e.g. TX
+            contract_date: str, # contract month, e.g. 202701
+            price: float64, # trade price
+            dealer_code: str, # futures dealer code, 7 characters, e.g. F002000
+            dealer_name: str, # futures dealer name (in Chinese)
+            buy: int64, # buy volume (contracts)
+            sell: int64, # sell volume (contracts)
+            trading_session: str # trading session: position = regular session, after_market = after-hours session
+        }
+        ```
+    === "Fields"
+        | Field | Type | Description |
+        |:---|:---|:---|
+        | `date` | str | trading date |
+        | `futures_id` | str | futures code, e.g. TX |
+        | `contract_date` | str | contract month, e.g. 202701 |
+        | `price` | float64 | trade price |
+        | `dealer_code` | str | futures dealer code, 7 characters, e.g. F002000 |
+        | `dealer_name` | str | futures dealer name (in Chinese) |
+        | `buy` | int64 | buy volume (contracts) |
+        | `sell` | int64 | sell volume (contracts) |
+        | `trading_session` | str | trading session: `position` = regular session, `after_market` = after-hours session |
+
+----------------------------------
+#### Options Block Trading Daily Report TaiwanOptionBlockTradingDailyReport (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+- Buy and sell volume of options block trades by futures dealer, for each contract and price
+- Data range: 2026-12-24 ~ now
+- Each request returns one day of data: only `start_date` is required, and `end_date` is not needed
+- `data_id` is the option code (e.g. `TXO`) and is optional; omit it to get all products for that day
+
+??? note "How to read this data"
+    - Each row is one futures dealer's total for one contract at one price, not an individual trade. When several dealers buy or sell at the same price, the data does not show who traded with whom.
+    - Rows whose `dealer_code` ends in `999` and whose `dealer_name` contains 「自營」 are the futures dealer's proprietary trades. Other rows should not be treated as the dealer's own positions.
+    - Days without block trades have no data.
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanOptionBlockTradingDailyReport",
+            "data_id": "TXO", # optional; omit it to get all products for that day
+            "start_date": "2026-12-24",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # Refer to login to obtain the token
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanOptionBlockTradingDailyReport",
+                data_id="TXO", # optional; omit it to get all products for that day
+                start_date="2026-12-24"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | option_id | contract_date | strike_price | call_put | price | dealer_code | dealer_name | buy | sell | trading_session |
+        |---:|:---|:---|:---|---:|:---|---:|:---|:---|---:|---:|:---|
+        |  0 | 2026-12-24 | TXO | 202701 | 39300 | call | 965 | F002000 | 永豐期貨 | 433 | 0 | position |
+        |  1 | 2026-12-24 | TXO | 202701 | 39500 | call | 885 | F002000 | 永豐期貨 | 0 | 436 | position |
+        |  2 | 2026-12-24 | TXO | 202701 | 39300 | call | 965 | F034999 | 澳帝華期貨自營 | 0 | 433 | position |
+        |  3 | 2026-12-24 | TXO | 202701 | 39500 | call | 885 | F034999 | 澳帝華期貨自營 | 436 | 0 | position |
+    === "Schema"
+        ```
+        {
+            date: str, # trading date
+            option_id: str, # option code, e.g. TXO
+            contract_date: str, # contract month, e.g. 202701
+            strike_price: float64, # strike price
+            call_put: str, # call or put
+            price: float64, # trade price
+            dealer_code: str, # futures dealer code, 7 characters, e.g. F002000
+            dealer_name: str, # futures dealer name (in Chinese)
+            buy: int64, # buy volume (contracts)
+            sell: int64, # sell volume (contracts)
+            trading_session: str # trading session: position = regular session, after_market = after-hours session
+        }
+        ```
+    === "Fields"
+        | Field | Type | Description |
+        |:---|:---|:---|
+        | `date` | str | trading date |
+        | `option_id` | str | option code, e.g. TXO |
+        | `contract_date` | str | contract month, e.g. 202701 |
+        | `strike_price` | float64 | strike price |
+        | `call_put` | str | `call` or `put` |
+        | `price` | float64 | trade price |
+        | `dealer_code` | str | futures dealer code, 7 characters, e.g. F002000 |
+        | `dealer_name` | str | futures dealer name (in Chinese) |
+        | `buy` | int64 | buy volume (contracts) |
+        | `sell` | int64 | sell volume (contracts) |
+        | `trading_session` | str | trading session: `position` = regular session, `after_market` = after-hours session |
 
 ----------------------------------
