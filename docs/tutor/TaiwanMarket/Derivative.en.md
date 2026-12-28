@@ -1210,7 +1210,7 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
 ----------------------------------
 #### Futures Top Three Institutional Investors Trading TaiwanFuturesInstitutionalInvestors
 
-- Data range: 2018-06-05 ~ now
+- Data range: 2010-11-29 ~ now
 - Data update time: **Monday to Friday 18:00**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanFuturesInstitutionalInvestors corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesInstitutionalInvestors)
 
@@ -1394,7 +1394,7 @@ In Taiwan stock derivatives data, we have 19 datasets, as follows:
 ----------------------------------
 #### Options Top Three Institutional Investors Trading TaiwanOptionInstitutionalInvestors
 
-- Data range: 2018-06-05 ~ now
+- Data range: 2010-11-29 ~ now
 - Data update time: **Monday to Friday 16:00**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanOptionInstitutionalInvestors corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionInstitutionalInvestors)
 
