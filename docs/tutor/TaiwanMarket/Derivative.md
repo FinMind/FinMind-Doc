@@ -1212,7 +1212,7 @@
 ----------------------------------
 #### 期貨三大法人買賣 TaiwanFuturesInstitutionalInvestors
 
-- 資料區間：2018-06-05 ~ now
+- 資料區間：2010-11-29 ~ now
 - 資料更新時間 **星期一至五 18:00**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanFuturesInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesInstitutionalInvestors)
 
@@ -1396,7 +1396,7 @@
 ----------------------------------
 #### 選擇權三大法人買賣 TaiwanOptionInstitutionalInvestors
 
-- 資料區間：2018-06-05 ~ now
+- 資料區間：2010-11-29 ~ now
 - 資料更新時間 **星期一至五 16:00**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanOptionInstitutionalInvestors 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionInstitutionalInvestors)
 

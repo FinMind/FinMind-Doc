@@ -740,14 +740,14 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ### TaiwanFuturesInstitutionalInvestors (期貨三大法人買賣)
 - Tier: Free (with data_id) / Backer/Sponsor (all)
-- Data range: 2018-06-05 ~ now
+- Data range: 2010-11-29 ~ now
 - Params: dataset=TaiwanFuturesInstitutionalInvestors, data_id=TX, start_date=2020-04-01, end_date=2020-04-12
 - Params (all, Backer/Sponsor): dataset=TaiwanFuturesInstitutionalInvestors, start_date=2020-04-01 (不帶 data_id，取得該日所有期貨資料)
 - Columns: name, date, institutional_investors, long_deal_volume, long_deal_amount, short_deal_volume, short_deal_amount, long_open_interest_balance_volume, long_open_interest_balance_amount, short_open_interest_balance_volume, short_open_interest_balance_amount
 
 ### TaiwanOptionInstitutionalInvestors (選擇權三大法人買賣)
 - Tier: Free (with data_id) / Backer/Sponsor (all)
-- Data range: 2018-06-05 ~ now
+- Data range: 2010-11-29 ~ now
 - Params: dataset=TaiwanOptionInstitutionalInvestors, data_id=TXO, start_date=2020-04-01, end_date=2020-04-12
 - Params (all, Backer/Sponsor): dataset=TaiwanOptionInstitutionalInvestors, start_date=2020-04-01 (不帶 data_id，取得該日所有選擇權資料)
 - Columns: name, date, call_put, institutional_investors, long_deal_volume, long_deal_amount, short_deal_volume, short_deal_amount, long_open_interest_balance_volume, long_open_interest_balance_amount, short_open_interest_balance_volume, short_open_interest_balance_amount
