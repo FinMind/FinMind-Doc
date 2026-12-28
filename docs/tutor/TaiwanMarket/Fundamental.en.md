@@ -211,8 +211,8 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 ----------------------------------
 #### Balance Sheet TaiwanStockBalanceSheet
 
-- Data range: 2011-12-01 ~ now
-- Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
+- Data range: 1989-03-31 ~ now
+- Coverage: listed (TWSE), OTC (TPEx), emerging market and public companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
 - Data maintenance log: [View past TaiwanStockBalanceSheet corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockBalanceSheet)
 
 ??? note "Amount unit, currency and the `_per` items"
@@ -220,6 +220,12 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
     - **Point-in-time values**: the balance sheet shows balances as of each quarter-end date, so there is no single-quarter vs. cumulative distinction.
     - **Quarterly values**: each quarter matches that quarter's own financial report on MOPS; restated comparative figures from the following year's report are not used.
     - **`type` values ending in `_per`** (e.g. `TotalAssets_per`): the item as a percentage of total assets, in %, not an amount. `TotalAssets_per` is 100.
+
+??? note "Items for 2011 and earlier (pre-IFRS financial statements)"
+    - **Statement type**: quarters up to and including 2011 are individual (non-consolidated) statements; from 2012 onwards they are IFRS consolidated statements (the few companies that already adopted IFRS in 2011 follow the format of that quarter's report).
+    - **Items**: quarters from 1989 to 2011 provide the main items of the pre-IFRS statements, 13 `type` values in total: `CashAndCashEquivalents`, `CurrentAssets`, `PropertyPlantAndEquipment`, `IntangibleAssets`, `TotalAssets`, `CurrentLiabilities`, `BondsPayable`, `Liabilities`, `CapitalStock`, `CapitalSurplus`, `RetainedEarnings`, `NoncontrollingInterests`, `Equity`; each company only lists the items disclosed in that quarter's report.
+    - **`origin_name`**: the item name used in the pre-IFRS statements (e.g. 固定資產 / fixed assets, 股東權益總計 / total equity).
+    - **No `_per` items**: percentage `type` values ending in `_per` are not provided for the pre-IFRS period.
 
 !!! example
     === "Package"
@@ -959,6 +965,7 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 
 - Data range: 2002-02-01 ~ now
 - Coverage: listed (TWSE), OTC (TPEx) and emerging market companies, distinguished by `stock_id` (use `TaiwanStockInfo` to look up market type)
+- Delisted companies: companies delisted since 2013 are included up to their delisting (e.g. 2311 and 2325 up to 2018-05)
 - Data maintenance log: [View past TaiwanStockMonthRevenue corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockMonthRevenue)
 
 ??? note "`create_time` only exists from 2026-04-21 onwards, and reflects when the row entered the FinMind database"

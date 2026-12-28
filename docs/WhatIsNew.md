@@ -1,5 +1,10 @@
 #### 2026-12-28
 * 新增 [台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwangoldspotprice)，資料區間 2015-01-05 ~ now，提供 AU9901 臺銀金、AU9902 一銀金每日最高價、最低價、成交均價（元／台錢）、成交量（台錢）與成交筆數
+* 補上以下資料集的歷史資料（API 皆可取得），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)，曾下載這些日期的使用者可重新取得：
+    * [資產負債表 TaiwanStockBalanceSheet](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockbalancesheet)：資料區間延伸為 1989-03-31 ~ now（2011 年以前為舊制財報主要科目）
+    * [月營收表 TaiwanStockMonthRevenue](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockmonthrevenue)：補上 2013 年以後下市公司至下市為止的月營收
+    * [個股三大法人買賣表 TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysell)、[個股三大法人買賣表（寬表）TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysellwide)：補上上市股票 2005-01-03 ~ 2012-05-01
+    * [期貨最後結算價 TaiwanFuturesFinalSettlementPrice](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesfinalsettlementprice-backersponsor)：補上股票期貨 2010-01 ~ 2013-02、匯率期貨（2015-08-19 起）、利率期貨 CPF、GBF，`futures_type` 新增 `fx`、`interest_rate`
 
 #### 2026-12-26
 * **資料校正公告**：以下資料集已修正並重新產製（API 與整日下載檔皆已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**

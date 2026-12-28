@@ -1098,6 +1098,17 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
 
     If a scheduled event date falls on a market-wide closure (a typhoon suspension, for example) and is postponed, the adjustment follows **the day trading actually took place**, not the originally scheduled date.
 
+??? note "Events used for adjustment and their start dates"
+    Adjusted prices are computed from the events below; each event type is included from the following start date:
+
+    - **Ex-dividend / ex-rights**: TWSE-listed from 2003-05-05, TPEx-listed from 2007-12-17
+    - **Capital reduction**: TWSE-listed from 2011-01-25, TPEx-listed from 2013-01-16
+    - **Par value change**: from 2019-09-09 (the first case)
+
+    Events before these dates are not included in the adjustment, so for earlier periods the adjusted price is a fixed ratio of the raw price.
+
+    The `date` in the ex-dividend results (`TaiwanStockDividendResult`) is the officially scheduled date; if trading is suspended on that day and the event is postponed, the adjusted price automatically aligns with the day trading actually resumes (e.g. 1701 was scheduled to go ex-dividend on 2024-07-25, a market closure day, and the adjustment falls on 2024-07-26).
+
 !!! example
     === "Package"
         ```python

@@ -199,6 +199,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params (all stocks, Backer/Sponsor): dataset=TaiwanStockPriceAdj, start_date=2020-04-06 (不帶 data_id，取得該日所有股票資料)
 - Columns: date (str), stock_id (str), Trading_Volume (int64), Trading_money (int64), open (float64), max (float64), min (float64), close (float64), spread (float64), Trading_turnover (float32)
 - Note: Adjusted prices are computed backwards from the most recent trading day, so the adjusted price on an event day equals that day's raw price and the adjustment appears in the history before it. Ex-dividend/ex-rights, capital reduction, stock split and par value change factors are applied in the post-close update on the event day itself, not deferred to the next trading day. If a scheduled event date falls on a market-wide closure (e.g. a typhoon suspension) and is postponed, the adjustment follows the day trading actually took place, not the originally scheduled date.
+- Note (event coverage): adjustment includes ex-dividend/ex-rights events from 2003-05-05 (TWSE) / 2007-12-17 (TPEx), capital reduction from 2011-01-25 (TWSE) / 2013-01-16 (TPEx), and par value change from 2019-09-09 (first case). Events before these dates are not included, so for earlier periods the adjusted price is a fixed ratio of the raw price. TaiwanStockDividendResult.date is the officially scheduled date; when trading is suspended that day, the adjustment aligns with the day trading resumes (e.g. 1701: scheduled 2024-07-25, adjustment on 2024-07-26).
 - Note: On days where TWSE/TPEx publishes no traded price (open/max/min/close = 0 in TaiwanStockPrice), this table does NOT show 0 — it carries forward the previous trading day's adjusted price, while Trading_Volume keeps the day's actual value. Example: 2317 on 2025-07-30 is open=169.94, max=170.43, min=166.06, close=166.54 here (2025-07-29's adjusted price) with Trading_Volume=0, whereas TaiwanStockPrice shows 0 for all four price columns. Use this table for a price series with no 0 gaps; use TaiwanStockPrice's 0 to identify which days had no published price.
 
 ### TaiwanStockPriceTick (台灣股價歷史逐筆資料表)
@@ -585,8 +586,9 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ### TaiwanStockBalanceSheet (資產負債表)
 - Tier: Free (with data_id) / Backer/Sponsor (all stocks by start_date only)
-- Data range: 2011-12-01 ~ now
-- Coverage: 上市 (TWSE), 上櫃 (TPEx), 興櫃 (Emerging) 三市場，以 stock_id 區分
+- Data range: 1989-03-31 ~ now
+- Coverage: 上市 (TWSE), 上櫃 (TPEx), 興櫃 (Emerging), 公開發行公司，以 stock_id 區分
+- Pre-IFRS (1989 ~ 2011): 個別報表、舊制財報主要科目 13 個 type (CashAndCashEquivalents, CurrentAssets, PropertyPlantAndEquipment, IntangibleAssets, TotalAssets, CurrentLiabilities, BondsPayable, Liabilities, CapitalStock, CapitalSurplus, RetainedEarnings, NoncontrollingInterests, Equity)，origin_name 為舊制科目名，無 _per type；2012 起為 IFRS 合併報表
 - Params: dataset=TaiwanStockBalanceSheet, data_id=2330, start_date=2019-03-31
 - Params (all stocks, Backer/Sponsor): dataset=TaiwanStockBalanceSheet, start_date=2019-03-31 (不帶 data_id，取得該日所有股票資料)
 - Columns: date (str), stock_id (str), type (str), value (float64), origin_name (str)
@@ -618,7 +620,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 ### TaiwanStockMonthRevenue (月營收表)
 - Tier: Free (with data_id) / Backer/Sponsor (all stocks by start_date only)
 - Data range: 2002-02-01 ~ now
-- Coverage: 上市 (TWSE), 上櫃 (TPEx), 興櫃 (Emerging) 三市場，以 stock_id 區分
+- Coverage: 上市 (TWSE), 上櫃 (TPEx), 興櫃 (Emerging) 三市場，以 stock_id 區分；2013 年以後下市的公司收錄至下市為止
 - Params: dataset=TaiwanStockMonthRevenue, data_id=2330, start_date=2019-03-31
 - Params (all stocks, Backer/Sponsor): dataset=TaiwanStockMonthRevenue, start_date=2019-03-31 (不帶 data_id，取得該日所有股票資料)
 - Columns: date (str), stock_id (str), country (str), revenue (int64), revenue_month (int64), revenue_year (int64), create_time (str, 建立時間 YYYY-MM-DD; empty for older historical rows)
@@ -803,6 +805,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Data range: 1998-01-01 ~ now
 - Params: dataset=TaiwanFuturesFinalSettlementPrice, data_id=TX, start_date=2020-04-01, end_date=2020-04-12
 - Columns: date, contract_month, futures_type, futures_id, futures_name, settlement_price, underlying_code, notional_value
+- futures_type: index / stock (2010-01 ~) / commodity / fx (RHF, RTF 2015-08-19 ~; XEF, XJF 2016-12-21 ~; XBF, XAF 2018-03-21 ~) / interest_rate (CPF 2003-01-16 ~ 2013-06-19, GBF 2004-03-10 ~ 2019-09-11)
 
 ### TaiwanOptionFinalSettlementPrice (選擇權最後結算價)
 - Tier: Backer/Sponsor

@@ -2751,6 +2751,13 @@
 - 資料更新時間 **星期一至五 每3小時**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanFuturesFinalSettlementPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesFinalSettlementPrice)
 
+??? note "期貨類型 `futures_type` 與各類期貨的資料區間"
+    - `index`：股價指數期貨（例：TX）
+    - `stock`：股票期貨，2010-01 起（第一個到期月份為 2010-02）
+    - `commodity`：商品期貨
+    - `fx`：匯率期貨，RHF、RTF 2015-08-19 起；XEF、XJF 2016-12-21 起；XBF、XAF 2018-03-21 起
+    - `interest_rate`：利率期貨，CPF（30 天期商業本票利率期貨）2003-01-16 ~ 2013-06-19、GBF（10 年期政府公債期貨）2004-03-10 ~ 2019-09-11
+
 !!! example
     === "Python-request"
         ```python
@@ -2825,7 +2832,7 @@
         {
             date: str, # 到期日
             contract_month: str, # 契約月份
-            futures_type: str, # 期貨類型 (index/stock/commodity)
+            futures_type: str, # 期貨類型 (index/stock/commodity/fx/interest_rate)
             futures_id: str, # 期貨代碼
             futures_name: str, # 期貨名稱
             settlement_price: float64, # 最後結算價
