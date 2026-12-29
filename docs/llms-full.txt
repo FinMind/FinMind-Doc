@@ -146,13 +146,22 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ---
 
-## Taiwan Market - Technical (21 datasets)
+## Taiwan Market - Technical (22 datasets)
 
 ### TaiwanStockInfo (台股總覽)
 - Tier: Free
 - Params: dataset=TaiwanStockInfo
 - Columns: industry_category (str), stock_id (str), stock_name (str), type (str), date (str)
 - Note: one row per market the stock has belonged to. A stock that moved from the emerging board (興櫃) to TWSE/TPEX keeps its old `emerging` row, whose `date` is frozen at the day it left the emerging board, alongside a `twse`/`tpex` row carrying the current date. Take the row with the latest `date` per `stock_id` as the current market — filtering on `type == "emerging"` alone also returns stocks that have already transferred. This matters most for TaiwanStockPriceTick and TaiwanStockKBar, whose `volume` unit depends on the market (lots for TWSE/TPEX, shares for emerging).
+
+### TaiwanStockIndustryCategoryHistory (產業類別歷程)
+- Tier: Free
+- Data range: 2016-01-26 ~ now (TWSE/TPEX from 2016-01-26, emerging from 2018-07-19)
+- Update: Mon-Fri 19:00
+- Params: dataset=TaiwanStockIndustryCategoryHistory, data_id=2340 (optional; omit data_id to get all stocks; no date filter, start_date not required)
+- Columns: stock_id (str), seq (int64, period sequence number from 0 in chronological order), stock_name (str, last name observed in the period), type (str, twse/tpex/emerging), industry_category (str, official wording), start_date (str, first date the period was observed), end_date (str, last date the period was observed)
+- Note: start_date/end_date are observation dates, not official effective dates. The actual change date falls after the previous period's end_date and on or before this period's start_date. The last period's end_date equals the latest observation date, i.e. the current category. Early observation points are a few weeks to 2 years apart; after launch the table is updated every trading day. An official category rename or a change of market also starts a new period. Examples: 2340 光電業 -> 半導體業, 9930 其他業 -> 綠能環保.
+- Source: TWSE ISIN code list (證交所 ISIN 一覽表; historical points in time taken from web page archives)
 
 ### TaiwanStockInfoWithWarrant (台股總覽含權證)
 - Tier: Free

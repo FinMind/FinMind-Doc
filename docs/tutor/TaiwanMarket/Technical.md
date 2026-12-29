@@ -1,6 +1,7 @@
-在台股技術面，我們擁有 21 種資料集，如下:
+在台股技術面，我們擁有 22 種資料集，如下:
 
 - [台股總覽 TaiwanStockInfo](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockinfo)
+- [產業類別歷程 TaiwanStockIndustryCategoryHistory](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockindustrycategoryhistory)
 - [台股總覽(含權證) TaiwanStockInfoWithWarrant](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockinfowithwarrant)
 - [台股權證標的對照表 TaiwanStockInfoWithWarrantSummary](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockinfowithwarrantsummary-sponsor)
 - [台股交易日 TaiwanStockTradingDate](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstocktradingdate)
@@ -96,6 +97,95 @@
             stock_name: str, # 股票名稱
             type: str, # 市場別
             date: str # 更新日期
+        }
+        ```
+
+
+----------------------------------
+#### 產業類別歷程 TaiwanStockIndustryCategoryHistory
+
+- 提供台灣上市、上櫃、興櫃股票的產業類別變更歷程：每檔股票在哪段期間屬於哪個產業別。
+- 資料區間：2016-01-26 ~ now（上市、上櫃自 2016-01-26 起；興櫃自 2018-07-19 起）
+- 資料更新時間 **星期一至五 19:00**，實際更新時間以 API 資料為主
+- 資料來源：證交所 ISIN 一覽表（歷史時點取自網頁封存）
+- `data_id`（股票代號）可不帶，不帶時回傳全部股票的歷程；本表沒有日期篩選，`start_date` 可不帶。
+- `TaiwanStockInfo` 只保留每檔股票的現行分類；要查某個時點當時的產業別，請用本表。
+
+??? note "期間的意義：`start_date`、`end_date` 是觀察到的日期，不是官方生效日"
+    每一列代表同一檔股票連續觀察到相同市場別（`type`）與產業別（`industry_category`）的一段期間，`seq` 由 0 起依時間排序。`start_date` 是該段第一次觀察到的日期、`end_date` 是該段最後一次觀察到的日期，因此**實際變更日落在「上一段 `end_date` 之後、這一段 `start_date` 之前（含）」**。
+
+    - 每檔股票最後一段的 `end_date` 等於最新觀察日，該段即為現行分類。
+    - 早期的觀察時點間隔數週到 2 年不等，變更日只能確定落在上述區間內；上線後每個交易日更新，之後的變更可精確到 1 個交易日。
+    - 第一段的 `start_date` 是最早觀察日（上市、上櫃 2016-01-26，興櫃 2018-07-19），不代表該分類從這天才開始。
+    - 產業別保留官方原文，官方類別更名（例如 2023-07-03 起「觀光事業」改為「觀光餐旅」）也會切出新的一段；轉換市場別（例如上櫃轉上市）同樣會切出新的一段。
+    - 範例：2340 由「光電業」改為「半導體業」、9930 由「其他業」改為「綠能環保」。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_industry_category_history(
+            stock_id="2340",
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockIndustryCategoryHistory",
+            "data_id": "2340",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset = "TaiwanStockIndustryCategoryHistory",
+                data_id = "2340"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+!!! output
+    === "DataFrame"
+        |    |   stock_id |   seq | stock_name   | type   | industry_category   | start_date   | end_date   |
+        |---:|-----------:|------:|:-------------|:-------|:--------------------|:-------------|:-----------|
+        |  0 |       2340 |     0 | 台亞         | twse   | 光電業              | 2016-01-26   | 2022-02-20 |
+        |  1 |       2340 |     1 | 台亞         | twse   | 半導體業            | 2023-12-03   | 2026-12-29 |
+    === "Schema"
+        ```
+        {
+            stock_id: str, # 股票代碼
+            seq: int64, # 期間序號（0 起，依時間排序）
+            stock_name: str, # 股票名稱（該段最後一次觀察到的名稱）
+            type: str, # 市場別：twse 上市 / tpex 上櫃 / emerging 興櫃
+            industry_category: str, # 產業別（官方原文）
+            start_date: str, # 該段第一次觀察到的日期
+            end_date: str # 該段最後一次觀察到的日期
         }
         ```
 
