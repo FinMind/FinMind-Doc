@@ -645,7 +645,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Tier: Free
 - Data range: 1995-09-23 ~ now
 - Params: dataset=TaiwanStockDelisting
-- Columns: date (str), stock_id (str), stock_name (str)
+- Columns: date (str), stock_id (str), stock_name (str), market (str), reason (str), transfer_date (str), date_source (str)
 
 ### TaiwanStockMarketValueWeight (台股市值比重表)
 - Tier: Backer/Sponsor
@@ -678,7 +678,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ---
 
-## Taiwan Market - Derivative (19 datasets)
+## Taiwan Market - Derivative (21 datasets)
 
 ### TaiwanFutOptDailyInfo (期貨、選擇權日成交資訊總覽)
 - Tier: Free
@@ -819,6 +819,22 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Update: Mon-Sat 18:00
 - Params: dataset=TaiwanOptionVix, start_date=2026-06-01, end_date=2026-06-02
 - Columns: date (str), time (str), vix (float64)
+
+### TaiwanFuturesBlockTradingDailyReport (期貨鉅額交易買賣日報表)
+- Tier: Backer/Sponsor
+- Data range: 2026-12-24 ~ now
+- Params: dataset=TaiwanFuturesBlockTradingDailyReport, data_id=TX, start_date=2026-12-24 (one day per request; end_date not needed)
+- Params (all): dataset=TaiwanFuturesBlockTradingDailyReport, start_date=2026-12-24 (不帶 data_id，取得該日所有期貨資料)
+- Columns: date, futures_id, contract_date, price, dealer_code, dealer_name, buy, sell, trading_session
+- Note: each row is one futures dealer's total for one contract at one price, not an individual trade, so counterparties cannot be identified when several dealers trade at the same price. dealer_code ending in 999 with 自營 in dealer_name = the dealer's proprietary trades; other rows are not the dealer's own positions. trading_session: position = regular session, after_market = after-hours session. Days without block trades have no data.
+
+### TaiwanOptionBlockTradingDailyReport (選擇權鉅額交易買賣日報表)
+- Tier: Backer/Sponsor
+- Data range: 2026-12-24 ~ now
+- Params: dataset=TaiwanOptionBlockTradingDailyReport, data_id=TXO, start_date=2026-12-24 (one day per request; end_date not needed)
+- Params (all): dataset=TaiwanOptionBlockTradingDailyReport, start_date=2026-12-24 (不帶 data_id，取得該日所有選擇權資料)
+- Columns: date, option_id, contract_date, strike_price, call_put, price, dealer_code, dealer_name, buy, sell, trading_session
+- Note: each row is one futures dealer's total for one contract at one price, not an individual trade, so counterparties cannot be identified when several dealers trade at the same price. dealer_code ending in 999 with 自營 in dealer_name = the dealer's proprietary trades; other rows are not the dealer's own positions. trading_session: position = regular session, after_market = after-hours session. Days without block trades have no data.
 
 ---
 

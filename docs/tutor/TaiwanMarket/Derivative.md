@@ -1,5 +1,5 @@
 
-在台股衍生性商品資料，我們擁有 19 種資料集，如下:
+在台股衍生性商品資料，我們擁有 21 種資料集，如下:
 
 - [期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfutoptdailyinfo)
 - [期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)
@@ -20,6 +20,8 @@
 - [期貨最後結算價 TaiwanFuturesFinalSettlementPrice](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesfinalsettlementprice-backersponsor)
 - [選擇權最後結算價 TaiwanOptionFinalSettlementPrice](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionfinalsettlementprice-backersponsor)
 - [臺指選擇權波動率指數 TaiwanOptionVix](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionvix-backersponsor)
+- [期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreport-backersponsor)
+- [選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreport-backersponsor)
 
 ----------------------------------
 #### 期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo
@@ -2995,5 +2997,181 @@
             vix: float64 # 波動率指數
         }
         ```
+
+----------------------------------
+#### 期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
+
+- 提供期貨鉅額交易中，各期貨商在每個契約、每個價位的買進與賣出口數
+- 資料區間：2026-12-24 ~ now
+- 單次請求回傳一天資料：只需輸入 `start_date`，不需輸入 `end_date`
+- `data_id` 為期貨代碼（例：`TX`），可省略；省略時回傳當日全部商品
+
+??? note "資料解讀注意事項"
+    - 每列是「一家期貨商在一個契約、一個價位」的合計，不是逐筆成交；同價位有多家買方或賣方時，無法得知誰和誰成交。
+    - `dealer_code` 以 `999` 結尾、`dealer_name` 帶「自營」的是期貨商自營；其餘不能視為期貨商自己的部位。
+    - 沒有鉅額交易的日子沒有資料。
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesBlockTradingDailyReport",
+            "data_id": "TX", # 可省略，省略時回傳當日全部商品
+            "start_date": "2026-12-24",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # 參考登入，獲取金鑰
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesBlockTradingDailyReport",
+                data_id="TX", # 可省略，省略時回傳當日全部商品
+                start_date="2026-12-24"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | futures_id | contract_date | price | dealer_code | dealer_name | buy | sell | trading_session |
+        |---:|:---|:---|:---|---:|:---|:---|---:|---:|:---|
+        |  0 | 2026-12-24 | TX | 202701 | 38200 | F002000 | 永豐期貨 | 0 | 1 | position |
+        |  1 | 2026-12-24 | TX | 202701 | 38200 | F034999 | 澳帝華期貨自營 | 1 | 0 | position |
+    === "Schema"
+        ```
+        {
+            date: str, # 交易日期
+            futures_id: str, # 期貨代碼，如 TX
+            contract_date: str, # 契約月份，如 202701
+            price: float64, # 成交價
+            dealer_code: str, # 期貨商代號，7 碼，如 F002000
+            dealer_name: str, # 期貨商名稱
+            buy: int64, # 買進口數
+            sell: int64, # 賣出口數
+            trading_session: str # 交易時段，position 一般時段、after_market 盤後時段
+        }
+        ```
+    === "欄位說明"
+        | 欄位 | 型別 | 說明 |
+        |:---|:---|:---|
+        | `date` | str | 交易日期 |
+        | `futures_id` | str | 期貨代碼，如 TX |
+        | `contract_date` | str | 契約月份，如 202701 |
+        | `price` | float64 | 成交價 |
+        | `dealer_code` | str | 期貨商代號，7 碼，如 F002000 |
+        | `dealer_name` | str | 期貨商名稱 |
+        | `buy` | int64 | 買進口數 |
+        | `sell` | int64 | 賣出口數 |
+        | `trading_session` | str | 交易時段，`position` 一般時段、`after_market` 盤後時段 |
+
+----------------------------------
+#### 選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
+
+- 提供選擇權鉅額交易中，各期貨商在每個契約、每個價位的買進與賣出口數
+- 資料區間：2026-12-24 ~ now
+- 單次請求回傳一天資料：只需輸入 `start_date`，不需輸入 `end_date`
+- `data_id` 為選擇權代碼（例：`TXO`），可省略；省略時回傳當日全部商品
+
+??? note "資料解讀注意事項"
+    - 每列是「一家期貨商在一個契約、一個價位」的合計，不是逐筆成交；同價位有多家買方或賣方時，無法得知誰和誰成交。
+    - `dealer_code` 以 `999` 結尾、`dealer_name` 帶「自營」的是期貨商自營；其餘不能視為期貨商自己的部位。
+    - 沒有鉅額交易的日子沒有資料。
+
+!!! example
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanOptionBlockTradingDailyReport",
+            "data_id": "TXO", # 可省略，省略時回傳當日全部商品
+            "start_date": "2026-12-24",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # 參考登入，獲取金鑰
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanOptionBlockTradingDailyReport",
+                data_id="TXO", # 可省略，省略時回傳當日全部商品
+                start_date="2026-12-24"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | option_id | contract_date | strike_price | call_put | price | dealer_code | dealer_name | buy | sell | trading_session |
+        |---:|:---|:---|:---|---:|:---|---:|:---|:---|---:|---:|:---|
+        |  0 | 2026-12-24 | TXO | 202701 | 39300 | call | 965 | F002000 | 永豐期貨 | 433 | 0 | position |
+        |  1 | 2026-12-24 | TXO | 202701 | 39500 | call | 885 | F002000 | 永豐期貨 | 0 | 436 | position |
+        |  2 | 2026-12-24 | TXO | 202701 | 39300 | call | 965 | F034999 | 澳帝華期貨自營 | 0 | 433 | position |
+        |  3 | 2026-12-24 | TXO | 202701 | 39500 | call | 885 | F034999 | 澳帝華期貨自營 | 436 | 0 | position |
+    === "Schema"
+        ```
+        {
+            date: str, # 交易日期
+            option_id: str, # 選擇權代碼，如 TXO
+            contract_date: str, # 契約月份，如 202701
+            strike_price: float64, # 履約價
+            call_put: str, # 買賣權，call 買權、put 賣權
+            price: float64, # 成交價
+            dealer_code: str, # 期貨商代號，7 碼，如 F002000
+            dealer_name: str, # 期貨商名稱
+            buy: int64, # 買進口數
+            sell: int64, # 賣出口數
+            trading_session: str # 交易時段，position 一般時段、after_market 盤後時段
+        }
+        ```
+    === "欄位說明"
+        | 欄位 | 型別 | 說明 |
+        |:---|:---|:---|
+        | `date` | str | 交易日期 |
+        | `option_id` | str | 選擇權代碼，如 TXO |
+        | `contract_date` | str | 契約月份，如 202701 |
+        | `strike_price` | float64 | 履約價 |
+        | `call_put` | str | 買賣權，`call` 買權、`put` 賣權 |
+        | `price` | float64 | 成交價 |
+        | `dealer_code` | str | 期貨商代號，7 碼，如 F002000 |
+        | `dealer_name` | str | 期貨商名稱 |
+        | `buy` | int64 | 買進口數 |
+        | `sell` | int64 | 賣出口數 |
+        | `trading_session` | str | 交易時段，`position` 一般時段、`after_market` 盤後時段 |
 
 ----------------------------------
