@@ -645,7 +645,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Tier: Free
 - Data range: 1995-09-23 ~ now
 - Params: dataset=TaiwanStockDelisting
-- Columns: date (str), stock_id (str), stock_name (str)
+- Columns: date (str), stock_id (str), stock_name (str), market (str), reason (str), transfer_date (str), date_source (str)
 
 ### TaiwanStockMarketValueWeight (台股市值比重表)
 - Tier: Backer/Sponsor
