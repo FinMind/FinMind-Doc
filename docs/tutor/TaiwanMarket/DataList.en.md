@@ -1,4 +1,4 @@
-In the Taiwan financial market, we have 99 datasets, as listed below:
+In the Taiwan financial market, we have 101 datasets, as listed below:
 
 #### Technical
 
@@ -96,6 +96,8 @@ In the Taiwan financial market, we have 99 datasets, as listed below:
 - [Futures Final Settlement Price TaiwanFuturesFinalSettlementPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-final-settlement-price-taiwanfuturesfinalsettlementprice-available-only-to-backer-sponsor-members)
 - [Options Final Settlement Price TaiwanOptionFinalSettlementPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-final-settlement-price-taiwanoptionfinalsettlementprice-available-only-to-backer-sponsor-members)
 - [TAIEX Options Volatility Index TaiwanOptionVix](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#taiex-options-volatility-index-taiwanoptionvix-available-only-to-backer-sponsor-members)
+- [Futures Block Trading Daily Report TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-block-trading-daily-report-taiwanfuturesblocktradingdailyreport-available-only-to-backer-sponsor-members)
+- [Options Block Trading Daily Report TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-block-trading-daily-report-taiwanoptionblocktradingdailyreport-available-only-to-backer-sponsor-members)
 
 #### RealTime
 

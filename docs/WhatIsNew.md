@@ -1,3 +1,7 @@
+#### 2026-12-29
+* 新增 [期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreport-backersponsor)、[選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreport-backersponsor)，資料區間 2026-12-24 ~ now，提供各期貨商在每個契約、每個價位的買進與賣出口數
+* [台灣股票下市櫃表 TaiwanStockDelisting](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockdelisting) 新增 4 個欄位：市場別 `market`、下市原因 `reason`（僅終止上櫃的公司提供）、轉市場日 `transfer_date`、下市日來源 `date_source`
+
 #### 2026-12-28
 * 新增 [台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwangoldspotprice)，資料區間 2015-01-05 ~ now，提供 AU9901 臺銀金、AU9902 一銀金每日最高價、最低價、成交均價（元／台錢）、成交量（台錢）與成交筆數
 * 補上以下資料集的歷史資料（API 皆可取得），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)，曾下載這些日期的使用者可重新取得：
