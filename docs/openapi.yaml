@@ -52,7 +52,7 @@ paths:
           in: query
           required: true
           description: >
-            Dataset name. Taiwan Technical: TaiwanStockInfo, TaiwanStockPrice, TaiwanStockPriceAdj,
+            Dataset name. Taiwan Technical: TaiwanStockInfo, TaiwanStockIndustryCategoryHistory, TaiwanStockPrice, TaiwanStockPriceAdj,
             TaiwanStockPriceTick, TaiwanStockPER, TaiwanStockKBar, TaiwanStockWeekPrice,
             TaiwanStockMonthPrice, TaiwanStockDayTrading, TaiwanStockTotalReturnIndex,
             TaiwanVariousIndicators5Seconds, TaiwanStockStatisticsOfOrderBookAndTrade,

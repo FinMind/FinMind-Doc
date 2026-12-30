@@ -1,8 +1,9 @@
-In the Taiwan financial market, we have 100 datasets, as listed below:
+In the Taiwan financial market, we have 101 datasets, as listed below:
 
 #### Technical
 
 - [Taiwan Stock Overview TaiwanStockInfo](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-overview-taiwanstockinfo)
+- [Industry Category History TaiwanStockIndustryCategoryHistory](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#industry-category-history-taiwanstockindustrycategoryhistory)
 - [Taiwan Stock Overview (with Warrants) TaiwanStockInfoWithWarrant](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-overview-with-warrants-taiwanstockinfowithwarrant)
 - [Taiwan Warrant Underlying Reference Table TaiwanStockInfoWithWarrantSummary](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-warrant-underlying-reference-table-taiwanstockinfowithwarrantsummary-available-only-to-sponsor-members)
 - [Taiwan Stock Trading Dates TaiwanStockTradingDate](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-trading-date-taiwanstocktradingdate)

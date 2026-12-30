@@ -1,6 +1,7 @@
-In Taiwan stock technical data, we have 21 datasets, as follows:
+In Taiwan stock technical data, we have 22 datasets, as follows:
 
 - [Taiwan Stock Overview TaiwanStockInfo](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-overview-taiwanstockinfo)
+- [Industry Category History TaiwanStockIndustryCategoryHistory](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#industry-category-history-taiwanstockindustrycategoryhistory)
 - [Taiwan Stock Overview (with Warrants) TaiwanStockInfoWithWarrant](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-overview-with-warrants-taiwanstockinfowithwarrant)
 - [Taiwan Warrant Underlying Reference Table TaiwanStockInfoWithWarrantSummary](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-warrant-underlying-reference-table-taiwanstockinfowithwarrantsummary-available-only-to-sponsor-members)
 - [Taiwan Stock Trading Date TaiwanStockTradingDate](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-trading-date-taiwanstocktradingdate)
@@ -96,6 +97,95 @@ In Taiwan stock technical data, we have 21 datasets, as follows:
             stock_name: str, # stock name
             type: str, # market type
             date: str # update date
+        }
+        ```
+
+
+----------------------------------
+#### Industry Category History TaiwanStockIndustryCategoryHistory
+
+- Provides the industry category history of Taiwan listed (TWSE), OTC (TPEx), and Emerging stocks: which industry category each stock belonged to during which period.
+- Data range: 2016-01-26 ~ now (TWSE and TPEx from 2016-01-26; Emerging from 2018-07-19)
+- Data update time: **Mon-Fri 19:00**. The actual update time is based on the API data.
+- Data source: TWSE ISIN code list (historical points in time taken from web page archives)
+- `data_id` (stock ID) is optional; without it, the history of all stocks is returned. This table has no date filter, so `start_date` can be omitted.
+- `TaiwanStockInfo` keeps only each stock's current category; use this table to look up the industry category at a given point in time.
+
+??? note "What a period means: `start_date` and `end_date` are observation dates, not official effective dates"
+    Each row is a period during which the same stock was continuously observed with the same market (`type`) and industry category (`industry_category`); `seq` starts from 0 in chronological order. `start_date` is the first date the period was observed and `end_date` is the last date it was observed, so **the actual change date falls after the previous period's `end_date` and on or before this period's `start_date`**.
+
+    - The `end_date` of each stock's last period equals the latest observation date, and that period is the current category.
+    - Early observation points are spaced from a few weeks up to 2 years apart, so the change date can only be narrowed down to the window above. After launch the table is updated every trading day, so later changes are pinned down to 1 trading day.
+    - The `start_date` of the first period is the earliest observation date (2016-01-26 for TWSE / TPEx, 2018-07-19 for Emerging); it does not mean the category started on that day.
+    - Industry categories keep the official wording. An official category rename (for example, 「觀光事業」 became 「觀光餐旅」 from 2023-07-03) also starts a new period, and so does a change of market (for example, moving from TPEx to TWSE).
+    - Examples: 2340 changed from 「光電業」 (Optoelectronics) to 「半導體業」 (Semiconductors); 9930 changed from 「其他業」 (Others) to 「綠能環保」 (Green Energy and Environmental Services).
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_industry_category_history(
+            stock_id="2340",
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanStockIndustryCategoryHistory",
+            "data_id": "2340",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        data = pd.DataFrame(data["data"])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        library(data.table)
+        library(dplyr)
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # Refer to login to obtain the token
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset = "TaiwanStockIndustryCategoryHistory",
+                data_id = "2340"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = data$data %>%
+        do.call('rbind',.) %>%
+        data.table
+        head(df)
+
+        ```
+!!! output
+    === "DataFrame"
+        |    |   stock_id |   seq | stock_name   | type   | industry_category   | start_date   | end_date   |
+        |---:|-----------:|------:|:-------------|:-------|:--------------------|:-------------|:-----------|
+        |  0 |       2340 |     0 | 台亞         | twse   | 光電業              | 2016-01-26   | 2022-02-20 |
+        |  1 |       2340 |     1 | 台亞         | twse   | 半導體業            | 2023-12-03   | 2026-12-29 |
+    === "Schema"
+        ```
+        {
+            stock_id: str, # stock code
+            seq: int64, # period sequence number (from 0, chronological)
+            stock_name: str, # stock name (last name observed in the period)
+            type: str, # market type: twse (listed) / tpex (OTC) / emerging
+            industry_category: str, # industry category (official wording)
+            start_date: str, # first date the period was observed
+            end_date: str # last date the period was observed
         }
         ```
 
