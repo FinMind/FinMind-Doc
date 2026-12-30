@@ -1,3 +1,7 @@
+#### 2026-12-30
+* **Data correction notice**: the datasets below have been fixed and regenerated (the API has been updated); see the [data maintenance log](https://finmindtrade.com/analysis/#/data/data_quality/corrections) on the FinMind website for the date ranges and details. **If you downloaded or queried data for the affected dates, please fetch it again**
+    * US stocks: [USStockPrice](https://finmind.github.io/en/tutor/UnitedStatesMarket/Technical/#us-stock-price-table-usstockprice) (`^VIX`)
+
 #### 2026-12-29
 * Added [Futures Block Trading Daily Report TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-block-trading-daily-report-taiwanfuturesblocktradingdailyreport-available-only-to-backer-sponsor-members) and [Options Block Trading Daily Report TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-block-trading-daily-report-taiwanoptionblocktradingdailyreport-available-only-to-backer-sponsor-members), data range 2026-12-24 ~ now, with buy and sell volume by futures dealer for each contract and price
 * [Taiwan Stock Delisting Table TaiwanStockDelisting](https://finmind.github.io/en/tutor/TaiwanMarket/Fundamental/#taiwan-stock-delisting-table-taiwanstockdelisting) now has 4 new columns: market `market`, delisting reason `reason` (TPEx delistings only), transfer date `transfer_date`, and delisting date source `date_source`

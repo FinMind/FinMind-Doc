@@ -1,3 +1,7 @@
+#### 2026-12-30
+* **資料校正公告**：以下資料集已修正並重新產製（API 已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
+    * 美股：[USStockPrice](https://finmind.github.io/tutor/UnitedStatesMarket/Technical/#usstockprice)（`^VIX`）
+
 #### 2026-12-29
 * 新增 [期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreport-backersponsor)、[選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreport-backersponsor)，資料區間 2026-12-24 ~ now，提供各期貨商在每個契約、每個價位的買進與賣出口數
 * [台灣股票下市櫃表 TaiwanStockDelisting](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockdelisting) 新增 4 個欄位：市場別 `market`、下市原因 `reason`（僅終止上櫃的公司提供）、轉市場日 `transfer_date`、下市日來源 `date_source`
