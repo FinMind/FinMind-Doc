@@ -1,6 +1,6 @@
 # Disclaimer & Data Licensing
 
-**Version date**: 2026-10-31
+**Version date**: 2026-12-31
 
 ---
 
@@ -54,4 +54,4 @@ For questions about this document or data licensing, please contact: <finmind.tw
 
 ---
 
-*In case of any inconsistency between this document and the FinMind Terms of Use, the Terms of Use shall prevail. FinMind reserves the right to revise this document at any time; revised versions take effect upon publication.*
+*In case of any inconsistency between this document and the FinMind Terms of Use, this document shall prevail. FinMind reserves the right to revise this document at any time; revised versions take effect upon publication.*

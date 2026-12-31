@@ -1,5 +1,5 @@
 ---
-description: FinMind 商業使用 Q&A：商業用途方案、個人無盈利使用（如發表研究或回測結果）、整合產品用於商業行為、使用者以自己的 FinMind 帳號使用、財報 PDF 與來源標示。
+description: FinMind 商業使用 Q&A：商業用途方案、個人無盈利使用（如發表研究或回測結果）、整合產品用於商業行為、使用者以自己的 FinMind API token 使用、財報 PDF 與來源標示。
 hide:
     - toc
 ---
@@ -43,7 +43,7 @@ hide:
     <div class="qa-a">
       <span class="qa-v qa-v--plan">一種做法</span>
       <div class="qa-body">
-      <p>讓使用者在你的產品輸入自己的 FinMind 帳號（Sponsor 以上），即可使用。</p>
+      <p>讓使用者在你的產品輸入自己的 FinMind API token（需 Sponsor 以上會員），即可使用。</p>
       <p class="qa-note">請勿在產品內建你自己的帳號或 token。</p>
       </div>
     </div>

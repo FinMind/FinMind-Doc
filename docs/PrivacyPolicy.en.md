@@ -16,7 +16,7 @@ We reserve the right to temporarily or permanently modify or discontinue the ser
 
 ### 3. Maintenance Window
 
-The server maintenance window is every Sunday from 00:00 to 03:00, during which the service is suspended.
+The server maintenance window is every Sunday from 00:00 to 03:00 (Taiwan time, UTC+8), during which the service is suspended.
 
 ### 4. Data License Scope and Liability
 

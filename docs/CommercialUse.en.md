@@ -1,5 +1,5 @@
 ---
-description: FinMind commercial use Q&A — which plan to choose, personal no-profit use (e.g. publishing research or backtest results), integrating data into products for commercial use, users with their own FinMind accounts, financial report PDFs, and attribution.
+description: FinMind commercial use Q&A — which plan to choose, personal no-profit use (e.g. publishing research or backtest results), integrating data into products for commercial use, users entering their own FinMind API tokens, financial report PDFs, and attribution.
 hide:
     - toc
 ---
@@ -43,7 +43,7 @@ Building a product or serving clients with FinMind? These questions cover it.
     <div class="qa-a">
       <span class="qa-v qa-v--plan">One way</span>
       <div class="qa-body">
-      <p>Let users sign in with their own FinMind account (Sponsor or above) in your product.</p>
+      <p>Have your users enter their own FinMind API token (Sponsor membership or above) in your product.</p>
       <p class="qa-note">Please don't embed your own account or token in the product.</p>
       </div>
     </div>
