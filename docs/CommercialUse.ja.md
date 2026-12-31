@@ -1,5 +1,5 @@
 ---
-description: FinMind 商用利用 Q&A：商用利用のプラン、個人の非営利利用（研究やバックテスト結果の公開など）、製品への組み込みと商用利用、ユーザー自身の FinMind アカウントでの利用、財務報告 PDF と出典表示について。
+description: FinMind 商用利用 Q&A：商用利用のプラン、個人の非営利利用（研究やバックテスト結果の公開など）、製品への組み込みと商用利用、ユーザー自身の FinMind API token での利用、財務報告 PDF と出典表示について。
 hide:
     - toc
 ---
@@ -43,7 +43,7 @@ FinMind で製品を作る、お客様にサービスを提供する。そのと
     <div class="qa-a">
       <span class="qa-v qa-v--plan">方法は 1 つ</span>
       <div class="qa-body">
-      <p>ユーザーが製品内でご自身の FinMind アカウント（Sponsor 以上）を入力すれば、利用できます。</p>
+      <p>ユーザーが製品内でご自身の FinMind API token（Sponsor 以上の会員が必要）を入力すれば、利用できます。</p>
       <p class="qa-note">製品に開発元のアカウントや token を組み込まないでください。</p>
       </div>
     </div>

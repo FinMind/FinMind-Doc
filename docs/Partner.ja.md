@@ -92,7 +92,7 @@ Sponsor Pro の利用範囲は[商用利用 Q&A](CommercialUse.md)をご覧く�
     <div class="qa-a">
       <span class="qa-v qa-v--yes">問題ありません</span>
       <div class="qa-body">
-      <p>パートナーが開通したユーザーは、FinMind のユーザーとして FinMind の完全な許諾を受けます。データライセンスと関連する申告は FinMind が対応しますので、パートナーは提携の規定に従って利用・表示してください。</p>
+      <p>パートナーが開通したユーザーは、引き続き FinMind のユーザーであり、開通したプランのライセンス範囲内でデータを利用します。データライセンスと関連する申告は FinMind が対応しますので、パートナーは提携の規定に従って利用・表示してください。</p>
       </div>
     </div>
   </div>
