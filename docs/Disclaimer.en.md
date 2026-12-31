@@ -19,7 +19,7 @@ The basis of FinMind's lawful use is the **public licensing framework** describe
 For Taiwan Stock Exchange trading information provided through this service, **Source: Taiwan Stock Exchange (TWSE)**; this information is processed and provided by **芬麥數據股份有限公司 (FinMind)**.
 
 1. Users must comply with the TWSE Regulations Governing the Use of Trading Information and other applicable rules on trading information.
-2. All information is subject to the data announced by the Taiwan Stock Exchange.
+2. For all information, the data announced by the Taiwan Stock Exchange prevails.
 
 ### Taipei Exchange Trading Information
 
