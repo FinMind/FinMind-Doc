@@ -61,7 +61,7 @@ Blocked IPs are **automatically released after 30 minutes**, no manual action re
 3. **Request rate**
 
     - See [Stress Test](StressTest.md) for the recommended request rate
-    - Exceeding your tier's quota returns `402` — upgrade or wait for the next billing cycle. See [API Usage Count](api_usage_count.md)
+    - Exceeding your tier's quota returns `402` — upgrade or wait until the next hour. See [API Usage Count](api_usage_count.md)
 
 4. **Use the correct endpoint and parameters**
 
