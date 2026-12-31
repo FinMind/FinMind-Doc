@@ -90,7 +90,6 @@ Resellers must have their own website, app, software product, or course and offe
   <div class="qa-item">
     <p class="qa-q">Is this arrangement compliant?</p>
     <div class="qa-a">
-      <span class="qa-v qa-v--yes">Yes</span>
       <div class="qa-body">
       <p>Every user you activate is still a FinMind user and uses the data within the license scope of the plan you activated. FinMind handles data licensing and the related reporting; resellers follow the partnership rules on usage and attribution.</p>
       </div>

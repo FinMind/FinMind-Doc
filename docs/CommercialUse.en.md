@@ -41,10 +41,10 @@ Building a product or serving clients with FinMind? These questions cover it.
   <div class="qa-item">
     <p class="qa-q">My users want real-time and broker branch data too. Is there a way?</p>
     <div class="qa-a">
-      <span class="qa-v qa-v--plan">One way</span>
+      <span class="qa-v qa-v--plan">One option</span>
       <div class="qa-body">
       <p>Have your users enter their own FinMind API token (Sponsor membership or above) in your product.</p>
-      <p class="qa-note">Please don't embed your own account or token in the product.</p>
+      <p class="qa-note">Please don't embed your own API token in the product.</p>
       </div>
     </div>
   </div>

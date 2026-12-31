@@ -90,7 +90,6 @@ Sponsor Pro 的使用範圍見[商業使用 Q&A](CommercialUse.md)。
   <div class="qa-item">
     <p class="qa-q">這樣的合作合規嗎？</p>
     <div class="qa-a">
-      <span class="qa-v qa-v--yes">合規</span>
       <div class="qa-body">
       <p>你開通的每位用戶依然是 FinMind 的用戶，並依所開通方案的授權範圍使用資料；資料授權與相關申報由 FinMind 處理，經銷商依合作規範使用與標示即可。</p>
       </div>

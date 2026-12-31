@@ -183,7 +183,7 @@ plugins:
               copyright: >-
                   情報の出典：台湾証券取引所「TWSE」（臺灣證券交易所）、タイペイエクスチェンジ「TPEx」（財團法人中華民國證券櫃檯買賣中心）｜本情報は芬麥數據股份有限公司（FinMind）が処理し、提供しています<br>
                   1. 利用者は、台湾証券取引所『交易資訊使用管理辦法』およびタイペイエクスチェンジ『櫃檯買賣有價證券交易資訊使用管理辦法』など、取引情報の管理に関する規定を遵守しなければなりません。<br>
-                  2. すべての情報は、台湾証券取引所が公告するデータに準拠します。<br>
+                  2. すべての情報は、台湾証券取引所が公表するデータを正とします。<br>
                   © 芬麥數據股份有限公司 FinMind ｜ 統一編號：90170434 ｜ <a href="/ja/Disclaimer/">免責事項・データライセンス</a>
               theme:
                 language: ja
@@ -247,7 +247,7 @@ plugins:
               copyright: >-
                   Source: Taiwan Stock Exchange (TWSE), Taipei Exchange (TPEx) | This information is processed and provided by 芬麥數據股份有限公司 (FinMind)<br>
                   1. Users must comply with the TWSE Regulations Governing the Use of Trading Information, the Taipei Exchange Rules Governing Use of Trading Information on TPEx Securities Transactions, and other applicable rules on trading information.<br>
-                  2. All information is subject to the data announced by the Taiwan Stock Exchange.<br>
+                  2. For all information, the data announced by the Taiwan Stock Exchange prevails.<br>
                   © FinMind Data Co., Ltd.（芬麥數據股份有限公司） | Tax ID: 90170434 | <a href="/en/Disclaimer/">Disclaimer &amp; Data Licensing</a>
               theme:
                 language: en

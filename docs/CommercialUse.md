@@ -44,7 +44,7 @@ hide:
       <span class="qa-v qa-v--plan">一種做法</span>
       <div class="qa-body">
       <p>讓使用者在你的產品輸入自己的 FinMind API token（需 Sponsor 以上會員），即可使用。</p>
-      <p class="qa-note">請勿在產品內建你自己的帳號或 token。</p>
+      <p class="qa-note">請勿在產品內建你自己的 API token。</p>
       </div>
     </div>
   </div>
