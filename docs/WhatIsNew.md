@@ -1,3 +1,7 @@
+#### 2026-12-31
+* **資料校正公告**：以下資料集已修正並重新產製（API 與整日下載檔皆已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
+    * 逐筆與分 K：[TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)
+
 #### 2026-12-30
 * **資料校正公告**：以下資料集已修正並重新產製（API 已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
     * 美股：[USStockPrice](https://finmind.github.io/tutor/UnitedStatesMarket/Technical/#usstockprice)（`^VIX`）
