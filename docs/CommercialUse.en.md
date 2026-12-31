@@ -44,7 +44,7 @@ Building a product or serving clients with FinMind? These questions cover it.
       <span class="qa-v qa-v--plan">One way</span>
       <div class="qa-body">
       <p>Have your users enter their own FinMind API token (Sponsor membership or above) in your product.</p>
-      <p class="qa-note">Please don't embed your own account or token in the product.</p>
+      <p class="qa-note">Please don't embed your own API token in the product.</p>
       </div>
     </div>
   </div>
