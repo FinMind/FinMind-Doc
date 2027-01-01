@@ -1,3 +1,7 @@
+#### 2027-01-01
+* [期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)、[選擇權日成交資訊 TaiwanOptionDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondaily) 新增 2 個欄位：最後最佳買價 `best_bid`、最後最佳賣價 `best_ask`，資料區間：期貨 1999-04-23 ~ now、選擇權 2001-12-24 ~ now
+* [期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily) 補上 2017-10-31 ~ 2017-12-29 的價差合約，曾下載這些日期的使用者可重新取得
+
 #### 2026-12-31
 * **資料校正公告**：以下資料集已修正並重新產製（API 與整日下載檔皆已更新），日期區間與內容請見官網[資料維護紀錄](https://finmindtrade.com/analysis/#/data/data_quality/corrections)。**曾下載或查詢過相關日期資料的使用者請重新取得資料**
     * 逐筆與分 K：[TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)

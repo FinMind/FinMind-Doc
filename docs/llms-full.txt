@@ -699,7 +699,8 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Data range: 1998-07-01 ~ now
 - Params: dataset=TaiwanFuturesDaily, data_id=TX, start_date=2020-04-01, end_date=2020-04-12
 - Params (all, Backer/Sponsor): dataset=TaiwanFuturesDaily, start_date=2020-04-01 (不帶 data_id，取得該日所有期貨資料)
-- Columns: date, futures_id, contract_date, open, max, min, close, spread, spread_per, volume, settlement_price, open_interest, trading_session
+- Columns: date, futures_id, contract_date, open, max, min, close, spread, spread_per, volume, settlement_price, open_interest, trading_session, best_bid, best_ask
+- best_bid / best_ask: last best bid / ask prices at the close of the trading session (futures: available from 1999-04-23; 1999-04-22 以前期交所未提供，值為 0); 0 = no quote at the close. For spread contracts (contract_date with two months, e.g. 202004/202005) quotes can be negative, which is normal, and 0 can mean either no quote or a quote of 0.
 
 ### TaiwanFuturesKBar
 - Tier: Sponsor
@@ -715,7 +716,8 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Data range: 2001-12-01 ~ now
 - Params: dataset=TaiwanOptionDaily, data_id=TXO, start_date=2020-04-01, end_date=2020-04-02
 - Params (all, Backer/Sponsor): dataset=TaiwanOptionDaily, start_date=2020-04-01 (不帶 data_id，取得該日所有選擇權資料)
-- Columns: date, option_id, contract_date, strike_price, call_put, open, max, min, close, volume, settlement_price, open_interest, trading_session
+- Columns: date, option_id, contract_date, strike_price, call_put, open, max, min, close, volume, settlement_price, open_interest, trading_session, best_bid, best_ask
+- best_bid / best_ask: last best bid / ask prices at the close of the trading session (same data range as other columns); 0 = no quote at the close.
 
 ### TaiwanFuturesTick (期貨交易明細表)
 - Tier: Backer/Sponsor

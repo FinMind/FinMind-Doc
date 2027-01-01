@@ -96,6 +96,11 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Data update time: **Monday to Friday 16:30**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanFuturesDaily corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesDaily)
 
+??? note "About the last best bid / ask prices `best_bid` and `best_ask`"
+    - `best_bid` and `best_ask` are the last best bid and best ask prices displayed at the close of the trading session (`trading_session`). For futures they are available from 1999-04-23; TAIFEX did not provide them on or before 1999-04-22, so the value is `0`.
+    - `0` means there was no quote at the close of that session; one side may have a quote while the other does not. Exclude rows where either side is `0` before calculating the bid-ask spread or mid price.
+    - For spread contracts (`contract_date` with two months, e.g. `202004/202005`), the quote is the price difference between the two months, so negative values are normal. The difference can also be exactly 0, so for spread contracts `0` can mean either no quote or a quote of 0.
+
 !!! example
     === "Package"
         ```python
@@ -172,13 +177,13 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 
 !!! output
     === "DataFrame"
-        |    | date       | futures_id   |   contract_date |   open |   max |   min |   close |   spread |   spread_per |   volume |   settlement_price |   open_interest | trading_session   |
-        |---:|:-----------|:-------------|----------------:|-------:|------:|------:|--------:|---------:|-------------:|---------:|-------------------:|----------------:|:------------------|
-        |  0 | 2020-04-01 | TX           |          202004 |   9588 |  9650 |  9551 |    9552 |      -43 |        -0.45 |   116273 |               9555 |           83725 | position          |
-        |  1 | 2020-04-01 | TX           |          202004 |   9630 |  9665 |  9551 |    9575 |      -20 |        -0.21 |    73771 |                  0 |               0 | after_market      |
-        |  2 | 2020-04-01 | TX           |          202005 |   9523 |  9580 |  9484 |    9486 |      -43 |        -0.45 |     1266 |               9486 |            6435 | position          |
-        |  3 | 2020-04-01 | TX           |          202005 |   9565 |  9595 |  9486 |    9526 |       -3 |        -0.03 |      452 |                  0 |               0 | after_market      |
-        |  4 | 2020-04-01 | TX           |          202006 |   9452 |  9508 |  9415 |    9419 |      -36 |        -0.38 |      106 |               9419 |            5547 | position          |
+        |    | date       | futures_id   |   contract_date |   open |   max |   min |   close |   spread |   spread_per |   volume |   settlement_price |   open_interest | trading_session   |   best_bid |   best_ask |
+        |---:|:-----------|:-------------|----------------:|-------:|------:|------:|--------:|---------:|-------------:|---------:|-------------------:|----------------:|:------------------|-----------:|-----------:|
+        |  0 | 2020-04-01 | TX           |          202004 |   9588 |  9650 |  9551 |    9552 |      -43 |        -0.45 |   116273 |               9555 |           83725 | position          |       9551 |       9552 |
+        |  1 | 2020-04-01 | TX           |          202004 |   9630 |  9665 |  9551 |    9575 |      -20 |        -0.21 |    73771 |                  0 |               0 | after_market      |       9573 |       9576 |
+        |  2 | 2020-04-01 | TX           |          202005 |   9523 |  9580 |  9484 |    9486 |      -43 |        -0.45 |     1266 |               9486 |            6435 | position          |       9483 |       9485 |
+        |  3 | 2020-04-01 | TX           |          202005 |   9565 |  9595 |  9486 |    9526 |       -3 |        -0.03 |      452 |                  0 |               0 | after_market      |       9506 |       9511 |
+        |  4 | 2020-04-01 | TX           |          202006 |   9452 |  9508 |  9415 |    9419 |      -36 |        -0.38 |      106 |               9419 |            5547 | position          |       9411 |       9414 |
     === "Schema"
         ```
         {
@@ -194,7 +199,9 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
             volume: float64, # trading volume
             settlement_price: float32, # settlement price
             open_interest: float64, # open interest
-            trading_session: str # trading session
+            trading_session: str, # trading session
+            best_bid: float64, # last best bid price
+            best_ask: float64 # last best ask price
         }
         ```
 
@@ -251,13 +258,13 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
         ```
 !!! output
     === "DataFrame"
-        |    | date       | futures_id   |   contract_date |   open |   max |   min |   close |   spread |   spread_per |   volume |   settlement_price |   open_interest | trading_session   |
-        |---:|:-----------|:-------------|----------------:|-------:|------:|------:|--------:|---------:|-------------:|---------:|-------------------:|----------------:|:------------------|
-        |  0 | 2020-04-01 | BRF          |          202005 |      0 |     0 |   0   |     0   |        0 |         0    |        0 |              681   |             381 | position          |
-        |  1 | 2020-04-01 | BRF          |          202005 |    690 |   704 | 681   |   681   |       -9 |        -1.3  |       45 |                0   |               0 | after_market      |
-        |  2 | 2020-04-01 | BRF          |          202006 |    795 |   799 | 774   |   774   |      -30 |        -3.73 |       63 |              774   |             435 | position          |
-        |  3 | 2020-04-01 | BRF          |          202006 |    818 |   833 | 789.5 |   791   |      -13 |        -1.62 |       77 |                0   |               0 | after_market      |
-        |  4 | 2020-04-01 | BRF          |          202007 |    881 |   881 | 874.5 |   874.5 |        7 |         0.81 |        3 |              874.5 |               3 | position          |
+        |    | date       | futures_id   |   contract_date |   open |   max |   min |   close |   spread |   spread_per |   volume |   settlement_price |   open_interest | trading_session   |   best_bid |   best_ask |
+        |---:|:-----------|:-------------|----------------:|-------:|------:|------:|--------:|---------:|-------------:|---------:|-------------------:|----------------:|:------------------|-----------:|-----------:|
+        |  0 | 2020-04-01 | BRF          |          202005 |      0 |     0 |   0   |     0   |        0 |         0    |        0 |              681   |             381 | position          |          0 |          0 |
+        |  1 | 2020-04-01 | BRF          |          202005 |    690 |   704 | 681   |   681   |       -9 |        -1.3  |       45 |                0   |               0 | after_market      |        681 |        695 |
+        |  2 | 2020-04-01 | BRF          |          202006 |    795 |   799 | 774   |   774   |      -30 |        -3.73 |       63 |              774   |             435 | position          |        772 |      774.5 |
+        |  3 | 2020-04-01 | BRF          |          202006 |    818 |   833 | 789.5 |   791   |      -13 |        -1.62 |       77 |                0   |               0 | after_market      |      786.5 |        815 |
+        |  4 | 2020-04-01 | BRF          |          202007 |    881 |   881 | 874.5 |   874.5 |        7 |         0.81 |        3 |              874.5 |               3 | position          |        868 |        874 |
     === "Schema"
         ```
         {
@@ -273,7 +280,9 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
             volume: float64, # trading volume
             settlement_price: float32, # settlement price
             open_interest: float64, # open interest
-            trading_session: str # trading session
+            trading_session: str, # trading session
+            best_bid: float64, # last best bid price
+            best_ask: float64 # last best ask price
         }
         ```
 
@@ -558,6 +567,10 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Data update time: **Monday to Friday 16:30**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanOptionDaily corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionDaily)
 
+??? note "About the last best bid / ask prices `best_bid` and `best_ask`"
+    - `best_bid` and `best_ask` are the last best bid and best ask prices displayed at the close of the trading session (`trading_session`). They cover the same data range as the other columns.
+    - `0` means there was no quote at the close of that session; one side may have a quote while the other does not. Exclude rows where either side is `0` before calculating the bid-ask spread or mid price.
+
 !!! example
     === "Package"
         ```python
@@ -633,13 +646,13 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 
 !!! output
     === "DataFrame"
-        |    | date       | option_id   |   contract_date |   strike_price | call_put   |   open |   max |   min |   close |   volume |   settlement_price |   open_interest | trading_session   |
-        |---:|:-----------|:------------|----------------:|---------------:|:-----------|-------:|------:|------:|--------:|---------:|-------------------:|----------------:|:------------------|
-        |  0 | 2020-04-01 | TXO         |          202004W1 |             8300 | put        |   0.1 |  0.2 |  0.1 |    0.1 |      325 |               0 |            6253 | position          |
-        |  1 | 2020-04-01 | TXO         |          202004W1 |             8300 | put       |   0.2    |  0.2    |  0.1    |    0.2    |   382 |              0  |               0 | after_market          |
-        |  2 | 2020-04-01 | TXO         |          202004W1 |             8400 | put        |   0.1    |  0.1    |  0.1    |    0.1    |   152 |               0 |            1710 | position          |
-        |  3 | 2020-04-01 | TXO         |          202004W1 |             8400 | put       |   0.3    |  0.3    |  0.1    |    0.1    |       96 |              0  |               0 | after_market          |
-        |  4 | 2020-04-01 | TXO         |          202004W1 |             8500 | put        |   0.1    |  0.1    |  0.1    |    0.1    |       94 |               0 |               3464 | position          |
+        |    | date       | option_id   |   contract_date |   strike_price | call_put   |   open |   max |   min |   close |   volume |   settlement_price |   open_interest | trading_session   |   best_bid |   best_ask |
+        |---:|:-----------|:------------|----------------:|---------------:|:-----------|-------:|------:|------:|--------:|---------:|-------------------:|----------------:|:------------------|-----------:|-----------:|
+        |  0 | 2020-04-01 | TXO         |        202004W1 |           8300 | call       |      0 |     0 |     0 |       0 |        0 |                  0 |               3 | position          |       1250 |       1450 |
+        |  1 | 2020-04-01 | TXO         |        202004W1 |           8300 | call       |      0 |     0 |     0 |       0 |        0 |                  0 |               0 | after_market      |        411 |          0 |
+        |  2 | 2020-04-01 | TXO         |        202004W1 |           8300 | put        |    0.1 |   0.2 |   0.1 |     0.1 |      325 |                  0 |            6253 | position          |          0 |        0.1 |
+        |  3 | 2020-04-01 | TXO         |        202004W1 |           8300 | put        |    0.2 |   0.2 |   0.1 |     0.2 |      382 |                  0 |               0 | after_market      |        0.1 |        0.2 |
+        |  4 | 2020-04-01 | TXO         |        202004W1 |           8400 | call       |      0 |     0 |     0 |       0 |        0 |                  0 |               3 | position          |       1150 |       1350 |
     === "Schema"
         ```
         {
@@ -655,7 +668,9 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
             volume: float64, # trading volume
             settlement_price: float32, # settlement price
             open_interest: float64, # open interest
-            trading_session: str # trading session
+            trading_session: str, # trading session
+            best_bid: float64, # last best bid price
+            best_ask: float64 # last best ask price
         }
         ```
 
@@ -712,13 +727,13 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 
 !!! output
     === "DataFrame"
-        |    | date       | option_id   |   contract_date |   strike_price | call_put   |   open |   max |   min |   close |   volume |   settlement_price |   open_interest | trading_session   |
-        |---:|:-----------|:------------|----------------:|---------------:|:-----------|-------:|------:|------:|--------:|---------:|-------------------:|----------------:|:------------------|
-        |  0 | 2020-04-01 | CAO         |          202004 |             55 | put        |   2.22 |  2.22 |  2.22 |    2.22 |        5 |               2.48 |              15 | position          |
-        |  1 | 2020-04-01 | CAO         |          202004 |             40 | call       |   0    |  0    |  0    |    0    |        0 |              13.7  |               0 | position          |
-        |  2 | 2020-04-01 | CAO         |          202004 |             40 | put        |   0    |  0    |  0    |    0    |        0 |               0.01 |               0 | position          |
-        |  3 | 2020-04-01 | CAO         |          202004 |             41 | call       |   0    |  0    |  0    |    0    |        0 |              12.7  |               0 | position          |
-        |  4 | 2020-04-01 | CAO         |          202004 |             41 | put        |   0    |  0    |  0    |    0    |        0 |               0.01 |               0 | position          |
+        |    | date       | option_id   |   contract_date |   strike_price | call_put   |   open |   max |   min |   close |   volume |   settlement_price |   open_interest | trading_session   |   best_bid |   best_ask |
+        |---:|:-----------|:------------|----------------:|---------------:|:-----------|-------:|------:|------:|--------:|---------:|-------------------:|----------------:|:------------------|-----------:|-----------:|
+        |  0 | 2020-04-01 | CAO         |          202004 |             40 | call       |      0 |     0 |     0 |       0 |        0 |               13.7 |               0 | position          |          0 |          0 |
+        |  1 | 2020-04-01 | CAO         |          202004 |             40 | put        |      0 |     0 |     0 |       0 |        0 |               0.01 |               0 | position          |          0 |          0 |
+        |  2 | 2020-04-01 | CAO         |          202004 |             41 | call       |      0 |     0 |     0 |       0 |        0 |               12.7 |               0 | position          |          0 |          0 |
+        |  3 | 2020-04-01 | CAO         |          202004 |             41 | put        |      0 |     0 |     0 |       0 |        0 |               0.01 |               0 | position          |          0 |          0 |
+        |  4 | 2020-04-01 | CAO         |          202004 |             42 | call       |      0 |     0 |     0 |       0 |        0 |               11.7 |               0 | position          |          0 |          0 |
     === "Schema"
         ```
         {
@@ -734,7 +749,9 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
             volume: float64, # trading volume
             settlement_price: float32, # settlement price
             open_interest: float64, # open interest
-            trading_session: str # trading session
+            trading_session: str, # trading session
+            best_bid: float64, # last best bid price
+            best_ask: float64 # last best ask price
         }
         ```
 

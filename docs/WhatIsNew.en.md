@@ -1,3 +1,7 @@
+#### 2027-01-01
+* [Futures Daily Trading Information TaiwanFuturesDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-daily-trading-information-taiwanfuturesdaily) and [Options Daily Trading Information TaiwanOptionDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-daily-trading-information-taiwanoptiondaily) now have 2 new columns: last best bid price `best_bid` and last best ask price `best_ask`, data range: futures 1999-04-23 ~ now, options 2001-12-24 ~ now
+* [Futures Daily Trading Information TaiwanFuturesDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-daily-trading-information-taiwanfuturesdaily) now includes spread contracts for 2017-10-31 ~ 2017-12-29; if you downloaded these dates, you can fetch them again
+
 #### 2026-12-31
 * **Data correction notice**: the datasets below have been fixed and regenerated (both the API and whole-day download files are updated); see the [data maintenance log](https://finmindtrade.com/analysis/#/data/data_quality/corrections) on the FinMind website for the date ranges and details. **If you downloaded or queried data for the affected dates, please fetch it again**
     * Tick and minute K: [TaiwanStockPriceTick](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwan-stock-historical-tick-data-table-taiwanstockpricetick-available-only-to-backer-sponsor-members), [TaiwanStockKBar](https://finmind.github.io/en/tutor/TaiwanMarket/Technical/#taiwanstockkbar-period)
