@@ -1,4 +1,5 @@
 #### 2027-01-01
+* [FinMind 官網](https://finmindtrade.com/)新增[英文版](https://finmindtrade.com/en/)與[日文版](https://finmindtrade.com/ja/)，現提供繁體中文、英文、日文三種語言，可在頁面右上角切換；英文、日文版的方案頁附美金參考價，實際以新台幣收費
 * [期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)、[選擇權日成交資訊 TaiwanOptionDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondaily) 新增 2 個欄位：最後最佳買價 `best_bid`、最後最佳賣價 `best_ask`，資料區間：期貨 1999-04-23 ~ now、選擇權 2001-12-24 ~ now
 * [期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily) 補上 2017-10-31 ~ 2017-12-29 的價差合約，曾下載這些日期的使用者可重新取得
 
