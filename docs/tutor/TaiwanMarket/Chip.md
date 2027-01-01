@@ -1,8 +1,8 @@
 在台股籌碼面，我們擁有 29 種資料集，如下:
 
 
-- [個股融資融劵表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)
-- [整體市場融資融劵表 TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsale)
+- [個股融資融券表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)
+- [整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsale)
 - [上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsaletpex)
 - [個股三大法人買賣表 TaiwanStockInstitutionalInvestorsBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysell)
 - [個股三大法人買賣表（寬表）TaiwanStockInstitutionalInvestorsBuySellWide](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockinstitutionalinvestorsbuysellwide)
@@ -20,7 +20,7 @@
 - [台股權證分點資料表(query by 券商代碼) TaiwanStockWarrantTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstockwarranttradingdailyreport-sponsor_1)
 - [台股八大行庫買賣表 TaiwanstockGovernmentBankBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockgovernmentbankbuysell-sponsor)
 - [台灣大盤融資維持率 TaiwanTotalExchangeMarginMaintenance](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwantotalexchangemarginmaintenance-backersponsor)
-- [當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)
+- [當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)
 - [鉅額交易買賣日報表 TaiwanStockBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockblocktradingdailyreport-sponsor)
 - [鉅額交易日成交資訊 TaiwanStockBlockTrade](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockblocktrade-sponsor)
 - [借貸款項擔保品餘額表 TaiwanStockLoanCollateralBalance](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockloancollateralbalance-sponsor)
@@ -36,7 +36,7 @@
 
 
 ----------------------------------
-#### 個股融資融劵表 TaiwanStockMarginPurchaseShortSale
+#### 個股融資融券表 TaiwanStockMarginPurchaseShortSale
 
 - 資料區間：2001-01-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
@@ -232,7 +232,7 @@
         ```
 
 ----------------------------------
-#### 台灣市場整體融資融劵表 TaiwanStockTotalMarginPurchaseShortSale
+#### 台灣市場整體融資融券表 TaiwanStockTotalMarginPurchaseShortSale
 
 - 資料區間：2001-01-01 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
@@ -323,7 +323,7 @@
 
 ??? note "資料範圍與單位"
     - 本表為**上櫃**市場整體融資融券合計，涵蓋所有上櫃有價證券（含 ETF、ETN 等可信用交易標的），數值為官方上櫃股票融資融券餘額表的合計列。
-    - 上市市場請使用 [整體市場融資融劵表 TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsale)；兩表欄位相同，可直接合併使用。
+    - 上市市場請使用 [整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktotalmarginpurchaseshortsale)；兩表欄位相同，可直接合併使用。
     - `name` 種類：`MarginPurchase`（融資，單位：張）、`ShortSale`（融券，單位：張）、`MarginPurchaseMoney`（融資金額，單位：元）。
 
 !!! example
@@ -1369,7 +1369,7 @@
             volume: int64, # 成交量
             fee_rate: float64, # 成交費率
             close: float64, # 收盤價
-            original_return_date: str, # 約定還卷日期
+            original_return_date: str, # 約定還券日期
             original_lending_period: int64 # 約定借券天數
         }
         ```
@@ -1445,7 +1445,7 @@
             volume: int64, # 成交量
             fee_rate: float64, # 成交費率
             close: float64, # 收盤價
-            original_return_date: str, # 約定還卷日期
+            original_return_date: str, # 約定還券日期
             original_lending_period: int64 # 約定借券天數
         }
         ```
@@ -1802,7 +1802,7 @@
 ----------------------------------
 #### 證券商資訊表 TaiwanSecuritiesTraderInfo
 
-- 提供證券商相關資訊，用於台股分點資料表(TaiwanStockTradingDailyReport )，使用卷商代碼，查詢特定卷商所有股票進出。
+- 提供證券商相關資訊，用於台股分點資料表(TaiwanStockTradingDailyReport )，使用券商代碼，查詢特定券商所有股票進出。
 - 資料維護紀錄：[查看 TaiwanSecuritiesTraderInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanSecuritiesTraderInfo)
 
 ??? note "分點名稱可能與證券商資訊表不同，請以 `securities_trader_id` 對應"
@@ -2655,7 +2655,7 @@
         }
         ```
 
-#### 當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg (只限 [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
+#### 當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg (只限 [sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
 - 提供台股，上市、上櫃、興櫃，的分點資訊！
 - 資料區間：2021-06-30 ~ now
@@ -3757,7 +3757,7 @@
                   / (舊部位 + 今日融資買進)
     ```
 
-    融資餘額與融資買進的單位皆為「張」，取自個股融資融劵表的當日餘額與當日買進；當日買進直接採用公告值，不是用餘額差推算，因此股數事件造成的餘額跳變不會被誤計為買進。
+    融資餘額與融資買進的單位皆為「張」，取自個股融資融券表的當日餘額與當日買進；當日買進直接採用公告值，不是用餘額差推算，因此股數事件造成的餘額跳變不會被誤計為買進。
 
     邊界情況：
 

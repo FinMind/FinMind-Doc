@@ -12,8 +12,8 @@
 - [選擇權三大法人買賣 TaiwanOptionInstitutionalInvestors](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptioninstitutionalinvestors)
 - [期貨夜盤三大法人買賣 TaiwanFuturesInstitutionalInvestorsAfterHours](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesinstitutionalinvestorsafterhours-backersponsor)
 - [選擇權夜盤三大法人買賣 TaiwanOptionInstitutionalInvestorsAfterHours](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptioninstitutionalinvestorsafterhours-backersponsor)
-- [期貨各卷商每日交易 TaiwanFuturesDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdealertradingvolumedaily)
-- [選擇權各卷商每日交易 TaiwanOptionDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondealertradingvolumedaily)
+- [期貨各券商每日交易 TaiwanFuturesDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdealertradingvolumedaily)
+- [選擇權各券商每日交易 TaiwanOptionDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondealertradingvolumedaily)
 - [期貨大額交易人未沖銷部位 TaiwanFuturesOpenInterestLargeTraders](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesopeninterestlargetraders-backersponsor)
 - [選擇權大額交易人未沖銷部位 TaiwanOptionOpenInterestLargeTraders](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionopeninterestlargetraders-backersponsor)
 - [期貨價差行情表 TaiwanFuturesSpreadTrading](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesspreadtrading-backersponsor)
@@ -1915,7 +1915,7 @@
         ```
 
 ----------------------------------
-#### 期貨各卷商每日交易 TaiwanFuturesDealerTradingVolumeDaily
+#### 期貨各券商每日交易 TaiwanFuturesDealerTradingVolumeDaily
 
 - 資料區間：2021-04-01 ~ now
 - 資料更新時間 **星期一至五 19:00**，實際更新時間以 API 資料為主
@@ -2089,7 +2089,7 @@
         ```
 
 ----------------------------------
-#### 選擇權各卷商每日交易 TaiwanOptionDealerTradingVolumeDaily
+#### 選擇權各券商每日交易 TaiwanOptionDealerTradingVolumeDaily
 
 - 資料區間：2021-04-01 ~ now
 - 資料更新時間 **星期一至五 18:00**，實際更新時間以 API 資料為主
