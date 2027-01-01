@@ -2391,7 +2391,7 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
 
 - Data range: individual stocks 2018-12-07 ~ now; **TAIEX index (`data_id="TAIEX"`) 2005-01-03 ~ now**
 - Data update time: **Monday to Friday 15:50**. The actual update time is based on the API data.
-- Some data is missing on these dates: 2018-12-22, 2019-02-20, 2019-02-21, 2019-02-22 (only the TAIEX index minute K is available on these four days; there is no individual-stock data). In addition, on 2019-05-16 only a small number of ETFs have individual-stock data.
+- Some data is missing on these dates: 2019-02-20, 2019-02-21, 2019-02-22 (only the TAIEX index minute K is available on these three days; there is no individual-stock data). In addition, on 2019-05-16 only a small number of ETFs have individual-stock data.
 - Ticks of TWSE-listed stocks are missing in some periods and cannot be filled in: several periods after the open on 2022-03-01 ~ 2022-03-10 (up to about 2 minutes), 2024-07-02 09:38:25 ~ 09:38:40, 2024-07-03 09:00:11 ~ 09:00:22, 2024-07-18 12:12:32 ~ 12:12:45, 2026-03-10 11:19:45 ~ 11:19:55.
 - Enabling Async significantly reduces the data update time. In a Colab test, downloading 2,175 stocks took only 2 minutes 31 seconds.
 - Add the `period` parameter to get 5 / 10 / 15 / 30 / 60-minute K; see [Multi-period minute K](#taiwanstockkbar-period).
@@ -2837,7 +2837,7 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
 ----------------------------------
 #### Taiwan Stock Suspension Announcement TaiwanStockSuspended (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
-- Data range: 2011-10-06 ~ now
+- Data range: 2011-09-29 ~ now
 - Records announcements of trading suspension on individual stocks due to material information, shareholder meetings, disposition, etc., including suspension start date/time and expected resumption date/time.
 - Data maintenance log: [View past TaiwanStockSuspended corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSuspended)
 

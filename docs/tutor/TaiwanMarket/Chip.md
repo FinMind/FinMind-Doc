@@ -2580,7 +2580,7 @@
 
 #### 台灣大盤融資維持率 TaiwanTotalExchangeMarginMaintenance (只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料區間：2001-01-05 ~ now
+- 資料區間：2002-11-26 ~ now
 - 資料更新時間 **星期一至五 21:00**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanTotalExchangeMarginMaintenance 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanTotalExchangeMarginMaintenance)
 

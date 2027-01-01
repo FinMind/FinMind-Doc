@@ -744,7 +744,7 @@
 - 由於資料量過大，單次請求只提供一天資料
 - 必須帶 data_id（期貨代碼）；如需一次取得當日所有期貨商品，請使用 [一次拿特定日期，所有資料](#sponsorpro)
 - 資料區間：2011-01-03 ~ now
-- 資料更新時間 **星期一至五 6:00**，實際更新時間以 API 資料為主
+- 資料更新時間 **星期一至五 6:00（夜盤）、15:15（日盤）**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanFuturesTick 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesTick)
 
 ??? note "成交量（volume）計量方式"
@@ -1013,7 +1013,7 @@
 - 由於資料量過大，單次請求只提供一天資料
 - 必須帶 data_id（選擇權代碼）；如需一次取得當日所有選擇權商品，請使用 [一次拿特定日期，所有資料](#sponsorpro_1)
 - 資料區間：2011-01-03 ~ now
-- 資料更新時間 **星期一至五 6:00**，實際更新時間以 API 資料為主
+- 資料更新時間 **星期一至五 6:00（夜盤）、15:15（日盤）**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanOptionTick 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionTick)
 
 ??? note "成交量（volume）計量方式"
@@ -2749,7 +2749,7 @@
 ----------------------------------
 #### 期貨最後結算價 TaiwanFuturesFinalSettlementPrice(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
 
-- 資料區間：1998-01-01 ~ now
+- 資料區間：1998-09-17 ~ now
 - 資料更新時間 **星期一至五 每3小時**，實際更新時間以 API 資料為主
 - 資料維護紀錄：[查看 TaiwanFuturesFinalSettlementPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesFinalSettlementPrice)
 

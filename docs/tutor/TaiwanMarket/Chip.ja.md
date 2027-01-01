@@ -2580,7 +2580,7 @@
 
 #### 台湾市場全体の信用買い維持率（融資維持率） TaiwanTotalExchangeMarginMaintenance（[Backer／Sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 会員限定）
 
-- データ期間：2001-01-05 ~ now
+- データ期間：2002-11-26 ~ now
 - データ更新時刻 **月〜金曜 21:00（台湾時間）**。実際の更新時刻は API のデータに準じます
 - データメンテナンス記録：[TaiwanTotalExchangeMarginMaintenance の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanTotalExchangeMarginMaintenance)
 
