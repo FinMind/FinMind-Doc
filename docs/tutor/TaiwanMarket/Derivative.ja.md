@@ -744,7 +744,7 @@
 - データ量が大きいため、1 回のリクエストで取得できるのは 1 日分のみです
 - data_id（先物コード）の指定が必須です。当日の全先物商品を一括で取得する場合は、[特定日の全データを一括取得](#sponsor-pro)をご利用ください
 - データ期間：2011-01-03 ~ now
-- データ更新時刻 **月〜金曜 6:00（台湾時間）**。実際の更新時刻は API のデータに準じます
+- データ更新時刻 **月〜金曜 6:00（夜間取引）、15:15（日中取引）（台湾時間）**。実際の更新時刻は API のデータに準じます
 - データメンテナンス記録：[TaiwanFuturesTick の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesTick)
 
 ??? note "出来高（volume）の数え方"
@@ -1013,7 +1013,7 @@
 - データ量が大きいため、1 回のリクエストで取得できるのは 1 日分のみです
 - data_id（オプションコード）の指定が必須です。当日の全オプション商品を一括で取得する場合は、[特定日の全データを一括取得](#sponsor-pro_1)をご利用ください
 - データ期間：2011-01-03 ~ now
-- データ更新時刻 **月〜金曜 6:00（台湾時間）**。実際の更新時刻は API のデータに準じます
+- データ更新時刻 **月〜金曜 6:00（夜間取引）、15:15（日中取引）（台湾時間）**。実際の更新時刻は API のデータに準じます
 - データメンテナンス記録：[TaiwanOptionTick の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionTick)
 
 ??? note "出来高（volume）の数え方"
@@ -2749,7 +2749,7 @@
 ----------------------------------
 #### 先物 最終決済価格 TaiwanFuturesFinalSettlementPrice（[Backer／Sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 会員限定）
 
-- データ期間：1998-01-01 ~ now
+- データ期間：1998-09-17 ~ now
 - データ更新時刻 **月〜金曜 每3小時（台湾時間）**。実際の更新時刻は API のデータに準じます
 - データメンテナンス記録：[TaiwanFuturesFinalSettlementPrice の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesFinalSettlementPrice)
 

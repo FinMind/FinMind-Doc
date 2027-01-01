@@ -2580,7 +2580,7 @@ In Taiwan stock chip data, we have 29 datasets as follows:
 
 #### Taiwan Total Exchange Margin Maintenance TaiwanTotalExchangeMarginMaintenance (only available for [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
-- Data range: 2001-01-05 ~ now
+- Data range: 2002-11-26 ~ now
 - Data update time **Monday to Friday 21:00**, the actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanTotalExchangeMarginMaintenance corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanTotalExchangeMarginMaintenance)
 

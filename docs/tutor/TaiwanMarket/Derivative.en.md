@@ -744,7 +744,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Due to the large data volume, each request only provides one day's data.
 - data_id (futures code) is required. To get all futures products for a day at once, use [Fetch all data for a specific date at once](#fetch-all-data-for-a-specific-date-at-once-available-only-to-sponsorpro-members).
 - Data range: 2011-01-03 ~ now
-- Data update time: **Monday to Friday 6:00**. The actual update time is based on the API data.
+- Data update time: **Monday to Friday 6:00 (night session), 15:15 (day session)**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanFuturesTick corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesTick)
 
 ??? note "How volume is counted"
@@ -1012,7 +1012,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Due to the large data volume, each request only provides one day's data.
 - data_id (option code) is required. To get all option products for a day at once, use [Fetch all data for a specific date at once](#fetch-all-data-for-a-specific-date-at-once-available-only-to-sponsorpro-members_1).
 - Data range: 2011-01-03 ~ now.
-- Data update time: **Monday to Friday 6:00**. The actual update time is based on the API data.
+- Data update time: **Monday to Friday 6:00 (night session), 15:15 (day session)**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanOptionTick corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionTick)
 
 ??? note "How volume is counted"
@@ -2747,7 +2747,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 ----------------------------------
 #### Futures Final Settlement Price TaiwanFuturesFinalSettlementPrice (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
 
-- Data range: 1998-01-01 ~ now
+- Data range: 1998-09-17 ~ now
 - Data update time: **Monday to Friday every 3 hours**. The actual update time is based on the API data.
 - Data maintenance log: [View past TaiwanFuturesFinalSettlementPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesFinalSettlementPrice)
 
