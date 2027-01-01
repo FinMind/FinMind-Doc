@@ -82,7 +82,7 @@ description: FinMind 方案與價格：Free 免費、Backer 每月 NT$699、Spon
 | | Free／Backer／Sponsor | Sponsor Pro |
 |:---|:---:|:---:|
 | 個人、學術、web／app 開發等非商業用途 | ✅ | ✅ |
-| SaaS、AI、web／app、公司內部系統等商業用途 | ❌ | ✅ |
+| 向用戶收費的 SaaS、AI、web／app，或公司使用（含公司內部系統）等商業用途 | ❌ | ✅ |
 | 整合至產品用於商業行為（即時資料、券商分點資料除外） | ❌ | ✅ |
 | 再散布原始資料、建立鏡像 API | ❌ | ❌ |
 | 將即時資料直接呈現於 web、App 等對外介面 | ❌ | ❌ |

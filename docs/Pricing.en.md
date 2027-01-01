@@ -82,7 +82,7 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 | | Free / Backer / Sponsor | Sponsor Pro |
 |:---|:---:|:---:|
 | Personal, academic, web / app development and other non-commercial use | ✅ | ✅ |
-| Commercial use: SaaS, AI, web / app, internal company systems | ❌ | ✅ |
+| Commercial use: SaaS, AI, web / app that charge users, or use by a company (incl. internal company systems) | ❌ | ✅ |
 | Integrate into products for commercial use (except real-time and broker branch data) | ❌ | ✅ |
 | Redistribute raw data or build a mirror API | ❌ | ❌ |
 | Display real-time data directly on public web / app interfaces | ❌ | ❌ |
