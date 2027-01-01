@@ -82,11 +82,13 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 | | Free / Backer / Sponsor | Sponsor Pro |
 |:---|:---:|:---:|
 | Personal, academic, web / app development and other non-commercial use | ✅ | ✅ |
-| Commercial use: SaaS, AI, web / app, internal company systems | ❌ | ✅ |
+| Commercial use: SaaS, AI, web / app that charge users, or use by a company (incl. internal company systems) | ❌ | ✅ |
 | Integrate into products for commercial use (except real-time and broker branch data) | ❌ | ✅ |
 | Redistribute raw data or build a mirror API | ❌ | ❌ |
 | Display real-time data directly on public web / app interfaces | ❌ | ❌ |
 | Attribution "FinMind" required | Yes | Yes |
+
+If you simply run a YouTube, Facebook, Instagram or similar channel and earn ad revenue, without charging users directly, you only need Sponsor. Sponsor Pro is needed only when you actually charge users (e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services) or use FinMind as a company.
 
 For common commercial-use questions, see [Commercial Use Q&A](CommercialUse.md). FinMind is not responsible for any use beyond the licensed scope. See [Disclaimer & Data Licensing](Disclaimer.md) and [Terms of Use & Privacy Policy](PrivacyPolicy.md).
 

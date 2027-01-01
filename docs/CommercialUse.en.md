@@ -1,5 +1,5 @@
 ---
-description: FinMind commercial use Q&A — which plan to choose, personal no-profit use (e.g. publishing research or backtest results), integrating data into products for commercial use, users entering their own FinMind API tokens, financial report PDFs, and attribution.
+description: FinMind commercial use Q&A — which plan to choose, personal use without charging users (e.g. publishing research or backtest results, or social media channels, apps and websites earning only ad revenue, channel memberships or sponsored content), integrating data into products for commercial use, users entering their own FinMind API tokens, financial report PDFs, and attribution.
 hide:
     - toc
 ---
@@ -14,17 +14,27 @@ Building a product or serving clients with FinMind? These questions cover it.
     <div class="qa-a">
       <span class="qa-v qa-v--plan">Sponsor Pro</span>
       <div class="qa-body">
-      <p>Commercial use such as SaaS, AI, apps, and internal company systems requires Sponsor Pro.</p>
+      <p>SaaS, AI, apps, websites and other services that charge users (e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services), as well as use by a company and internal company systems, count as commercial use and require Sponsor Pro.</p>
       </div>
     </div>
   </div>
   <div class="qa-item">
-    <p class="qa-q">I'm an individual with no fees and no profit (e.g. publishing research or backtest results on my personal website or blog). Do I need Sponsor Pro?</p>
+    <p class="qa-q">I'm an individual and don't charge users (e.g. publishing research or backtest results on my personal website or blog). Do I need Sponsor Pro?</p>
     <div class="qa-a">
       <span class="qa-v qa-v--plan">Sponsor</span>
       <div class="qa-body">
-      <p>Personal use that isn't monetized only needs Sponsor. Use by a company counts as commercial use and requires Sponsor Pro, even without fees (e.g. publishing research or backtest results on a company website). Individuals should also upgrade to Sponsor Pro once they monetize, e.g. paid content, selling strategies or signals, paid services, or products sold to others.</p>
+      <p>Personal use that doesn't charge users directly only needs Sponsor. Individuals need Sponsor Pro only when they actually charge users, e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services. Use by a company counts as commercial use and requires Sponsor Pro, even without fees (e.g. publishing research or backtest results on a company website).</p>
       <p class="qa-note">Still credit "FinMind", don't redistribute the raw data, and don't display real-time data directly on public interfaces.</p>
+      </div>
+    </div>
+  </div>
+  <div class="qa-item">
+    <p class="qa-q">I run personal social media channels (YouTube, Instagram, Facebook, Threads, etc.) or my own app or website, and my only income is ad revenue, channel memberships or sponsored content. Do I need Sponsor Pro?</p>
+    <div class="qa-a">
+      <span class="qa-v qa-v--plan">Sponsor</span>
+      <div class="qa-body">
+      <p>If you simply run a YouTube, Facebook, Instagram or similar channel and earn ad revenue, without charging users directly, you only need Sponsor. The same applies to your own app or website earning only ad revenue, and to income from channel memberships or sponsored content. If you charge users (e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services), or run it as a company, choose Sponsor Pro.</p>
+      <p class="qa-note">Still credit "FinMind", don't redistribute the raw data, and don't show real-time data in videos, posts, live streams, apps, websites or other public content.</p>
       </div>
     </div>
   </div>
