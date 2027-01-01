@@ -1,4 +1,5 @@
 #### 2027-01-01
+* The [FinMind website](https://finmindtrade.com/en/) is now available in three languages: Traditional Chinese, English and [Japanese](https://finmindtrade.com/ja/). You can switch languages at the top right of the page. The English and Japanese pricing pages also show approximate US dollar prices; payments are charged in New Taiwan Dollars (NT$)
 * [Futures Daily Trading Information TaiwanFuturesDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-daily-trading-information-taiwanfuturesdaily) and [Options Daily Trading Information TaiwanOptionDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-daily-trading-information-taiwanoptiondaily) now have 2 new columns: last best bid price `best_bid` and last best ask price `best_ask`, data range: futures 1999-04-23 ~ now, options 2001-12-24 ~ now
 * [Futures Daily Trading Information TaiwanFuturesDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-daily-trading-information-taiwanfuturesdaily) now includes spread contracts for 2017-10-31 ~ 2017-12-29; if you downloaded these dates, you can fetch them again
 
