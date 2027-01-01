@@ -88,6 +88,8 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 | Display real-time data directly on public web / app interfaces | ❌ | ❌ |
 | Attribution "FinMind" required | Yes | Yes |
 
+If you simply run a YouTube, Facebook, Instagram or similar channel and earn ad revenue, without charging users directly, you only need Sponsor. Sponsor Pro is needed only when you actually charge users (e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services) or use FinMind as a company.
+
 For common commercial-use questions, see [Commercial Use Q&A](CommercialUse.md). FinMind is not responsible for any use beyond the licensed scope. See [Disclaimer & Data Licensing](Disclaimer.md) and [Terms of Use & Privacy Policy](PrivacyPolicy.md).
 
 ## FAQ

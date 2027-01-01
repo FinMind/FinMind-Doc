@@ -33,7 +33,7 @@ hide:
     <div class="qa-a">
       <span class="qa-v qa-v--plan">Sponsor 即可</span>
       <div class="qa-body">
-      <p>沒有直接向用戶收費，Sponsor 即可。若向用戶收取費用（例如付費訂閱、月費、販售策略或訊號、付費課程或服務），或以公司名義經營，請選 Sponsor Pro。</p>
+      <p>如果只是經營 YouTube、Facebook、Instagram 等社群頻道賺取廣告分潤，並沒有直接向用戶收費，只需要 Sponsor。自己開發的 App、網站只有廣告分潤，或收入來自頻道會員、業配，也一樣適用。若向用戶收取費用（例如付費訂閱、月費、販售策略或訊號、付費課程或服務），或以公司名義經營，請選 Sponsor Pro。</p>
       <p class="qa-note">仍請標示資料來源「FinMind」，勿再散布原始資料；即時資料不得呈現於影片、貼文、直播、App、網站等對外內容。</p>
       </div>
     </div>

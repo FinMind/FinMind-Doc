@@ -33,7 +33,7 @@ Building a product or serving clients with FinMind? These questions cover it.
     <div class="qa-a">
       <span class="qa-v qa-v--plan">Sponsor</span>
       <div class="qa-body">
-      <p>If you don't charge users directly, Sponsor is enough. If you charge users (e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services), or run it as a company, choose Sponsor Pro.</p>
+      <p>If you simply run a YouTube, Facebook, Instagram or similar channel and earn ad revenue, without charging users directly, you only need Sponsor. The same applies to your own app or website earning only ad revenue, and to income from channel memberships or sponsored content. If you charge users (e.g. paid subscriptions, monthly fees, selling strategies or signals, paid courses or services), or run it as a company, choose Sponsor Pro.</p>
       <p class="qa-note">Still credit "FinMind", don't redistribute the raw data, and don't show real-time data in videos, posts, live streams, apps, websites or other public content.</p>
       </div>
     </div>
