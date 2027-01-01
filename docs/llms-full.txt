@@ -844,6 +844,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params (all): dataset=TaiwanOptionBlockTradingDailyReport, start_date=2026-12-24 (不帶 data_id，取得該日所有選擇權資料)
 - Columns: date, option_id, contract_date, strike_price, call_put, price, dealer_code, dealer_name, buy, sell, trading_session
 - Note: each row is one futures dealer's total for one contract at one price, not an individual trade, so counterparties cannot be identified when several dealers trade at the same price. dealer_code ending in 999 with 自營 in dealer_name = the dealer's proprietary trades; other rows are not the dealer's own positions. trading_session: position = regular session, after_market = after-hours session. Days without block trades have no data.
+- Weekly option codes: kept as in the exchange's original report file — option_id is the weekly code and contract_date is year-month only, e.g. TX5/202612 = TXO/202612W5. TX1–TX5 (Wednesday expiry) ↔ TXO + W1–W5; TXU/TXV/TXX/TXY/TXZ (Friday expiry) ↔ TXO + F1–F5. Query weekly options with data_id=TX5 etc.; data_id=TXO returns monthly options only.
 
 ---
 

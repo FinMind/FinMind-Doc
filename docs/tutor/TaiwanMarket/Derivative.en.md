@@ -3094,6 +3094,24 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
     - Rows whose `dealer_code` ends in `999` and whose `dealer_name` contains 「自營」 are the futures dealer's proprietary trades. Other rows should not be treated as the dealer's own positions.
     - Days without block trades have no data.
 
+??? note "Weekly option codes"
+    Weekly options keep the notation of the exchange's original block trading report file: `option_id` is the weekly product code and `contract_date` contains only the year and month, e.g. `TX5` / `202612`. Other exchange reports often write the same contract as `TXO` / `202612W5` (the week is appended to the month). Both refer to the same contract; they map as follows:
+
+    | `option_id` | Expiry | Equivalent notation |
+    |:---|:---|:---|
+    | `TX1`–`TX5` | Wednesday | `TXO`, with `W1`–`W5` appended to `contract_date` (same number) |
+    | `TXU`, `TXV`, `TXX`, `TXY`, `TXZ` | Friday | `TXO`, with `F1`–`F5` appended to `contract_date` (in that order) |
+    | `TXO` | Monthly options | Unchanged; `contract_date` is year and month only |
+
+    Examples (2026-12-29):
+
+    | This dataset | Equivalent notation |
+    |:---|:---|
+    | `TX5` / `202612` | `TXO` / `202612W5` |
+    | `TX1` / `202701` | `TXO` / `202701W1` |
+
+    To query weekly options, pass the weekly code as `data_id` (e.g. `TX5`); `TXO` returns monthly options only. Omit `data_id` to get all products for that day.
+
 !!! example
     === "Python-request"
         ```python
@@ -3145,7 +3163,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
         ```
         {
             date: str, # trading date
-            option_id: str, # option code, e.g. TXO
+            option_id: str, # option code, e.g. TXO; weekly options use TX1–TX5, TXU/TXV/TXX/TXY/TXZ
             contract_date: str, # contract month, e.g. 202701
             strike_price: float64, # strike price
             call_put: str, # call or put
@@ -3161,7 +3179,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
         | Field | Type | Description |
         |:---|:---|:---|
         | `date` | str | trading date |
-        | `option_id` | str | option code, e.g. TXO |
+        | `option_id` | str | option code, e.g. TXO; for weekly options see "Weekly option codes" above |
         | `contract_date` | str | contract month, e.g. 202701 |
         | `strike_price` | float64 | strike price |
         | `call_put` | str | `call` or `put` |

@@ -3096,6 +3096,24 @@
     - `dealer_code` 以 `999` 結尾、`dealer_name` 帶「自營」的是期貨商自營；其餘不能視為期貨商自己的部位。
     - 沒有鉅額交易的日子沒有資料。
 
+??? note "週選擇權代號寫法"
+    週選擇權沿用期交所鉅額交易日報表原始檔的寫法：`option_id` 是週選的商品代碼、`contract_date` 只寫到年月，例如 `TX5`／`202612`。期交所其他報表常見的寫法是 `TXO`／`202612W5`（月份後面加週別），兩者是同一個契約，對照方式：
+
+    | `option_id` | 到期日 | 對照寫法 |
+    |:---|:---|:---|
+    | `TX1`～`TX5` | 週三 | `TXO`，`contract_date` 後加 `W1`～`W5`（數字相同） |
+    | `TXU`、`TXV`、`TXX`、`TXY`、`TXZ` | 週五 | `TXO`，`contract_date` 後加 `F1`～`F5`（依序對應） |
+    | `TXO` | 月選擇權 | 不變，`contract_date` 只有年月 |
+
+    範例（2026-12-29）：
+
+    | 本資料集 | 對照寫法 |
+    |:---|:---|
+    | `TX5`／`202612` | `TXO`／`202612W5` |
+    | `TX1`／`202701` | `TXO`／`202701W1` |
+
+    查週選擇權時 `data_id` 要帶週選代碼（例：`TX5`），帶 `TXO` 只會回傳月選擇權；省略 `data_id` 則回傳當日全部商品。
+
 !!! example
     === "Python-request"
         ```python
@@ -3147,7 +3165,7 @@
         ```
         {
             date: str, # 交易日期
-            option_id: str, # 選擇權代碼，如 TXO
+            option_id: str, # 選擇權代碼，如 TXO；週選擇權為 TX1～TX5、TXU/TXV/TXX/TXY/TXZ
             contract_date: str, # 契約月份，如 202701
             strike_price: float64, # 履約價
             call_put: str, # 買賣權，call 買權、put 賣權
@@ -3163,7 +3181,7 @@
         | 欄位 | 型別 | 說明 |
         |:---|:---|:---|
         | `date` | str | 交易日期 |
-        | `option_id` | str | 選擇權代碼，如 TXO |
+        | `option_id` | str | 選擇權代碼，如 TXO；週選擇權見上方「週選擇權代號寫法」 |
         | `contract_date` | str | 契約月份，如 202701 |
         | `strike_price` | float64 | 履約價 |
         | `call_put` | str | 買賣權，`call` 買權、`put` 賣權 |
