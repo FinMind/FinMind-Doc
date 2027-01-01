@@ -97,7 +97,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Data maintenance log: [View past TaiwanFuturesDaily corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanFuturesDaily)
 
 ??? note "About the last best bid / ask prices `best_bid` and `best_ask`"
-    - `best_bid` and `best_ask` are the last best bid and best ask prices displayed at the close of the trading session (`trading_session`). They cover the same data range as the other columns.
+    - `best_bid` and `best_ask` are the last best bid and best ask prices displayed at the close of the trading session (`trading_session`). For futures they are available from 1999-04-23; TAIFEX did not provide them on or before 1999-04-22, so the value is `0`.
     - `0` means there was no quote at the close of that session; one side may have a quote while the other does not. Exclude rows where either side is `0` before calculating the bid-ask spread or mid price.
     - For spread contracts (`contract_date` with two months, e.g. `202004/202005`), the quote is the price difference between the two months, so negative values are normal. The difference can also be exactly 0, so for spread contracts `0` can mean either no quote or a quote of 0.
 
@@ -648,11 +648,11 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
     === "DataFrame"
         |    | date       | option_id   |   contract_date |   strike_price | call_put   |   open |   max |   min |   close |   volume |   settlement_price |   open_interest | trading_session   |   best_bid |   best_ask |
         |---:|:-----------|:------------|----------------:|---------------:|:-----------|-------:|------:|------:|--------:|---------:|-------------------:|----------------:|:------------------|-----------:|-----------:|
-        |  0 | 2020-04-01 | TXO         |          202004W1 |             8300 | put        |   0.1 |  0.2 |  0.1 |    0.1 |      325 |               0 |            6253 | position          |          0 |        0.1 |
-        |  1 | 2020-04-01 | TXO         |          202004W1 |             8300 | put       |   0.2    |  0.2    |  0.1    |    0.2    |   382 |              0  |               0 | after_market          |        0.1 |        0.2 |
-        |  2 | 2020-04-01 | TXO         |          202004W1 |             8400 | put        |   0.1    |  0.1    |  0.1    |    0.1    |   152 |               0 |            1710 | position          |          0 |        0.1 |
-        |  3 | 2020-04-01 | TXO         |          202004W1 |             8400 | put       |   0.3    |  0.3    |  0.1    |    0.1    |       96 |              0  |               0 | after_market          |        0.1 |        0.2 |
-        |  4 | 2020-04-01 | TXO         |          202004W1 |             8500 | put        |   0.1    |  0.1    |  0.1    |    0.1    |       94 |               0 |               3464 | position          |          0 |        0.1 |
+        |  0 | 2020-04-01 | TXO         |        202004W1 |           8300 | call       |      0 |     0 |     0 |       0 |        0 |                  0 |               3 | position          |       1250 |       1450 |
+        |  1 | 2020-04-01 | TXO         |        202004W1 |           8300 | call       |      0 |     0 |     0 |       0 |        0 |                  0 |               0 | after_market      |        411 |          0 |
+        |  2 | 2020-04-01 | TXO         |        202004W1 |           8300 | put        |    0.1 |   0.2 |   0.1 |     0.1 |      325 |                  0 |            6253 | position          |          0 |        0.1 |
+        |  3 | 2020-04-01 | TXO         |        202004W1 |           8300 | put        |    0.2 |   0.2 |   0.1 |     0.2 |      382 |                  0 |               0 | after_market      |        0.1 |        0.2 |
+        |  4 | 2020-04-01 | TXO         |        202004W1 |           8400 | call       |      0 |     0 |     0 |       0 |        0 |                  0 |               3 | position          |       1150 |       1350 |
     === "Schema"
         ```
         {
@@ -729,11 +729,11 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
     === "DataFrame"
         |    | date       | option_id   |   contract_date |   strike_price | call_put   |   open |   max |   min |   close |   volume |   settlement_price |   open_interest | trading_session   |   best_bid |   best_ask |
         |---:|:-----------|:------------|----------------:|---------------:|:-----------|-------:|------:|------:|--------:|---------:|-------------------:|----------------:|:------------------|-----------:|-----------:|
-        |  0 | 2020-04-01 | CAO         |          202004 |             55 | put        |   2.22 |  2.22 |  2.22 |    2.22 |        5 |               2.48 |              15 | position          |       0.03 |          0 |
-        |  1 | 2020-04-01 | CAO         |          202004 |             40 | call       |   0    |  0    |  0    |    0    |        0 |              13.7  |               0 | position          |          0 |          0 |
-        |  2 | 2020-04-01 | CAO         |          202004 |             40 | put        |   0    |  0    |  0    |    0    |        0 |               0.01 |               0 | position          |          0 |          0 |
-        |  3 | 2020-04-01 | CAO         |          202004 |             41 | call       |   0    |  0    |  0    |    0    |        0 |              12.7  |               0 | position          |          0 |          0 |
-        |  4 | 2020-04-01 | CAO         |          202004 |             41 | put        |   0    |  0    |  0    |    0    |        0 |               0.01 |               0 | position          |          0 |          0 |
+        |  0 | 2020-04-01 | CAO         |          202004 |             40 | call       |      0 |     0 |     0 |       0 |        0 |               13.7 |               0 | position          |          0 |          0 |
+        |  1 | 2020-04-01 | CAO         |          202004 |             40 | put        |      0 |     0 |     0 |       0 |        0 |               0.01 |               0 | position          |          0 |          0 |
+        |  2 | 2020-04-01 | CAO         |          202004 |             41 | call       |      0 |     0 |     0 |       0 |        0 |               12.7 |               0 | position          |          0 |          0 |
+        |  3 | 2020-04-01 | CAO         |          202004 |             41 | put        |      0 |     0 |     0 |       0 |        0 |               0.01 |               0 | position          |          0 |          0 |
+        |  4 | 2020-04-01 | CAO         |          202004 |             42 | call       |      0 |     0 |     0 |       0 |        0 |               11.7 |               0 | position          |          0 |          0 |
     === "Schema"
         ```
         {
