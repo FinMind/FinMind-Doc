@@ -81,7 +81,8 @@ paths:
             TaiwanOptionDealerTradingVolumeDaily, TaiwanFuturesOpenInterestLargeTraders,
             TaiwanOptionOpenInterestLargeTraders, TaiwanFuturesSpreadTrading,
             TaiwanFuturesFinalSettlementPrice, TaiwanOptionFinalSettlementPrice,
-            TaiwanFuturesBlockTradingDailyReport, TaiwanOptionBlockTradingDailyReport.
+            TaiwanFuturesBlockTradingDailyReport, TaiwanOptionBlockTradingDailyReport,
+            TaiwanFuturesBasis.
             Taiwan Real-Time: taiwan_stock_tick_snapshot, TaiwanFutOptTickInfo,
             taiwan_futures_snapshot, taiwan_options_snapshot.
             Taiwan Convertible Bond: TaiwanStockConvertibleBondInfo, TaiwanStockConvertibleBondDaily,

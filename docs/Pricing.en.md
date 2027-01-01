@@ -62,7 +62,7 @@ All prices are in **New Taiwan Dollars (TWD)** and can be purchased on the [FinM
 - **Technical**: adjusted stock price, historical stock tick, weekly K, monthly K, 10-year line, 5-second index statistics, trading suspension notices, day-trading suspension notices, daily price limits
 - **Chip**: market margin maintenance ratio, shareholding distribution, disposition securities, day-trading securities lending fee
 - **Fundamental**: market value, market value weight, monthly business indicator, industry chain
-- **Derivative**: futures tick, options tick, large traders' open interest (futures / options), night-session institutional investors (futures / options), final settlement price (futures / options), futures spread trading, block trading daily report (futures / options), TAIEX options VIX, asset swap fixed income / options daily
+- **Derivative**: futures tick, options tick, large traders' open interest (futures / options), night-session institutional investors (futures / options), final settlement price (futures / options), futures spread trading, futures underlying price and basis, block trading daily report (futures / options), TAIEX options VIX, asset swap fixed income / options daily
 - **Convertible Bond**: CB info, CB daily, CB institutional investors, CB daily overview, CB monthly analysis, CB put provision schedule
 - **Others**: CNN Fear & Greed Index, US stock minute K
 

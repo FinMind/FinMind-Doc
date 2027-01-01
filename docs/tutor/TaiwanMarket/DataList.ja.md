@@ -1,4 +1,4 @@
-台湾の金融市場データとして、次の 102 種類のデータセットを提供しています。
+台湾の金融市場データとして、次の 103 種類のデータセットを提供しています。
 
 #### テクニカル Technical
 
@@ -99,6 +99,7 @@
 - [台湾加権指数オプション ボラティリティ指数 TaiwanOptionVix](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanoptionvixbackersponsor)
 - [先物 大口取引（ブロックトレード）売買日報 TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreportbackersponsor)
 - [オプション 大口取引（ブロックトレード）売買日報 TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreportbackersponsor)
+- [先物の原資産価格とベーシス TaiwanFuturesBasis](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanfuturesbasisbackersponsor)
 
 #### リアルタイムデータ RealTime
 
