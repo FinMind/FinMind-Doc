@@ -1,5 +1,5 @@
 ---
-description: FinMind commercial use Q&A — which plan to choose, personal no-profit use (e.g. publishing research or backtest results), integrating data into products for commercial use, users entering their own FinMind API tokens, financial report PDFs, and attribution.
+description: FinMind commercial use Q&A — which plan to choose, personal use without charging users (e.g. publishing research or backtest results, or social media posts and live streams), integrating data into products for commercial use, users entering their own FinMind API tokens, financial report PDFs, and attribution.
 hide:
     - toc
 ---
@@ -19,12 +19,22 @@ Building a product or serving clients with FinMind? These questions cover it.
     </div>
   </div>
   <div class="qa-item">
-    <p class="qa-q">I'm an individual with no fees and no profit (e.g. publishing research or backtest results on my personal website or blog). Do I need Sponsor Pro?</p>
+    <p class="qa-q">I'm an individual and don't charge users (e.g. publishing research or backtest results on my personal website or blog). Do I need Sponsor Pro?</p>
     <div class="qa-a">
       <span class="qa-v qa-v--plan">Sponsor</span>
       <div class="qa-body">
-      <p>Personal use that isn't monetized only needs Sponsor. Use by a company counts as commercial use and requires Sponsor Pro, even without fees (e.g. publishing research or backtest results on a company website). Individuals should also upgrade to Sponsor Pro once they monetize, e.g. paid content, selling strategies or signals, paid services, or products sold to others.</p>
+      <p>Personal use without charging users only needs Sponsor. Individuals need Sponsor Pro only when they actually charge users, e.g. paid memberships, selling strategies or signals, paid services, or products sold to others. Use by a company counts as commercial use and requires Sponsor Pro, even without fees (e.g. publishing research or backtest results on a company website).</p>
       <p class="qa-note">Still credit "FinMind", don't redistribute the raw data, and don't display real-time data directly on public interfaces.</p>
+      </div>
+    </div>
+  </div>
+  <div class="qa-item">
+    <p class="qa-q">I run personal social media accounts (Facebook, Instagram, YouTube, LINE, Threads, etc.) and turn the data into charts for posts or live streams, with platform ad revenue. Do I need Sponsor Pro?</p>
+    <div class="qa-a">
+      <span class="qa-v qa-v--plan">Sponsor</span>
+      <div class="qa-body">
+      <p>Platform ad revenue doesn't count as charging users, so Sponsor is enough. If you also charge your audience (e.g. paid memberships, paid groups, selling strategies or signals), or the accounts are run by a company, choose Sponsor Pro.</p>
+      <p class="qa-note">Still credit “FinMind”, don't redistribute the raw data, and don't show real-time data in posts, live streams or other public content.</p>
       </div>
     </div>
   </div>

@@ -1,5 +1,5 @@
 ---
-description: FinMind 商業使用 Q&A：商業用途方案、個人無盈利使用（如發表研究或回測結果）、整合產品用於商業行為、使用者以自己的 FinMind API token 使用、財報 PDF 與來源標示。
+description: FinMind 商業使用 Q&A：商業用途方案、個人未向用戶收費的使用（如發表研究、回測結果，或社群平台貼文、直播）、整合產品用於商業行為、使用者以自己的 FinMind API token 使用、財報 PDF 與來源標示。
 hide:
     - toc
 ---
@@ -19,12 +19,22 @@ hide:
     </div>
   </div>
   <div class="qa-item">
-    <p class="qa-q">個人沒有收費、沒有盈利（例如在個人網站或部落格發表研究、回測結果），需要 Sponsor Pro 嗎？</p>
+    <p class="qa-q">個人沒有向用戶收費（例如在個人網站或部落格發表研究、回測結果），需要 Sponsor Pro 嗎？</p>
     <div class="qa-a">
       <span class="qa-v qa-v--plan">Sponsor 即可</span>
       <div class="qa-body">
-      <p>個人使用、沒有變現，Sponsor 即可。公司使用（即使不收費，例如在公司網站發表研究或回測結果）視為商業用途，請選 Sponsor Pro。個人有付費內容、販售策略或訊號、付費服務、對外販售的產品等變現時，也請升級 Sponsor Pro。</p>
+      <p>個人使用、沒有向用戶收費，Sponsor 即可。個人真的向用戶收費時（付費會員、販售策略或訊號、付費服務、對外販售的產品等），才需要 Sponsor Pro。公司使用（即使不收費，例如在公司網站發表研究或回測結果）視為商業用途，請選 Sponsor Pro。</p>
       <p class="qa-note">仍請標示資料來源「FinMind」，勿再散布原始資料，即時資料不得直接呈現於對外介面。</p>
+      </div>
+    </div>
+  </div>
+  <div class="qa-item">
+    <p class="qa-q">個人經營社群平台（Facebook、Instagram、YouTube、LINE、Threads 等），把資料整理成圖表用於貼文或直播，有平台廣告分潤，需要 Sponsor Pro 嗎？</p>
+    <div class="qa-a">
+      <span class="qa-v qa-v--plan">Sponsor 即可</span>
+      <div class="qa-body">
+      <p>平台廣告分潤不算向用戶收費，Sponsor 即可。若另向觀眾收費（例如付費會員、付費社群、販售策略或訊號），或以公司名義經營，請選 Sponsor Pro。</p>
+      <p class="qa-note">仍請標示資料來源「FinMind」，勿再散布原始資料；即時資料不得呈現於貼文、直播等對外內容。</p>
       </div>
     </div>
   </div>
