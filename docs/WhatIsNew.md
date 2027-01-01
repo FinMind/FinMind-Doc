@@ -59,13 +59,13 @@
 * [主動式ETF每日持股明細 TaiwanStockActiveETFHolding](https://finmind.github.io/tutor/TaiwanMarket/Chip/#etf-taiwanstockactiveetfholding-sponsor)、[主動式ETF每日持股異動（買賣）TaiwanStockActiveETFHoldingChange](https://finmind.github.io/tutor/TaiwanMarket/Chip/#etftaiwanstockactiveetfholdingchange-sponsor) 新增 10 檔主動式ETF：00412A 主動安聯亞半導體、00413A 主動玉山關鍵科技、00415A 主動群益核心50、00416A 主動台新臺灣中小、00418A 主動復華台灣新星、00420A 主動野村亞洲科技、00421A 主動摩根日本鑫收、00422A 主動摩根歐洲鑫收、00423A 主動聯博全球高息、00425A 主動聯博未來龍頭，歷史資料已回補至各檔建倉日
 
 #### 2026-12-09
-* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期已於 2026-10-27 修正並重新產製（API 與整日下載檔皆已更新），補充 2026-10-23 公告；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新（當日卷商分點統計表在這次修正中，只有 2024-05-17、2024-07-15、2024-07-16、2024-09-12、2024-11-18 有變動）。**2026-10-27 以前曾下載或查詢過以下日期資料的使用者請重新取得資料**
+* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期已於 2026-10-27 修正並重新產製（API 與整日下載檔皆已更新），補充 2026-10-23 公告；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新（當日券商分點統計表在這次修正中，只有 2024-05-17、2024-07-15、2024-07-16、2024-09-12、2024-11-18 有變動）。**2026-10-27 以前曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **2021-06-28 ~ 2025-01-09**：2026-10-23 公告之外，另有部分股票的分點明細整檔或部分重複收錄（多集中在 2024-04 ~ 2025-01；例：2753 2021-06-28），重複已移除
     * **2024-09-12、2024-11-18**：部分股票混入隔日的分點資料（例：3062 2024-09-12），已移除
-* **補充說明**：[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 歷次校正受影響的日期為 2021-06-30 ~ 2024-04-03 每個交易日，以及 2024-05-17、2024-07-15、2024-07-16、2024-09-12、2024-11-18。日期較多是因為 118 檔股票（多為創新板，以及由興櫃轉上市、上櫃的股票）的分點明細重複收錄一次（2026-10-23 公告），2021-06-30 起幾乎每個交易日都有；每天只有部分股票受影響（平均約 47 檔），其他股票的資料沒有變動
+* **補充說明**：[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 歷次校正受影響的日期為 2021-06-30 ~ 2024-04-03 每個交易日，以及 2024-05-17、2024-07-15、2024-07-16、2024-09-12、2024-11-18。日期較多是因為 118 檔股票（多為創新板，以及由興櫃轉上市、上櫃的股票）的分點明細重複收錄一次（2026-10-23 公告），2021-06-30 起幾乎每個交易日都有；每天只有部分股票受影響（平均約 47 檔），其他股票的資料沒有變動
 
 #### 2026-12-07
-* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期的上市分點已更新並重新產製（API 與整日下載檔皆已更新）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor)、[台股八大行庫買賣表 TaiwanStockGovernmentBankBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockgovernmentbankbuysell-sponsor) 同步更新。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
+* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：以下日期的上市分點已更新並重新產製（API 與整日下載檔皆已更新）；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor)、[台股八大行庫買賣表 TaiwanStockGovernmentBankBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockgovernmentbankbuysell-sponsor) 同步更新。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **2022-04-20**：部分上市股票的分點明細更新為當日資料（例：2002、1605），並補上少數股票的分點（例：1702）
     * **2022-03-22 ~ 2022-04-21**：補上受益證券、ETN、存託憑證的分點（例：01002T、020020、9105）
 
@@ -107,7 +107,7 @@
 * [股價日成交資訊 TaiwanStockPrice](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockprice) 補上 2022-11-28 ~ 2023-03-27 上市部分成交量為 0 或成交極少的股日資料（多為權證，也包含少數個股，例：9931 2022-12-05、1583 2022-12-22）；[台灣還原股價 TaiwanStockPriceAdj](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpriceadj-backersponsor)、[每日漲跌停價 TaiwanStockPriceLimit](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricelimit-backersponsor) 同步補上（曾下載這些日期的使用者可重新取得）
 
 #### 2026-11-01
-* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor) 補上 2022-10 ~ 2022-11 上櫃股票分點資料：2022-10-31 ~ 2022-11-03 缺漏的上櫃股票分點（例：3081 2022-10-31；這 4 天上櫃分點的券商代號大小寫也改為與來源一致，例：116b）、數檔新上櫃股票掛牌初期的分點（例：6843 2022-11-21），以及 2022-10-03 ~ 2022-11-28 少數上櫃股票的部分分點明細（例：8069 2022-11-17）（API 與整日下載檔皆可取得，曾下載這些日期的使用者可重新取得）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新
+* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor) 補上 2022-10 ~ 2022-11 上櫃股票分點資料：2022-10-31 ~ 2022-11-03 缺漏的上櫃股票分點（例：3081 2022-10-31；這 4 天上櫃分點的券商代號大小寫也改為與來源一致，例：116b）、數檔新上櫃股票掛牌初期的分點（例：6843 2022-11-21），以及 2022-10-03 ~ 2022-11-28 少數上櫃股票的部分分點明細（例：8069 2022-11-17）（API 與整日下載檔皆可取得，曾下載這些日期的使用者可重新取得）；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新
 
 #### 2026-10-31
 * 依臺灣證券交易所規定，使用[台股即時資訊 taiwan_stock_tick_snapshot](https://finmind.github.io/tutor/TaiwanMarket/RealTime/#taiwan_stock_tick_snapshot-sponsor) 須先於[會員中心](https://finmindtrade.com/analysis/#/account/user)填寫姓名、電話、地址。2027-01-31 前未填寫者仍可使用，API 回應會附 `profile_notice` 提醒；2027-01-31 起未填寫者將無法使用台股即時資料（回傳 HTTP 403）
@@ -118,13 +118,13 @@
 
 #### 2026-10-24
 * 新增 [盤後定價交易 TaiwanStockAfterHoursFixedPriceTrading](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockafterhoursfixedpricetrading)，資料區間 2004-12-24 ~ now
-* [MCP Server](https://finmind.github.io/tutor/ai/Mcp/#tools) 0.1.0 版：可存取 FinMind 所有公開資料與 endpoint，新增 `query_endpoint`（當日卷商分點統計、權證分點、股票／期貨／選擇權即時快照等）與 `download_storage_object`（整日全市場資料下載到本機，限 sponsorpro 會員）；權限不足時會說明所需方案並提供升級連結。請更新至最新版（`uvx` 會自動取得新版，Claude Desktop 請重新下載 finmind.mcpb）
-* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor) 新增受益證券的分點資料（例：01010T 京城樂富R1，資料區間 2026-08-24 至今；API 與整日下載檔皆可取得）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 同步新增
+* [MCP Server](https://finmind.github.io/tutor/ai/Mcp/#tools) 0.1.0 版：可存取 FinMind 所有公開資料與 endpoint，新增 `query_endpoint`（當日券商分點統計、權證分點、股票／期貨／選擇權即時快照等）與 `download_storage_object`（整日全市場資料下載到本機，限 sponsorpro 會員）；權限不足時會說明所需方案並提供升級連結。請更新至最新版（`uvx` 會自動取得新版，Claude Desktop 請重新下載 finmind.mcpb）
+* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor) 新增受益證券的分點資料（例：01010T 京城樂富R1，資料區間 2026-08-24 至今；API 與整日下載檔皆可取得）；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 同步新增
 * FinMind Python 套件 [2.1.0](https://finmind.github.io/release/)：升級有資安漏洞的相依套件，`ipython` 最低版本改為 8.10.0；呼叫 FinMind 的程式碼**無需修改**。`pip install -U FinMind` 不會自動升級其他已安裝套件，建議一併升級：`pip install -U FinMind certifi aiohttp urllib3 requests pyarrow numpy`（部分套件的修補版已不支援 Python 3.8、3.9，建議改用 Python 3.10 以上）
-* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor) 補上 2023-01 上櫃股票分點資料：2023-01-11 上櫃股票分點、2023-01-12 部分上櫃股票（例：8933），以及 01-03、01-04、01-06、01-09、01-12、01-16、01-17、01-30 少數上櫃股票的部分分點明細（例：6104 2023-01-03）（API 與整日下載檔皆可取得，曾下載這些日期的使用者可重新取得）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新
+* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor) 補上 2023-01 上櫃股票分點資料：2023-01-11 上櫃股票分點、2023-01-12 部分上櫃股票（例：8933），以及 01-03、01-04、01-06、01-09、01-12、01-16、01-17、01-30 少數上櫃股票的部分分點明細（例：6104 2023-01-03）（API 與整日下載檔皆可取得，曾下載這些日期的使用者可重新取得）；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新
 
 #### 2026-10-23
-* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：2021-06-30 ~ 2025-09-16（集中在 2024-03 以前）部分股票（多為創新板及興櫃轉上市、上櫃的股票，例：6645 2022-02-16）的分點明細重複收錄一次，分點買賣合計為當日成交量的兩倍，重複已移除並重新產製（API 與整日下載檔皆已更新）；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新。**曾下載或查詢過這段期間資料的使用者請重新取得資料**
+* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：2021-06-30 ~ 2025-09-16（集中在 2024-03 以前）部分股票（多為創新板及興櫃轉上市、上櫃的股票，例：6645 2022-02-16）的分點明細重複收錄一次，分點買賣合計為當日成交量的兩倍，重複已移除並重新產製（API 與整日下載檔皆已更新）；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)、[每日個股主力集中度 TaiwanStockBrokerDailyConcentration](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockbrokerdailyconcentration-sponsor) 同步更新。**曾下載或查詢過這段期間資料的使用者請重新取得資料**
 * [台灣股價歷史逐筆資料表 TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor) 補上 2024-03-12 ~ 2025-09-30 原本缺少的興櫃股票逐筆與分 K 資料（API 與整日下載檔皆可取得；2026-10-19 公告時部分交易日尚未更新，現已全部完成）。補齊後，興櫃股票逐筆與分 K 資料區間為 2018-12-07 至今，僅 2019-02-20 ~ 2019-03-15、2019-05-16、2022-09-23、2022-09-26、2026-01-09 因來源無資料而沒有興櫃資料
 
 #### 2026-10-22
@@ -137,7 +137,7 @@
 
 #### 2026-10-19
 * [台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor) 新增 2018-12-07 ~ 2018-12-28 的個股分 K 資料（API 與整日下載檔皆可取得）
-* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：2022-10-31 ~ 2022-11-29 上市股票分點已校正（API 與整日下載檔皆已更新），其中 2022-10-31 ~ 2022-11-03 缺漏的上市股票分點已補齊，上櫃股票分點仍不完整；[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 同步更新。**曾下載或查詢過這段期間資料的使用者請重新取得資料**
+* **資料校正公告**：[台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)：2022-10-31 ~ 2022-11-29 上市股票分點已校正（API 與整日下載檔皆已更新），其中 2022-10-31 ~ 2022-11-03 缺漏的上市股票分點已補齊，上櫃股票分點仍不完整；[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 同步更新。**曾下載或查詢過這段期間資料的使用者請重新取得資料**
 * **資料校正公告**：[每日漲跌停價 TaiwanStockPriceLimit](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricelimit-backersponsor)：2001-12-04 ~ 2026-10-16 期間共 14,804 筆參考價與漲跌停價原為 0 的資料已補上（連續多日無成交，或前一交易日無收盤行情的股票；例：00643K 2022-06-01、4305 2001-12-04）。**已下載的使用者，請將本地 `reference_price` 為 0 的資料依 `stock_id`、`date` 重新取得**（上市首日等沒有前一日收盤價的情況仍為 0）
 * **資料校正公告**：[台灣股價歷史逐筆資料表 TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor)：以下問題已修正並重新產製（API 與整日下載檔皆已更新），分 K 同步重新計算。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **興櫃股票逐筆缺漏**：2024-03-12 ~ 2025-09-30 共 366 個交易日，興櫃股票（含之後轉上市、上櫃的股票，如 2646）的逐筆原本未收錄，已補齊
@@ -153,7 +153,7 @@
 #### 2026-10-17
 * 新增 [台股財報與年報 PDF TaiwanStockFinancialReportFile](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#pdf-taiwanstockfinancialreportfile-sponsorpro)：提供財務報告書與股東會年報的完整 PDF 檔案，透過 storage_objects 逐檔下載；資料區間財務報告書 2013 年第一季 ~ now、股東會年報 2013 年度 ~ now（只限 sponsorpro 會員使用）
 * [現金流量表 TaiwanStockCashFlowsStatement](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockcashflowsstatement) `type` 新增 `EffectOfExchangeRateChangesOnCashAndCashEquivalents`（匯率變動對現金及約當現金之影響），歷史資料已回補至 2013-03-31
-* [當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 新增 storage_objects 一次取得整日資料的下載方式（只限 sponsorpro 會員）；歷史資料亦可下載
+* [當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 新增 storage_objects 一次取得整日資料的下載方式（只限 sponsorpro 會員）；歷史資料亦可下載
 * **資料校正公告**：[台灣股價歷史逐筆資料表 TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor)：以下問題已修正並重新產製（API 與整日下載檔皆已更新），分 K 同步重新計算。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
     * **14:30:00 盤後定價交易**：2020-03-06 ~ 2026-01-13 共 445 個交易日，依交易所公布的盤後定價成交校正，缺漏的已補上、非實際成交的已移除。**2024-03-12 ~ 2024-08-19 尚在處理中，完成後另行公告**
     * **2026-03-19** 09:43:24 ~ 09:44:14：上市股票缺漏的逐筆成交已補齊
@@ -174,7 +174,7 @@
 * [台股八大行庫買賣表 TaiwanStockGovernmentBankBuySell](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockgovernmentbankbuysell-sponsor) 資料更新時間提早至星期一至五 18:30（原為 23:30）
 
 #### 2026-10-06
-* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)、[台股權證分點資料表 TaiwanStockWarrantTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstockwarranttradingdailyreport-sponsor) 資料更新時間提早至星期一至五 18:00（原為 21:00、權證 23:00 ~ 01:00），[當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 提早至 18:30（原為 21:00）
+* [台股分點資料表 TaiwanStockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstocktradingdailyreport-sponsor)、[台股權證分點資料表 TaiwanStockWarrantTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Chip/#query-by-taiwanstockwarranttradingdailyreport-sponsor) 資料更新時間提早至星期一至五 18:00（原為 21:00、權證 23:00 ~ 01:00），[當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 提早至 18:30（原為 21:00）
 
 #### 2026-10-05
 * **資料校正公告**：[台灣股價歷史逐筆資料表 TaiwanStockPriceTick](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpricetick-backersponsor)、[台股分 K 資料表 TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor)：以下問題已修正並重新產製（API 與整日下載檔皆已更新），分 K 同步重新計算。**曾下載或查詢過以下日期資料的使用者請重新取得資料**
@@ -269,7 +269,7 @@
     * 已逐日比對官方公告；上市股票及其他期間不受影響
 * **資料校正公告**：**颱風全日停市日**出現與**次一交易日盤後時段**完全相同的重複資料，已全數移除。**曾下載或查詢過這些日期的使用者請重新取得資料**
     * 影響日期：**2023-08-03**、**2024-07-24**、**2024-07-25**、**2024-10-02**、**2024-10-03**、**2024-10-31**、**2026-07-10**
-    * 影響資料集：[期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)、[選擇權日成交資訊 TaiwanOptionDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondaily)、[期貨各卷商每日交易 TaiwanFuturesDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdealertradingvolumedaily)、[選擇權各卷商每日交易 TaiwanOptionDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondealertradingvolumedaily)
+    * 影響資料集：[期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)、[選擇權日成交資訊 TaiwanOptionDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondaily)、[期貨各券商每日交易 TaiwanFuturesDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdealertradingvolumedaily)、[選擇權各券商每日交易 TaiwanOptionDealerTradingVolumeDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptiondealertradingvolumedaily)
     * 問題：颱風全日停市時，當日已完成的盤後交易時段依規則改歸屬於**次一交易日**；停市日當下寫入的那份資料在歸屬更正後成為殘留，形成與次一交易日盤後列完全相同的重複。正式歸屬日為次一交易日，停市日本身不應有資料
     * [期貨夜盤三大法人買賣 TaiwanFuturesInstitutionalInvestorsAfterHours](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesinstitutionalinvestorsafterhours-backersponsor)：**2022-07-24**（週日）有與 2022-07-25 完全相同的重複資料，一併移除
     * [台股交易日 TaiwanStockTradingDate](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstocktradingdate)：**2026-07-10** 先前誤列為交易日，已更正
@@ -321,7 +321,7 @@
 #### 2026-09-01
 * **資料校正公告**：以下資料集經稽核後已完成歷史資料校正並上線；若您先前已下載這些資料，建議重新取得
     * [台灣還原股價 TaiwanStockPriceAdj](https://finmind.github.io/tutor/TaiwanMarket/Technical/#taiwanstockpriceadj-backersponsor)：除權息遇休市順延、減資與除權息併存等情況的還原計算已修正，全歷史重算
-    * [個股融資融劵表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)：上櫃 (TPEX) 個股融券買進 / 賣出兩欄先前對調，已修正（融券餘額不受影響）
+    * [個股融資融券表 TaiwanStockMarginPurchaseShortSale](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockmarginpurchaseshortsale)：上櫃 (TPEX) 個股融券買進 / 賣出兩欄先前對調，已修正（融券餘額不受影響）
     * [期貨價差行情表 TaiwanFuturesSpreadTrading](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesspreadtrading-backersponsor)：負價差先前被存成正值，已完成全歷史重建
     * [台股產業鏈資金流向 TaiwanStockIndustryChainMoneyFlow](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstockindustrychainmoneyflow-sponsor)：市場口徑固定為上市 + 上櫃 + 興櫃，全歷史重建，數值與先前不同
     * [台股分 K TaiwanStockKBar](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockkbar-sponsor)：部分交易日成交量因重複計入而偏高，整日檔已重新產製
@@ -547,7 +547,7 @@
 * [TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor) 新增 securities_trader_id、end_date 參數
 
 #### 2024-08-25
-* 新增 [當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)
+* 新增 [當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg](https://finmind.github.io/tutor/TaiwanMarket/Chip/#taiwanstocktradingdailyreportsecidagg-sponsor)
 
 #### 2024-07-14
 * 新增 [台股週 K 資料表 TaiwanStockWeekPrice](https://finmind.github.io/tutor/TaiwanMarket/Technical/#k-taiwanstockweekprice-backersponsor)
@@ -610,7 +610,7 @@
 
 #### 2021-01-18
 * 新增[期貨、選擇權三大法人買賣](https://finmind.github.io/tutor/TaiwanMarket/Derivative/)
-* 新增[期貨、選擇權各卷商日交易資訊](https://finmind.github.io/tutor/TaiwanMarket/Derivative/)
+* 新增[期貨、選擇權各券商日交易資訊](https://finmind.github.io/tutor/TaiwanMarket/Derivative/)
 * web 回測、策略分析功能，預計近期上線。可針對特定策略，分析全市場股票勝率，降低生存者偏差。
 * api v4 上線，可一次拿取特定日期，所有股價、三大法人、融資券等資訊，方便使用者進行每日更新時，只需要發少量 request。
 

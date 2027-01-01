@@ -335,7 +335,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ## Taiwan Market - Chip / Institutional (26 datasets)
 
-### TaiwanStockMarginPurchaseShortSale (個股融資融劵表)
+### TaiwanStockMarginPurchaseShortSale (個股融資融券表)
 - Tier: Free (with data_id) / Backer/Sponsor (all stocks by start_date only)
 - Data range: 2001-01-01 ~ now
 - Update: Mon-Fri 21:00
@@ -343,7 +343,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params (all stocks, Backer/Sponsor): dataset=TaiwanStockMarginPurchaseShortSale, start_date=2020-04-02 (不帶 data_id，取得該日所有股票資料)
 - Columns: date, stock_id, MarginPurchaseBuy, MarginPurchaseCashRepayment, MarginPurchaseLimit, MarginPurchaseSell, MarginPurchaseTodayBalance, MarginPurchaseYesterdayBalance, Note, OffsetLoanAndShort, ShortSaleBuy, ShortSaleCashRepayment, ShortSaleLimit, ShortSaleSell, ShortSaleTodayBalance, ShortSaleYesterdayBalance
 
-### TaiwanStockTotalMarginPurchaseShortSale (整體市場融資融劵表)
+### TaiwanStockTotalMarginPurchaseShortSale (整體市場融資融券表)
 - Tier: Free
 - Data range: 2001-01-01 ~ now
 - Update: Mon-Fri 21:00
@@ -484,7 +484,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params: dataset=TaiwanTotalExchangeMarginMaintenance, start_date=2024-04-01, end_date=2024-05-01
 - Columns: date, TotalExchangeMarginMaintenance
 
-### TaiwanStockTradingDailyReportSecIdAgg (當日卷商分點統計表)
+### TaiwanStockTradingDailyReportSecIdAgg (當日券商分點統計表)
 - Tier: Sponsor
 - Data range: 2021-06-30 ~ now
 - Update: Mon-Fri 21:00
@@ -777,14 +777,14 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params (all, Backer/Sponsor): dataset=TaiwanOptionInstitutionalInvestorsAfterHours, start_date=2020-04-01 (不帶 data_id，取得該日所有選擇權資料)
 - Columns: option_id, date, call_put, institutional_investors, long_deal_volume, long_deal_amount, short_deal_volume, short_deal_amount
 
-### TaiwanFuturesDealerTradingVolumeDaily (期貨各卷商每日交易)
+### TaiwanFuturesDealerTradingVolumeDaily (期貨各券商每日交易)
 - Tier: Free
 - Data range: 2021-04-01 ~ now
 - Params: dataset=TaiwanFuturesDealerTradingVolumeDaily, data_id=TX, start_date=2020-07-01, end_date=2020-07-12
 - Params (all, Backer/Sponsor): dataset=TaiwanFuturesDealerTradingVolumeDaily, start_date=2020-07-01 (不帶 data_id，取得該日所有期貨資料)
 - Columns: date, dealer_code, dealer_name, futures_id, volume, is_after_hour
 
-### TaiwanOptionDealerTradingVolumeDaily (選擇權各卷商每日交易)
+### TaiwanOptionDealerTradingVolumeDaily (選擇權各券商每日交易)
 - Tier: Free
 - Data range: 2021-04-01 ~ now
 - Params: dataset=TaiwanOptionDealerTradingVolumeDaily, data_id=TXO, start_date=2020-07-01, end_date=2020-07-12

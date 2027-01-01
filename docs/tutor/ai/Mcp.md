@@ -58,7 +58,7 @@
 | `list_datasets` | 列出所有資料集、所需會員等級與說明（不需 Token） |
 | `get_stock_info` | 台股代號、名稱、產業 |
 | `query_trading_daily_report` | 單日分點進出，可依個股或券商分點查詢 |
-| `query_endpoint` | 其他專屬 endpoint：當日卷商分點統計（SecIdAgg）、權證分點、股票／期貨／選擇權即時快照、`datalist`、`translation` |
+| `query_endpoint` | 其他專屬 endpoint：當日券商分點統計（SecIdAgg）、權證分點、股票／期貨／選擇權即時快照、`datalist`、`translation` |
 | `download_storage_object` | 整日全市場資料（逐筆、分 K、分點等）下載到本機，回傳檔案路徑、筆數、欄位與前幾列，可依代號／分點過濾 |
 | `download_financial_report` | 下載上市櫃公司[財報與股東會年報 PDF](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#pdf-taiwanstockfinancialreportfile-sponsorpro)，直接讀目錄、指定頁或含關鍵字的頁面（例如附註裡的營收細分、存貨組成） |
 | `get_pricing` | 會員方案價格與授權說明（不需 Token） |
