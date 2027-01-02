@@ -1,5 +1,5 @@
 
-In Taiwan stock derivatives data, we have 21 datasets, as follows:
+In Taiwan stock derivatives data, we have 22 datasets, as follows:
 
 - [Futures and Options Daily Trading Information Overview TaiwanFutOptDailyInfo](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-and-options-daily-trading-information-overview-taiwanfutoptdailyinfo)
 - [Futures Daily Trading Information TaiwanFuturesDaily](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-daily-trading-information-taiwanfuturesdaily)
@@ -22,6 +22,7 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - [TAIEX Options Volatility Index TaiwanOptionVix](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#taiex-options-volatility-index-taiwanoptionvix-available-only-to-backer-sponsor-members)
 - [Futures Block Trading Daily Report TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-block-trading-daily-report-taiwanfuturesblocktradingdailyreport-available-only-to-backer-sponsor-members)
 - [Options Block Trading Daily Report TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#options-block-trading-daily-report-taiwanoptionblocktradingdailyreport-available-only-to-backer-sponsor-members)
+- [Futures Underlying Price and Basis TaiwanFuturesBasis](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-underlying-price-and-basis-taiwanfuturesbasis-available-only-to-backer-sponsor-members)
 
 ----------------------------------
 #### Futures and Options Daily Trading Information Overview TaiwanFutOptDailyInfo
@@ -3188,5 +3189,141 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
         | `buy` | int64 | buy volume (contracts) |
         | `sell` | int64 | sell volume (contracts) |
         | `trading_session` | str | trading session: `position` = regular session, `after_market` = after-hours session |
+
+----------------------------------
+#### Futures Underlying Price and Basis TaiwanFuturesBasis (available only to [backer, sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) members)
+
+- For each futures contract: the closing price of its underlying (spot), the futures settlement price, and the basis between them in price and percentage terms
+- `basis` = underlying closing price − futures settlement price; `basis_per` = basis ÷ underlying closing price × 100 (%)
+- Data range: 1999-01-05 ~ now (see below for the start date of each product)
+- Data update time: **Monday to Friday 22:00**. The actual update time is based on the API data.
+- `data_id` is the futures code (e.g. `TX`, `CDF`) and is optional; omit it to get all futures for `start_date` only
+- Prices and basis are in index points (index futures) or TWD (single stock futures)
+
+??? note "Sign of the basis and how it is calculated"
+    - When futures trade above spot (a premium, called 「正價差」 in the Taiwan market), `basis` is **negative**. When futures trade below spot (a discount, 「逆價差」), it is positive.
+    - The futures price is the settlement price; on the expiration day it is the final settlement price.
+    - The spot market closes at 13:30 and futures close at 13:45, so the basis includes price changes between the two. To compare prices at the same moment, calculate it from minute K data.
+    - There is no row for a day on which the underlying or the futures contract has no price.
+
+??? note "Products covered and start dates"
+    | Futures code | Underlying | Underlying code `underlying_id` | Start date |
+    |:---|:---|:---|:---|
+    | `TX`, `MTX`, `TMF` | TAIEX | `TAIEX` | 1999-01-05 |
+    | `TE`, `ZEF` | Electronics index | `Electronic` | 2005-01-03 |
+    | `TF`, `ZFF` | Finance and insurance index | `FinancialInsurance` | 2005-01-03 |
+    | `GTF` | TPEx index | `TPEx` | 2007-10-08 |
+    | `XIF` | Non-finance non-electronics index | `NonFinanceNonElectronicsSubIndex` | 2007-10-08 |
+    | Single stock futures (including ETFs, e.g. `CDF`) | Stock or ETF | Stock code (e.g. `2330`) | 2010-01-25 |
+
+    - Where a row lists several codes, the start date is for the first one. The others (e.g. `MTX`) and individual single stock futures start from their own listing dates.
+    - Monthly and weekly contracts are included, for the regular session only.
+    - Not included: adjusted contracts (e.g. `CD1`), spread combinations, the after-hours session, and futures on foreign indices, currencies and commodities.
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_basis(
+            futures_id='TX',
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesBasis",
+            "data_id": "TX", # optional; omit it to get all futures for start_date only
+            "start_date": "2026-12-30",
+            "end_date": "2026-12-31",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # Refer to login to obtain the token
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesBasis",
+                data_id="TX", # optional; omit it to get all futures for start_date only
+                start_date="2026-12-30",
+                end_date="2026-12-31"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+    === "Package-Async"
+        ```python
+        from FinMind.data import DataLoader
+        from loguru import logger
+        import datetime
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+
+        start = datetime.datetime.now()
+        df = api.taiwan_futures_basis(
+            futures_id_list=['TX', 'MTX', 'TE'],
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+            use_async=True,
+        )
+        cost = datetime.datetime.now() - start
+        logger.info(cost)
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | futures_id | contract_date | underlying_id | underlying_price | settlement_price | basis | basis_per |
+        |---:|:---|:---|:---|:---|---:|---:|---:|---:|
+        |  0 | 2026-12-30 | TX | 202701 | TAIEX | 39075.91 | 39190 | -114.09 | -0.292 |
+        |  1 | 2026-12-30 | TX | 202702 | TAIEX | 39075.91 | 39344 | -268.09 | -0.6861 |
+        |  2 | 2026-12-30 | TX | 202703 | TAIEX | 39075.91 | 39457 | -381.09 | -0.9753 |
+        |  3 | 2026-12-30 | TX | 202706 | TAIEX | 39075.91 | 39807 | -731.09 | -1.8709 |
+        |  4 | 2026-12-30 | TX | 202709 | TAIEX | 39075.91 | 39752 | -676.09 | -1.7302 |
+    === "Schema"
+        ```
+        {
+            date: str, # trading date
+            futures_id: str, # futures code, e.g. TX, CDF
+            contract_date: str, # contract month, e.g. 202701, 202701W1
+            underlying_id: str, # underlying code, e.g. TAIEX, 2330
+            underlying_price: float64, # underlying closing price (spot close of the day)
+            settlement_price: float64, # futures settlement price; final settlement price on the expiration day
+            basis: float64, # basis: underlying closing price − futures settlement price
+            basis_per: float64 # basis percentage (%): basis ÷ underlying closing price × 100
+        }
+        ```
+    === "Fields"
+        | Column | Type | Description |
+        |:---|:---|:---|
+        | `date` | str | trading date |
+        | `futures_id` | str | futures code, e.g. TX, CDF |
+        | `contract_date` | str | contract month, e.g. 202701, 202701W1 |
+        | `underlying_id` | str | underlying code, e.g. TAIEX, 2330 |
+        | `underlying_price` | float64 | underlying closing price (spot close of the day) |
+        | `settlement_price` | float64 | futures settlement price; final settlement price on the expiration day |
+        | `basis` | float64 | basis: underlying closing price − futures settlement price |
+        | `basis_per` | float64 | basis percentage (%): basis ÷ underlying closing price × 100 |
 
 ----------------------------------

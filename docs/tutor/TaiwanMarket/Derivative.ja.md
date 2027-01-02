@@ -1,5 +1,5 @@
 
-台湾のデリバティブデータとして、次の 21 種類のデータセットを提供しています。
+台湾のデリバティブデータとして、次の 22 種類のデータセットを提供しています。
 
 - [先物・オプション 日次取引情報の対象一覧 TaiwanFutOptDailyInfo](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanfutoptdailyinfo)
 - [先物 日次取引情報 TaiwanFuturesDaily](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)
@@ -22,6 +22,7 @@
 - [台湾加権指数オプション ボラティリティ指数 TaiwanOptionVix](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanoptionvixbackersponsor)
 - [先物 大口取引（ブロックトレード）売買日報 TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreportbackersponsor)
 - [オプション 大口取引（ブロックトレード）売買日報 TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreportbackersponsor)
+- [先物の原資産価格とベーシス TaiwanFuturesBasis](https://finmind.github.io/ja/tutor/TaiwanMarket/Derivative/#taiwanfuturesbasisbackersponsor)
 
 ----------------------------------
 #### 先物・オプション 日次取引情報の対象一覧 TaiwanFutOptDailyInfo
@@ -3190,5 +3191,141 @@
         | `buy` | int64 | 買進口數 |
         | `sell` | int64 | 賣出口數 |
         | `trading_session` | str | 交易時段，`position` 一般時段、`after_market` 盤後時段 |
+
+----------------------------------
+#### 先物の原資産価格とベーシス TaiwanFuturesBasis（[Backer／Sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 会員限定）
+
+- 先物の限月ごとに、対応する現物（原資産）の終値、先物の清算値、両者の差であるベーシスとベーシス率を提供します
+- ベーシス `basis` = 原資産終値 − 先物の清算値、ベーシス率 `basis_per` = ベーシス ÷ 原資産終値 × 100（%）
+- データ期間：1999-01-05 ~ now（商品ごとの開始日は下記を参照）
+- データ更新時刻 **月〜金曜 22:00（台湾時間）**。実際の更新時刻は API のデータに準じます
+- `data_id` は先物コード（例：`TX`、`CDF`）で、省略できます。省略すると `start_date` 当日の全先物のみを返します
+- 価格とベーシスの単位は、指数先物がポイント、株式先物が台湾ドルです
+
+??? note "ベーシスの符号と計算方法"
+    - 先物が現物より高い状態（台湾市場でいう「正價差」）では、`basis` は**マイナス**になります。先物が現物より低い状態（「逆價差」）ではプラスになります。
+    - 先物の価格には清算値を使用します。満期日は最終決済価格を使用します。
+    - 現物は 13:30、先物は 13:45 に取引を終えるため、ベーシスにはこの間の価格変動が含まれます。同じ時点で比較したい場合は、分足データから計算してください。
+    - 原資産または先物に価格がない日は、該当する行がありません。
+
+??? note "対象商品と開始日"
+    | 先物コード | 原資産 | 原資産コード `underlying_id` | 開始日 |
+    |:---|:---|:---|:---|
+    | `TX`、`MTX`、`TMF` | 加権指数 | `TAIEX` | 1999-01-05 |
+    | `TE`、`ZEF` | 電子類指数 | `Electronic` | 2005-01-03 |
+    | `TF`、`ZFF` | 金融保険類指数 | `FinancialInsurance` | 2005-01-03 |
+    | `GTF` | TPEx 指数 | `TPEx` | 2007-10-08 |
+    | `XIF` | 非金融・非電子類指数 | `NonFinanceNonElectronicsSubIndex` | 2007-10-08 |
+    | 株式先物（ETF を含む。例：`CDF`） | 個別株、ETF | 銘柄コード（例：`2330`） | 2010-01-25 |
+
+    - 1 行に複数のコードがある場合、開始日は先頭のコードのものです。その他のコード（例：`MTX`）と個々の株式先物は、それぞれの上場日から始まります。
+    - 月次限月と週次限月を含み、日中取引のみを提供します。
+    - 対象外：調整後の契約（例：`CD1`）、スプレッドの組み合わせ、夜間取引、海外指数・為替・商品の先物。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_basis(
+            futures_id='TX',
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # ログインのページを参照してキーを取得
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesBasis",
+            "data_id": "TX", # 省略可。省略すると start_date 当日の全先物のみを返します
+            "start_date": "2026-12-30",
+            "end_date": "2026-12-31",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # ログインのページを参照してキーを取得
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesBasis",
+                data_id="TX", # 省略可。省略すると start_date 当日の全先物のみを返します
+                start_date="2026-12-30",
+                end_date="2026-12-31"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+    === "Package-Async"
+        ```python
+        from FinMind.data import DataLoader
+        from loguru import logger
+        import datetime
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+
+        start = datetime.datetime.now()
+        df = api.taiwan_futures_basis(
+            futures_id_list=['TX', 'MTX', 'TE'],
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+            use_async=True,
+        )
+        cost = datetime.datetime.now() - start
+        logger.info(cost)
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | futures_id | contract_date | underlying_id | underlying_price | settlement_price | basis | basis_per |
+        |---:|:---|:---|:---|:---|---:|---:|---:|---:|
+        |  0 | 2026-12-30 | TX | 202701 | TAIEX | 39075.91 | 39190 | -114.09 | -0.292 |
+        |  1 | 2026-12-30 | TX | 202702 | TAIEX | 39075.91 | 39344 | -268.09 | -0.6861 |
+        |  2 | 2026-12-30 | TX | 202703 | TAIEX | 39075.91 | 39457 | -381.09 | -0.9753 |
+        |  3 | 2026-12-30 | TX | 202706 | TAIEX | 39075.91 | 39807 | -731.09 | -1.8709 |
+        |  4 | 2026-12-30 | TX | 202709 | TAIEX | 39075.91 | 39752 | -676.09 | -1.7302 |
+    === "Schema"
+        ```
+        {
+            date: str, # 取引日
+            futures_id: str, # 先物コード。例：TX、CDF
+            contract_date: str, # 限月。例：202701、202701W1
+            underlying_id: str, # 原資産コード。例：TAIEX、2330
+            underlying_price: float64, # 原資産終値（現物の当日終値）
+            settlement_price: float64, # 清算値。満期日は最終決済価格
+            basis: float64, # ベーシス。原資産終値 − 先物の清算値
+            basis_per: float64 # ベーシス率（%）。ベーシス ÷ 原資産終値 × 100
+        }
+        ```
+    === "フィールド説明"
+        | フィールド | 型 | 説明 |
+        |:---|:---|:---|
+        | `date` | str | 取引日 |
+        | `futures_id` | str | 先物コード。例：TX、CDF |
+        | `contract_date` | str | 限月。例：202701、202701W1 |
+        | `underlying_id` | str | 原資産コード。例：TAIEX、2330 |
+        | `underlying_price` | float64 | 原資産終値（現物の当日終値） |
+        | `settlement_price` | float64 | 清算値。満期日は最終決済価格 |
+        | `basis` | float64 | ベーシス。原資産終値 − 先物の清算値 |
+        | `basis_per` | float64 | ベーシス率（%）。ベーシス ÷ 原資産終値 × 100 |
 
 ----------------------------------

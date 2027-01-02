@@ -687,7 +687,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ---
 
-## Taiwan Market - Derivative (21 datasets)
+## Taiwan Market - Derivative (22 datasets)
 
 ### TaiwanFutOptDailyInfo (期貨、選擇權日成交資訊總覽)
 - Tier: Free
@@ -846,6 +846,16 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Params (all): dataset=TaiwanOptionBlockTradingDailyReport, start_date=2026-12-24 (不帶 data_id，取得該日所有選擇權資料)
 - Columns: date, option_id, contract_date, strike_price, call_put, price, dealer_code, dealer_name, buy, sell, trading_session
 - Note: each row is one futures dealer's total for one contract at one price, not an individual trade, so counterparties cannot be identified when several dealers trade at the same price. dealer_code ending in 999 with 自營 in dealer_name = the dealer's proprietary trades; other rows are not the dealer's own positions. trading_session: position = regular session, after_market = after-hours session. Days without block trades have no data.
+
+### TaiwanFuturesBasis (期貨標的價與基差)
+- Tier: Backer/Sponsor
+- Data range: 1999-01-05 ~ now (TX 1999-01-05 ~; TE, TF 2005-01-03 ~; GTF, XIF 2007-10-08 ~; single stock futures 2010-01-25 ~; others such as MTX from their listing dates)
+- Update: Mon-Fri 22:00
+- Params: dataset=TaiwanFuturesBasis, data_id=TX, start_date=2026-12-30, end_date=2026-12-31
+- Params (all): dataset=TaiwanFuturesBasis, start_date=2026-12-30 (不帶 data_id，只回傳 start_date 當日全部期貨)
+- Columns: date (str), futures_id (str), contract_date (str), underlying_id (str), underlying_price (float64), settlement_price (float64), basis (float64), basis_per (float64, %)
+- Note: basis = underlying_price - settlement_price (spot minus futures); basis_per = basis / underlying_price * 100. When futures trade above spot (「正價差」 in the Taiwan market), basis is negative. settlement_price is the final settlement price on the expiration day. Spot closes at 13:30 and futures at 13:45, so the basis includes price changes in between; use minute K data to compare at the same moment. Days without an underlying or futures price have no row.
+- Coverage: TX, MTX, TMF (TAIEX); TE, ZEF (Electronic); TF, ZFF (FinancialInsurance); GTF (TPEx); XIF (NonFinanceNonElectronicsSubIndex); single stock futures including ETFs. Regular session only. Not included: adjusted contracts (e.g. CD1), spread combinations, after-hours session, futures on foreign indices, currencies and commodities.
 
 ---
 

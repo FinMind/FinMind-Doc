@@ -1,5 +1,5 @@
 
-在台股衍生性商品資料，我們擁有 21 種資料集，如下:
+在台股衍生性商品資料，我們擁有 22 種資料集，如下:
 
 - [期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfutoptdailyinfo)
 - [期貨日成交資訊 TaiwanFuturesDaily](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesdaily)
@@ -22,6 +22,7 @@
 - [臺指選擇權波動率指數 TaiwanOptionVix](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionvix-backersponsor)
 - [期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesblocktradingdailyreport-backersponsor)
 - [選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanoptionblocktradingdailyreport-backersponsor)
+- [期貨標的價與基差 TaiwanFuturesBasis](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesbasis-backersponsor)
 
 ----------------------------------
 #### 期貨、選擇權日成交資訊總覽 TaiwanFutOptDailyInfo
@@ -3190,5 +3191,141 @@
         | `buy` | int64 | 買進口數 |
         | `sell` | int64 | 賣出口數 |
         | `trading_session` | str | 交易時段，`position` 一般時段、`after_market` 盤後時段 |
+
+----------------------------------
+#### 期貨標的價與基差 TaiwanFuturesBasis(只限 [backer、sponsor](https://finmindtrade.com/analysis/#/Sponsor/sponsor) 會員使用)
+
+- 提供每個期貨契約對應的現貨（標的）收盤價、期貨結算價，以及兩者相減的基差與基差率
+- 基差 `basis` = 標的收盤價 − 期貨結算價；基差率 `basis_per` = 基差 ÷ 標的收盤價 × 100（%）
+- 資料區間：1999-01-05 ~ now（各商品起始日見下方說明）
+- 資料更新時間 **星期一至五 22:00**，實際更新時間以 API 資料為主
+- `data_id` 為期貨代號（例：`TX`、`CDF`），可省略；省略時只回傳 `start_date` 當日全部期貨
+- 價格與基差的單位為點（指數期貨）或新台幣元（股票期貨）
+
+??? note "基差的正負號與計算方式"
+    - 市場口語的「正價差」（期貨高於現貨），在這裡 `basis` 是**負數**；「逆價差」（期貨低於現貨）則是正數。
+    - 期貨價格使用結算價；到期日使用最後結算價。
+    - 現貨 13:30 收盤、期貨 13:45 收盤，基差包含這段時間的價格變動；需要同一時點比較時，可用分 K 自行計算。
+    - 標的或期貨沒有價格的日子，沒有該列資料。
+
+??? note "涵蓋商品與起始日"
+    | 期貨代號 | 標的 | 標的代號 `underlying_id` | 起始日 |
+    |:---|:---|:---|:---|
+    | `TX`、`MTX`、`TMF` | 加權指數 | `TAIEX` | 1999-01-05 |
+    | `TE`、`ZEF` | 電子類指數 | `Electronic` | 2005-01-03 |
+    | `TF`、`ZFF` | 金融保險類指數 | `FinancialInsurance` | 2005-01-03 |
+    | `GTF` | 櫃買指數 | `TPEx` | 2007-10-08 |
+    | `XIF` | 非金融非電子類指數 | `NonFinanceNonElectronicsSubIndex` | 2007-10-08 |
+    | 股票期貨（含 ETF，例：`CDF`） | 個股、ETF | 股票代號（例：`2330`） | 2010-01-25 |
+
+    - 同一列有多個代號時，起始日是第一個代號的；其餘代號（例：`MTX`）與個別股票期貨依各自的上市日起算。
+    - 包含月契約與週契約，只提供日盤。
+    - 不包含：調整契約（例：`CD1`）、價差組合、夜盤，以及國外指數、匯率、商品期貨。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_basis(
+            futures_id='TX',
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanFuturesBasis",
+            "data_id": "TX", # 可省略，省略時只回傳 start_date 當日全部期貨
+            "start_date": "2026-12-30",
+            "end_date": "2026-12-31",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # 參考登入，獲取金鑰
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanFuturesBasis",
+                data_id="TX", # 可省略，省略時只回傳 start_date 當日全部期貨
+                start_date="2026-12-30",
+                end_date="2026-12-31"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df)
+
+        ```
+    === "Package-Async"
+        ```python
+        from FinMind.data import DataLoader
+        from loguru import logger
+        import datetime
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+
+        start = datetime.datetime.now()
+        df = api.taiwan_futures_basis(
+            futures_id_list=['TX', 'MTX', 'TE'],
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+            use_async=True,
+        )
+        cost = datetime.datetime.now() - start
+        logger.info(cost)
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | futures_id | contract_date | underlying_id | underlying_price | settlement_price | basis | basis_per |
+        |---:|:---|:---|:---|:---|---:|---:|---:|---:|
+        |  0 | 2026-12-30 | TX | 202701 | TAIEX | 39075.91 | 39190 | -114.09 | -0.292 |
+        |  1 | 2026-12-30 | TX | 202702 | TAIEX | 39075.91 | 39344 | -268.09 | -0.6861 |
+        |  2 | 2026-12-30 | TX | 202703 | TAIEX | 39075.91 | 39457 | -381.09 | -0.9753 |
+        |  3 | 2026-12-30 | TX | 202706 | TAIEX | 39075.91 | 39807 | -731.09 | -1.8709 |
+        |  4 | 2026-12-30 | TX | 202709 | TAIEX | 39075.91 | 39752 | -676.09 | -1.7302 |
+    === "Schema"
+        ```
+        {
+            date: str, # 交易日
+            futures_id: str, # 期貨代號，如 TX、CDF
+            contract_date: str, # 契約月份，如 202701、202701W1
+            underlying_id: str, # 標的代號，如 TAIEX、2330
+            underlying_price: float64, # 標的收盤價（現貨當日收盤價）
+            settlement_price: float64, # 期貨結算價，到期日為最後結算價
+            basis: float64, # 基差，標的收盤價 − 期貨結算價
+            basis_per: float64 # 基差率（%），基差 ÷ 標的收盤價 × 100
+        }
+        ```
+    === "欄位說明"
+        | 欄位 | 型別 | 說明 |
+        |:---|:---|:---|
+        | `date` | str | 交易日 |
+        | `futures_id` | str | 期貨代號，如 TX、CDF |
+        | `contract_date` | str | 契約月份，如 202701、202701W1 |
+        | `underlying_id` | str | 標的代號，如 TAIEX、2330 |
+        | `underlying_price` | float64 | 標的收盤價（現貨當日收盤價） |
+        | `settlement_price` | float64 | 期貨結算價，到期日為最後結算價 |
+        | `basis` | float64 | 基差，標的收盤價 − 期貨結算價 |
+        | `basis_per` | float64 | 基差率（%），基差 ÷ 標的收盤價 × 100 |
 
 ----------------------------------
