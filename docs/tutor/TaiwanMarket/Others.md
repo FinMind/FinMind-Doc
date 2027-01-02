@@ -12,6 +12,17 @@
 (由於資料量過大，單次請求只提供一天資料)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_news(
+            stock_id='2330',
+            start_date='2026-04-01',
+        )
+        ```
     === "Python"
         ```python
         import requests
@@ -76,6 +87,17 @@
 - 資料維護紀錄：[查看 TaiwanBusinessIndicator 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanBusinessIndicator)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_business_indicator(
+            start_date='2024-04-01',
+            end_date='2025-01-01',
+        )
+        ```
     === "Python"
         ```python
         import requests

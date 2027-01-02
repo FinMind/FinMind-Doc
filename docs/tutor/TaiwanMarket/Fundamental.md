@@ -1651,6 +1651,14 @@
 - 資料維護紀錄：[查看 TaiwanStockSplitPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSplitPrice)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_split_price()
+        ```
     === "Python-request"
         ```python
         import requests

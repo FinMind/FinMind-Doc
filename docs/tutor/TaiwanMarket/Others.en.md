@@ -12,6 +12,17 @@ For other Taiwan data, we have 4 datasets, as listed below:
 (Because the data volume is large, only one day's worth of data is returned per request.)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_news(
+            stock_id='2330',
+            start_date='2026-04-01',
+        )
+        ```
     === "Python"
         ```python
         import requests
@@ -76,6 +87,17 @@ For other Taiwan data, we have 4 datasets, as listed below:
 - Data maintenance log: [View past TaiwanBusinessIndicator corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanBusinessIndicator)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_business_indicator(
+            start_date='2024-04-01',
+            end_date='2025-01-01',
+        )
+        ```
     === "Python"
         ```python
         import requests

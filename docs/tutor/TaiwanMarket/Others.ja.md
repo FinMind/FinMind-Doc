@@ -12,6 +12,17 @@
 （データ量が大きいため、1 回のリクエストで取得できるのは 1 日分のみです）
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_news(
+            stock_id='2330',
+            start_date='2026-04-01',
+        )
+        ```
     === "Python"
         ```python
         import requests
@@ -76,6 +87,17 @@
 - データメンテナンス記録：[TaiwanBusinessIndicator の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanBusinessIndicator)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_business_indicator(
+            start_date='2024-04-01',
+            end_date='2025-01-01',
+        )
+        ```
     === "Python"
         ```python
         import requests

@@ -278,6 +278,17 @@
     あるワラントコードが特定の日付にどの銘柄に対応するかを判断するときは、**「検索日がその行の `date` ～ `end_date` の範囲内にあること」**を基準にしてください。同じコードでも時期の異なるワラントは期間が重ならないため、自然に区別できます。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_stock_info_with_warrant_summary(
+            stock_id='2330', # 省略可
+            start_date='2020-04-06', # 省略可
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -354,6 +365,14 @@
 - データメンテナンス記録：[TaiwanStockTradingDate の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDate)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_trading_date()
+        ```
     === "Python-request"
         ```python
         import requests

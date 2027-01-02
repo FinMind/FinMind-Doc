@@ -278,6 +278,17 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
     To determine which underlying a warrant code maps to on a given day, match by **"the query date falls within that row's `date` ~ `end_date` interval"**; reused codes from different periods are naturally distinguished by their non-overlapping intervals.
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_stock_info_with_warrant_summary(
+            stock_id='2330', # optional
+            start_date='2020-04-06', # optional
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -354,6 +365,14 @@ In Taiwan stock technical data, we have 22 datasets, as follows:
 - Data maintenance log: [View past TaiwanStockTradingDate corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDate)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_trading_date()
+        ```
     === "Python-request"
         ```python
         import requests

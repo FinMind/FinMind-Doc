@@ -278,6 +278,17 @@
     判斷某個權證代號在特定日期對應哪一檔母股時，請以**「查詢日期落在該筆的 `date` ～ `end_date` 區間內」**為準；不同時期的同代號權證會因區間不重疊而自然區分。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_stock_info_with_warrant_summary(
+            stock_id='2330', # 可不帶參數
+            start_date='2020-04-06', # 可不帶參數
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -354,6 +365,14 @@
 - 資料維護紀錄：[查看 TaiwanStockTradingDate 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockTradingDate)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_trading_date()
+        ```
     === "Python-request"
         ```python
         import requests
