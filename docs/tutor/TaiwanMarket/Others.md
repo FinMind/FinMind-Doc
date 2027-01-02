@@ -1,10 +1,11 @@
 
-在台灣其他資料，我們擁有 4 種資料集，如下:
+在台灣其他資料，我們擁有 5 種資料集，如下:
 
 - [相關新聞表 TaiwanStockNews](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwanstocknews)
 - [台灣每月景氣對策信號表 TaiwanBusinessIndicator](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwanbusinessindicator-backersponsor)
 - [個體公司所屬產業鏈 TaiwanStockIndustryChain](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwanstockindustrychain-backersponsor)
 - [台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwangoldspotprice)
+- [台灣利率 TaiwanInterestRate](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwaninterestrate)
 
 
 #### 相關新聞表 TaiwanStockNews
@@ -395,3 +396,221 @@
             Trading_turnover: int64 # 成交筆數
         }
         ```
+
+----------------------------------
+#### 台灣利率 TaiwanInterestRate
+
+- 提供台灣的銀行定期存款利率與貨幣市場利率，共 9 種，單位為年利率（%）
+- `data_id` 為利率種類 `rate_type`（例：`TimeDeposit`、`InterbankCall`），可省略；省略時回傳日期區間內的全部利率種類
+- 資料區間：1987-05-31 ~ now（定期存款自 2001-01-31 起，各利率種類起始日見下方說明）
+- 資料更新時間 **每月（次月公布）**，實際更新時間以 API 資料為主
+- 資料來源：中央銀行，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)
+- 各國央行的政策利率請參考[利率資料表 InterestRate](https://finmind.github.io/tutor/InterestRate/#interestrate)
+
+??? note "利率種類、天期與起始日"
+    | `rate_type` | 利率種類 | 天期 `tenor` | 資料區間 |
+    |:---|:---|:---|:---|
+    | `TimeDeposit` | 定期存款 | `1M` `3M` `6M` `9M` `1Y` `2Y` `3Y` | 2001-01 ~ now |
+    | `InterbankCall` | 金融業拆款 | `ALL` | 1991-10 ~ now |
+    | `CommercialPaperPrimary` | 商業本票（初級市場） | `1-30D` `31-90D` `91-180D` | 1987-05 ~ now |
+    | `CommercialPaperSecondary` | 商業本票（次級市場） | `1-30D` `31-90D` `91-180D` | 1987-05 ~ now |
+    | `NegotiableCDSecondary` | 可轉讓定期存單（次級市場） | `1-90D` `91-180D` | 1987-05 ~ now |
+    | `BankersAcceptanceSecondary` | 銀行承兌匯票（次級市場） | `1-30D` `31-90D` `91-180D` | 1987-05 ~ 2020-05 |
+    | `TreasuryBillPrimary` | 國庫券（初級市場） | `1-91D` `92-182D` `183-364D` | 1987-09 ~ now |
+    | `TreasuryBillSecondary` | 國庫券（次級市場） | `1-30D` `31-91D` `92-182D` | 2003-01 ~ now |
+    | `BondRepoSecondary` | 公債附條件交易（次級市場） | `1-30D` `31-90D` `91-180D` | 1998-01 ~ now |
+
+    - 天期：`M` 為月、`Y` 為年、`D` 為天；拆款不分天期，為 `ALL`。
+    - 定期存款的 `institution` 為銀行名稱，`rate_method` 為固定利率 `fixed` 或機動利率 `floating`；其他利率的 `institution` 為 `市場`，`rate_method` 為空字串。
+
+??? note "使用前請注意：公布時間、利率口徑與缺值"
+    - **次月才公布**：`date` 是資料月份的最後一天，不是公布日。例如 2026-11-30 的資料在 2026-12 才公布。回測時請使用前一個月的值；若當時前一個月的值還沒公布，請再往前一個月，避免用到尚未公開的資料。
+    - **利率口徑**：定期存款是月底的牌告利率，拆款是當月平均，這兩項由數值比對得出。其他市場利率的口徑，來源沒有說明。
+    - **銀行名單**：定期存款為五大銀行。2008-11 名單更換，`彰化銀行`提供到 2008-11，`土地銀行`自 2008-11 起提供，這個月兩家都有資料；`臺灣銀行`、`合作金庫`、`第一銀行`、`華南銀行`全期都有。自行計算平均時，請留意名單變動。
+    - **沒有報價就沒有該列**：沒有報價的月份不會補 0。國庫券不是每個月都有資料，不適合當作連續序列。
+
+??? note "常見用途"
+    - 台股三因子模型：常用第一銀行一年期固定利率定期存款（`TimeDeposit`、`第一銀行`、`1Y`、`fixed`）。
+    - 選擇權評價：常用次級市場 30 天內的商業本票（`CommercialPaperSecondary`、`1-30D`）。
+    - 表中皆為年利率（%），用於月報酬或日報酬時請先換算。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_interest_rate(
+            rate_type='TimeDeposit',
+            start_date='2026-07-01',
+            end_date='2026-11-30',
+        )
+        # 第一銀行、一年期、固定利率
+        df = df[
+            (df["institution"] == "第一銀行")
+            & (df["tenor"] == "1Y")
+            & (df["rate_method"] == "fixed")
+        ].reset_index(drop=True)
+        print(df.head())
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanInterestRate",
+            "data_id": "TimeDeposit",
+            "start_date": "2026-07-01",
+            "end_date": "2026-11-30",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        df = pd.DataFrame(data["data"])
+        # 第一銀行、一年期、固定利率
+        df = df[
+            (df["institution"] == "第一銀行")
+            & (df["tenor"] == "1Y")
+            & (df["rate_method"] == "fixed")
+        ].reset_index(drop=True)
+        print(df.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # 參考登入，獲取金鑰
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanInterestRate",
+                data_id="TimeDeposit",
+                start_date="2026-07-01",
+                end_date="2026-11-30"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        # 第一銀行、一年期、固定利率
+        df = subset(df, institution == "第一銀行" & tenor == "1Y" & rate_method == "fixed")
+        head(df, 5)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | rate_type | institution | tenor | rate_method | annual_rate |
+        |---:|:---|:---|:---|:---|:---|---:|
+        |  0 | 2026-07-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  1 | 2026-08-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  2 | 2026-09-30 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  3 | 2026-10-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  4 | 2026-11-30 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期（資料月份最後一天）
+            rate_type: str, # 利率種類
+            institution: str, # 機構，銀行名稱；市場利率為「市場」
+            tenor: str, # 天期
+            rate_method: str, # 計息方式，定存為 fixed／floating；市場利率為空字串
+            annual_rate: float64 # 年利率（%）
+        }
+        ```
+    === "欄位說明"
+        | 欄位 | 型別 | 說明 |
+        |:---|:---|:---|
+        | `date` | str | 日期（資料月份最後一天） |
+        | `rate_type` | str | 利率種類 |
+        | `institution` | str | 機構，銀行名稱；市場利率為「市場」 |
+        | `tenor` | str | 天期 |
+        | `rate_method` | str | 計息方式，定存為 fixed／floating；市場利率為空字串 |
+        | `annual_rate` | float64 | 年利率（%） |
+
+#### 不帶 data_id，一次拿全部利率種類
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_interest_rate(
+            start_date='2026-11-01',
+            end_date='2026-11-30',
+        )
+        print(df.head())
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanInterestRate",
+            "start_date": "2026-11-01",
+            "end_date": "2026-11-30",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        df = pd.DataFrame(data["data"])
+        print(df.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # 參考登入，獲取金鑰
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanInterestRate",
+                start_date="2026-11-01",
+                end_date="2026-11-30"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df, 5)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | rate_type | institution | tenor | rate_method | annual_rate |
+        |---:|:---|:---|:---|:---|:---|---:|
+        |  0 | 2026-11-30 | BondRepoSecondary | 市場 | 1-30D |  | 1.379 |
+        |  1 | 2026-11-30 | BondRepoSecondary | 市場 | 31-90D |  | 1.41 |
+        |  2 | 2026-11-30 | BondRepoSecondary | 市場 | 91-180D |  | 1.491 |
+        |  3 | 2026-11-30 | CommercialPaperPrimary | 市場 | 1-30D |  | 1.91 |
+        |  4 | 2026-11-30 | CommercialPaperPrimary | 市場 | 31-90D |  | 1.98 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日期（資料月份最後一天）
+            rate_type: str, # 利率種類
+            institution: str, # 機構，銀行名稱；市場利率為「市場」
+            tenor: str, # 天期
+            rate_method: str, # 計息方式，定存為 fixed／floating；市場利率為空字串
+            annual_rate: float64 # 年利率（%）
+        }
+        ```
+    === "欄位說明"
+        | 欄位 | 型別 | 說明 |
+        |:---|:---|:---|
+        | `date` | str | 日期（資料月份最後一天） |
+        | `rate_type` | str | 利率種類 |
+        | `institution` | str | 機構，銀行名稱；市場利率為「市場」 |
+        | `tenor` | str | 天期 |
+        | `rate_method` | str | 計息方式，定存為 fixed／floating；市場利率為空字串 |
+        | `annual_rate` | float64 | 年利率（%） |

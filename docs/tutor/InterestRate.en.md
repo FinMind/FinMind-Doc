@@ -4,7 +4,7 @@ In the interest rate market, we offer datasets from 12 central banks, as follows
 
 | data_id 	| BOE        	| RBA          	| FED          	| PBOC         	| BOC      	| ECB          	| RBNZ           	| RBI          	| CBR            	| BCB              	| BOJ      	| SNB          	|
 |---------	|------------	|--------------	|--------------	|--------------	|----------	|--------------	|----------------	|--------------	|----------------	|------------------	|----------	|--------------	|
-| Country 	| Bank of England 	| Reserve Bank of Australia 	| Federal Reserve 	| People's Bank of China 	| Bank of China 	| European Central Bank 	| Reserve Bank of New Zealand 	| Reserve Bank of India 	| Central Bank of Russia 	| Central Bank of Brazil 	| Bank of Japan 	| Swiss National Bank 	|
+| Country 	| Bank of England 	| Reserve Bank of Australia 	| Federal Reserve 	| People's Bank of China 	| Bank of Canada 	| European Central Bank 	| Reserve Bank of New Zealand 	| Reserve Bank of India 	| Central Bank of Russia 	| Central Bank of Brazil 	| Bank of Japan 	| Swiss National Bank 	|
 
 #### Interest Rate Table InterestRate
 

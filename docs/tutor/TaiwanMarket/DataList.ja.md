@@ -1,4 +1,4 @@
-台湾の金融市場データとして、次の 103 種類のデータセットを提供しています。
+台湾の金融市場データとして、次の 104 種類のデータセットを提供しています。
 
 #### テクニカル Technical
 
@@ -126,5 +126,6 @@
 - [台湾の月次景気対策信号 TaiwanBusinessIndicator](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwanbusinessindicatorbackersponsor)
 - [個別企業の所属産業チェーン TaiwanStockIndustryChain](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwanstockindustrychainbackersponsor)
 - [台湾の金現物 日次取引情報 TaiwanGoldSpotPrice](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwangoldspotprice)
+- [台湾金利 TaiwanInterestRate](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwaninterestrate)
 
 schemas の詳細は [finmind](https://finmindtrade.com/analysis/#/data/document) をご覧ください

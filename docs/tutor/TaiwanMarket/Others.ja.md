@@ -1,10 +1,11 @@
 
-台湾のその他のデータとして、次の 4 種類のデータセットを提供しています。
+台湾のその他のデータとして、次の 5 種類のデータセットを提供しています。
 
 - [関連ニュース TaiwanStockNews](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwanstocknews)
 - [台湾の月次景気対策信号 TaiwanBusinessIndicator](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwanbusinessindicatorbackersponsor)
 - [個別企業の所属産業チェーン TaiwanStockIndustryChain](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwanstockindustrychainbackersponsor)
 - [台湾の金現物 日次取引情報 TaiwanGoldSpotPrice](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwangoldspotprice)
+- [台湾金利 TaiwanInterestRate](https://finmind.github.io/ja/tutor/TaiwanMarket/Others/#taiwaninterestrate)
 
 
 #### 関連ニュース TaiwanStockNews
@@ -395,3 +396,222 @@
             Trading_turnover: int64 # 約定件数
         }
         ```
+
+----------------------------------
+#### 台湾金利 TaiwanInterestRate
+
+- 台湾の銀行定期預金金利と短期金融市場金利を、合計 9 種類提供します。単位は年利率（%）です
+- `data_id` は金利種別 `rate_type`（例：`TimeDeposit`、`InterbankCall`）です。省略可能で、省略した場合は期間内のすべての金利種別を返します
+- データ期間：1987-05-31 ~ now（定期預金は 2001-01-31 から。金利種別ごとの開始日は下記を参照）
+- データ更新時刻 **毎月（翌月に公表）**。実際の更新時刻は API のデータに準じます
+- データソース：台湾の中央銀行（中華民国中央銀行）、[政府資料開放授權條款（政府オープンデータ利用許諾条項）第 1 版](https://data.gov.tw/license)に基づく
+- 各国中央銀行の政策金利は[政策金利 InterestRate](https://finmind.github.io/ja/tutor/InterestRate/#interestrate)をご覧ください
+
+??? note "金利種別・期間・開始日"
+    | `rate_type` | 金利種別 | 期間 `tenor` | データ期間 |
+    |:---|:---|:---|:---|
+    | `TimeDeposit` | 定期預金 | `1M` `3M` `6M` `9M` `1Y` `2Y` `3Y` | 2001-01 ~ now |
+    | `InterbankCall` | インターバンク・コール | `ALL` | 1991-10 ~ now |
+    | `CommercialPaperPrimary` | コマーシャルペーパー（発行市場） | `1-30D` `31-90D` `91-180D` | 1987-05 ~ now |
+    | `CommercialPaperSecondary` | コマーシャルペーパー（流通市場） | `1-30D` `31-90D` `91-180D` | 1987-05 ~ now |
+    | `NegotiableCDSecondary` | 譲渡性預金（流通市場） | `1-90D` `91-180D` | 1987-05 ~ now |
+    | `BankersAcceptanceSecondary` | 銀行引受手形（流通市場） | `1-30D` `31-90D` `91-180D` | 1987-05 ~ 2020-05 |
+    | `TreasuryBillPrimary` | 国庫短期証券（発行市場） | `1-91D` `92-182D` `183-364D` | 1987-09 ~ now |
+    | `TreasuryBillSecondary` | 国庫短期証券（流通市場） | `1-30D` `31-91D` `92-182D` | 2003-01 ~ now |
+    | `BondRepoSecondary` | 国債レポ取引（流通市場） | `1-30D` `31-90D` `91-180D` | 1998-01 ~ now |
+
+    - 期間：`M` は月、`Y` は年、`D` は日です。インターバンク・コールは期間の区分がなく、`ALL` です。
+    - 定期預金の `institution` は銀行名（中国語表記）、`rate_method` は固定金利 `fixed` または変動金利 `floating` です。その他の金利の `institution` は `市場`、`rate_method` は空文字列です。
+    - 銀行名：`臺灣銀行`（台湾銀行）、`合作金庫`（合作金庫銀行）、`第一銀行`（第一銀行）、`華南銀行`（華南銀行）、`土地銀行`（台湾土地銀行）、`彰化銀行`（彰化銀行）。
+
+??? note "ご利用前の注意：公表時期、金利の基準、欠損値"
+    - **翌月に公表**：`date` はデータ対象月の最終日で、公表日ではありません。例えば 2026-11-30 のデータは 2026-12 に公表されました。バックテストでは前月の値を使ってください。その時点で前月の値が未公表の場合は、さらに 1 か月前の値を使い、未公表のデータを使わないようにしてください。
+    - **金利の基準**：定期預金は月末の店頭表示金利、インターバンク・コールは月中平均です。この 2 つは数値の比較から確認したものです。その他の市場金利の基準は、データソースに説明がありません。
+    - **対象銀行**：定期預金は大手 5 行が対象です。2008-11 に対象銀行が入れ替わり、`彰化銀行`は 2008-11 まで、`土地銀行`は 2008-11 からの提供で、この月は両行のデータがあります。`臺灣銀行`、`合作金庫`、`第一銀行`、`華南銀行`は全期間のデータがあります。平均を計算する際は、対象銀行の変更にご注意ください。
+    - **気配がない月は行がありません**：気配がない月を 0 で補完することはありません。国庫短期証券は毎月データがあるわけではないため、連続した時系列としての利用には適しません。
+
+??? note "主な用途"
+    - 台湾株の 3 ファクターモデル：第一銀行の 1 年物固定金利定期預金がよく使われます（`TimeDeposit`、`第一銀行`、`1Y`、`fixed`）。
+    - オプションの価格評価：流通市場の 30 日以内のコマーシャルペーパーがよく使われます（`CommercialPaperSecondary`、`1-30D`）。
+    - 値はすべて年利率（%）です。月次リターンや日次リターンに使う場合は、先に換算してください。
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_interest_rate(
+            rate_type='TimeDeposit',
+            start_date='2026-07-01',
+            end_date='2026-11-30',
+        )
+        # 第一銀行、1 年物、固定金利
+        df = df[
+            (df["institution"] == "第一銀行")
+            & (df["tenor"] == "1Y")
+            & (df["rate_method"] == "fixed")
+        ].reset_index(drop=True)
+        print(df.head())
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # ログインのページを参照してキーを取得
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanInterestRate",
+            "data_id": "TimeDeposit",
+            "start_date": "2026-07-01",
+            "end_date": "2026-11-30",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        df = pd.DataFrame(data["data"])
+        # 第一銀行、1 年物、固定金利
+        df = df[
+            (df["institution"] == "第一銀行")
+            & (df["tenor"] == "1Y")
+            & (df["rate_method"] == "fixed")
+        ].reset_index(drop=True)
+        print(df.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # ログインのページを参照してキーを取得
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanInterestRate",
+                data_id="TimeDeposit",
+                start_date="2026-07-01",
+                end_date="2026-11-30"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        # 第一銀行、1 年物、固定金利
+        df = subset(df, institution == "第一銀行" & tenor == "1Y" & rate_method == "fixed")
+        head(df, 5)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | rate_type | institution | tenor | rate_method | annual_rate |
+        |---:|:---|:---|:---|:---|:---|---:|
+        |  0 | 2026-07-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  1 | 2026-08-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  2 | 2026-09-30 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  3 | 2026-10-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  4 | 2026-11-30 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日付（データ対象月の最終日）
+            rate_type: str, # 金利種別
+            institution: str, # 機関。銀行名、市場金利は「市場」
+            tenor: str, # 期間
+            rate_method: str, # 計算方式。定期預金は fixed／floating、市場金利は空文字列
+            annual_rate: float64 # 年利率（%）
+        }
+        ```
+    === "フィールド説明"
+        | フィールド | 型 | 説明 |
+        |:---|:---|:---|
+        | `date` | str | 日付（データ対象月の最終日） |
+        | `rate_type` | str | 金利種別 |
+        | `institution` | str | 機関。銀行名、市場金利は「市場」 |
+        | `tenor` | str | 期間 |
+        | `rate_method` | str | 計算方式。定期預金は fixed／floating、市場金利は空文字列 |
+        | `annual_rate` | float64 | 年利率（%） |
+
+#### data_id を指定せず、全金利種別を一括取得
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_interest_rate(
+            start_date='2026-11-01',
+            end_date='2026-11-30',
+        )
+        print(df.head())
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # ログインのページを参照してキーを取得
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanInterestRate",
+            "start_date": "2026-11-01",
+            "end_date": "2026-11-30",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        df = pd.DataFrame(data["data"])
+        print(df.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # ログインのページを参照してキーを取得
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanInterestRate",
+                start_date="2026-11-01",
+                end_date="2026-11-30"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df, 5)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | rate_type | institution | tenor | rate_method | annual_rate |
+        |---:|:---|:---|:---|:---|:---|---:|
+        |  0 | 2026-11-30 | BondRepoSecondary | 市場 | 1-30D |  | 1.379 |
+        |  1 | 2026-11-30 | BondRepoSecondary | 市場 | 31-90D |  | 1.41 |
+        |  2 | 2026-11-30 | BondRepoSecondary | 市場 | 91-180D |  | 1.491 |
+        |  3 | 2026-11-30 | CommercialPaperPrimary | 市場 | 1-30D |  | 1.91 |
+        |  4 | 2026-11-30 | CommercialPaperPrimary | 市場 | 31-90D |  | 1.98 |
+    === "Schema"
+        ```
+        {
+            date: str, # 日付（データ対象月の最終日）
+            rate_type: str, # 金利種別
+            institution: str, # 機関。銀行名、市場金利は「市場」
+            tenor: str, # 期間
+            rate_method: str, # 計算方式。定期預金は fixed／floating、市場金利は空文字列
+            annual_rate: float64 # 年利率（%）
+        }
+        ```
+    === "フィールド説明"
+        | フィールド | 型 | 説明 |
+        |:---|:---|:---|
+        | `date` | str | 日付（データ対象月の最終日） |
+        | `rate_type` | str | 金利種別 |
+        | `institution` | str | 機関。銀行名、市場金利は「市場」 |
+        | `tenor` | str | 期間 |
+        | `rate_method` | str | 計算方式。定期預金は fixed／floating、市場金利は空文字列 |
+        | `annual_rate` | float64 | 年利率（%） |

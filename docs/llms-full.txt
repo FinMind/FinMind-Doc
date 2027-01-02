@@ -960,7 +960,7 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ---
 
-## Taiwan Market - Others (4 datasets)
+## Taiwan Market - Others (5 datasets)
 
 ### TaiwanStockNews (相關新聞)
 - Tier: Free
@@ -990,6 +990,20 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 - Note: prices are in TWD per mace (台錢; 1 mace = 3.75 grams) and Trading_Volume is in mace. Volumes before 2025-10-01 (when the trading unit changed from tael 台兩 to mace) have been converted to mace. This differs from GoldPrice (international gold price).
 - Note: the source does not provide opening or closing prices; use max, min and average_price. On days without trades, prices and volume are 0. Trading value is not provided.
 - Source: Securities and Futures Bureau, Financial Supervisory Commission (Taipei Exchange) 金融監督管理委員會證券期貨局（櫃買中心）, under the Open Government Data License, version 1.0 (政府資料開放授權條款第 1 版)
+
+### TaiwanInterestRate (台灣利率)
+- Tier: Free
+- Data range: 1987-05-31 ~ now (TimeDeposit from 2001-01-31)
+- Update: monthly (published in the following month)
+- Params: dataset=TaiwanInterestRate, data_id=TimeDeposit, start_date=2026-07-01, end_date=2026-11-30
+- Params (all rate types): dataset=TaiwanInterestRate, start_date=2026-11-01, end_date=2026-11-30 (不帶 data_id，取得日期區間內全部利率種類)
+- data_id (rate_type): TimeDeposit (定期存款, Time deposit; tenor 1M/3M/6M/9M/1Y/2Y/3Y; 2001-01 ~ now); InterbankCall (金融業拆款, Interbank call loan; tenor ALL; 1991-10 ~ now); CommercialPaperPrimary (商業本票（初級市場）, Commercial paper, primary market; tenor 1-30D/31-90D/91-180D; 1987-05 ~ now); CommercialPaperSecondary (商業本票（次級市場）, Commercial paper, secondary market; tenor 1-30D/31-90D/91-180D; 1987-05 ~ now); NegotiableCDSecondary (可轉讓定期存單（次級市場）, Negotiable certificate of deposit, secondary market; tenor 1-90D/91-180D; 1987-05 ~ now); BankersAcceptanceSecondary (銀行承兌匯票（次級市場）, Banker's acceptance, secondary market; tenor 1-30D/31-90D/91-180D; 1987-05 ~ 2020-05); TreasuryBillPrimary (國庫券（初級市場）, Treasury bill, primary market; tenor 1-91D/92-182D/183-364D; 1987-09 ~ now); TreasuryBillSecondary (國庫券（次級市場）, Treasury bill, secondary market; tenor 1-30D/31-91D/92-182D; 2003-01 ~ now); BondRepoSecondary (公債附條件交易（次級市場）, Government bond repo, secondary market; tenor 1-30D/31-90D/91-180D; 1998-01 ~ now)
+- Columns: date (str, last day of the data month), rate_type (str), institution (str, bank name in Chinese, or 市場 for market rates), tenor (str), rate_method (str, fixed/floating for TimeDeposit, empty string for market rates), annual_rate (float64, annual rate in %)
+- institution (TimeDeposit): 臺灣銀行, 合作金庫, 第一銀行, 華南銀行, 土地銀行 (from 2008-11), 彰化銀行 (until 2008-11)
+- Note: date is not the publication date. Each month is published in the following month, so backtests should use the previous month's value, or one month earlier if it had not been published yet.
+- Note: TimeDeposit is the posted rate at month end and InterbankCall is the monthly average (both determined by comparing the numbers); the source does not state the basis of the other market rates. Months without a quote have no row (not filled with 0); treasury bills are not a continuous series.
+- Common uses: 第一銀行 1Y fixed TimeDeposit for three-factor models of Taiwan stocks; CommercialPaperSecondary 1-30D for option pricing. For central bank policy rates of other countries, use InterestRate.
+- Source: Central Bank of the Republic of China (Taiwan) 中央銀行, under the Open Government Data License, version 1.0 (政府資料開放授權條款第 1 版)
 
 ---
 
