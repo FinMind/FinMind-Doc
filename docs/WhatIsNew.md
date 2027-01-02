@@ -1,3 +1,6 @@
+#### 2027-01-03
+* 新增 [台灣利率 TaiwanInterestRate](https://finmind.github.io/tutor/TaiwanMarket/Others/#taiwaninterestrate)，資料區間 1987-05-31 ~ now（定期存款自 2001-01-31 起），提供銀行定期存款與貨幣市場共 9 種利率
+
 #### 2027-01-02
 * 新增 [期貨標的價與基差 TaiwanFuturesBasis](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesbasis-backersponsor)，資料區間 1999-01-05 ~ now
 

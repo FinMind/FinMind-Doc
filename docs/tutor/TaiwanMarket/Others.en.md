@@ -1,10 +1,11 @@
 
-For other Taiwan data, we have 4 datasets, as listed below:
+For other Taiwan data, we have 5 datasets, as listed below:
 
 - [Related News Table TaiwanStockNews](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#related-news-table-taiwanstocknews)
 - [Taiwan Monthly Business Indicator Table TaiwanBusinessIndicator](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-monthly-business-indicator-table-taiwanbusinessindicator-only-available-to-backersponsor-members)
 - [Per-Company Industry Chain TaiwanStockIndustryChain](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#per-company-industry-chain-taiwanstockindustrychain-only-available-to-backersponsor-members)
 - [Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-gold-spot-daily-price-taiwangoldspotprice)
+- [Taiwan Interest Rate TaiwanInterestRate](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-interest-rate-taiwaninterestrate)
 
 
 #### Related News Table TaiwanStockNews
@@ -395,3 +396,222 @@ For other Taiwan data, we have 4 datasets, as listed below:
             Trading_turnover: int64 # number of trades
         }
         ```
+
+----------------------------------
+#### Taiwan Interest Rate TaiwanInterestRate
+
+- Provides Taiwan bank time deposit rates and money market rates, 9 rate types in total, as annual rates in %
+- `data_id` is the rate type `rate_type` (e.g. `TimeDeposit`, `InterbankCall`) and is optional; without it, all rate types in the date range are returned
+- Data range: 1987-05-31 ~ now (time deposits from 2001-01-31; see below for the start of each rate type)
+- Data update time: **monthly (published in the following month)**. The actual update time is based on the API data.
+- Data source: Central Bank of the Republic of China (Taiwan), under the [Open Government Data License, version 1.0](https://data.gov.tw/en/license)
+- For central bank policy rates of other countries, see [Interest Rate Table InterestRate](https://finmind.github.io/en/tutor/InterestRate/#interest-rate-table-interestrate)
+
+??? note "Rate types, tenors and start dates"
+    | `rate_type` | Rate type | Tenor `tenor` | Data range |
+    |:---|:---|:---|:---|
+    | `TimeDeposit` | Time deposit | `1M` `3M` `6M` `9M` `1Y` `2Y` `3Y` | 2001-01 ~ now |
+    | `InterbankCall` | Interbank call loan | `ALL` | 1991-10 ~ now |
+    | `CommercialPaperPrimary` | Commercial paper, primary market | `1-30D` `31-90D` `91-180D` | 1987-05 ~ now |
+    | `CommercialPaperSecondary` | Commercial paper, secondary market | `1-30D` `31-90D` `91-180D` | 1987-05 ~ now |
+    | `NegotiableCDSecondary` | Negotiable certificate of deposit, secondary market | `1-90D` `91-180D` | 1987-05 ~ now |
+    | `BankersAcceptanceSecondary` | Banker's acceptance, secondary market | `1-30D` `31-90D` `91-180D` | 1987-05 ~ 2020-05 |
+    | `TreasuryBillPrimary` | Treasury bill, primary market | `1-91D` `92-182D` `183-364D` | 1987-09 ~ now |
+    | `TreasuryBillSecondary` | Treasury bill, secondary market | `1-30D` `31-91D` `92-182D` | 2003-01 ~ now |
+    | `BondRepoSecondary` | Government bond repo, secondary market | `1-30D` `31-90D` `91-180D` | 1998-01 ~ now |
+
+    - Tenor: `M` = months, `Y` = years, `D` = days. Interbank call loans are not split by tenor, so the value is `ALL`.
+    - For time deposits, `institution` is the bank name (in Chinese) and `rate_method` is `fixed` or `floating`. For all other rates, `institution` is `市場` (market) and `rate_method` is an empty string.
+    - Bank names: `臺灣銀行` (Bank of Taiwan), `合作金庫` (Taiwan Cooperative Bank), `第一銀行` (First Bank), `華南銀行` (Hua Nan Bank), `土地銀行` (Land Bank of Taiwan), `彰化銀行` (Chang Hwa Bank).
+
+??? note "Before you use it: publication time, rate basis and missing values"
+    - **Published in the following month**: `date` is the last day of the data month, not the publication date. For example, data for 2026-11-30 was published in 2026-12. In backtests, use the previous month's value; if it had not been published at that point, go back one more month to avoid using data that was not yet public.
+    - **Rate basis**: time deposits are the posted rates at month end, and interbank call loans are monthly averages. Both were determined by comparing the numbers. The source does not state the basis of the other market rates.
+    - **Bank list**: time deposits cover five major banks. The list changed in 2008-11: `彰化銀行` is provided up to 2008-11 and `土地銀行` from 2008-11, so both have data in that month. `臺灣銀行`, `合作金庫`, `第一銀行` and `華南銀行` cover the whole period. Keep this change in mind when you calculate averages.
+    - **No quote, no row**: months without a quote are not filled with 0. Treasury bills do not have data every month, so they are not suitable as a continuous series.
+
+??? note "Common uses"
+    - Three-factor model for Taiwan stocks: the First Bank 1-year fixed time deposit rate is commonly used (`TimeDeposit`, `第一銀行`, `1Y`, `fixed`).
+    - Option pricing: the secondary market commercial paper rate within 30 days is commonly used (`CommercialPaperSecondary`, `1-30D`).
+    - All values are annual rates in %. Convert them before using them with monthly or daily returns.
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_interest_rate(
+            rate_type='TimeDeposit',
+            start_date='2026-07-01',
+            end_date='2026-11-30',
+        )
+        # First Bank, 1 year, fixed rate
+        df = df[
+            (df["institution"] == "第一銀行")
+            & (df["tenor"] == "1Y")
+            & (df["rate_method"] == "fixed")
+        ].reset_index(drop=True)
+        print(df.head())
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanInterestRate",
+            "data_id": "TimeDeposit",
+            "start_date": "2026-07-01",
+            "end_date": "2026-11-30",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        df = pd.DataFrame(data["data"])
+        # First Bank, 1 year, fixed rate
+        df = df[
+            (df["institution"] == "第一銀行")
+            & (df["tenor"] == "1Y")
+            & (df["rate_method"] == "fixed")
+        ].reset_index(drop=True)
+        print(df.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # Refer to login to obtain the token
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanInterestRate",
+                data_id="TimeDeposit",
+                start_date="2026-07-01",
+                end_date="2026-11-30"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        # First Bank, 1 year, fixed rate
+        df = subset(df, institution == "第一銀行" & tenor == "1Y" & rate_method == "fixed")
+        head(df, 5)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | rate_type | institution | tenor | rate_method | annual_rate |
+        |---:|:---|:---|:---|:---|:---|---:|
+        |  0 | 2026-07-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  1 | 2026-08-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  2 | 2026-09-30 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  3 | 2026-10-31 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+        |  4 | 2026-11-30 | TimeDeposit | 第一銀行 | 1Y | fixed | 1.7 |
+    === "Schema"
+        ```
+        {
+            date: str, # last day of the data month
+            rate_type: str, # rate type
+            institution: str, # bank name, or 市場 (market) for market rates
+            tenor: str, # tenor
+            rate_method: str, # fixed / floating for time deposits, empty string for market rates
+            annual_rate: float64 # annual rate in %
+        }
+        ```
+    === "Column description"
+        | Column | Type | Description |
+        |:---|:---|:---|
+        | `date` | str | last day of the data month |
+        | `rate_type` | str | rate type |
+        | `institution` | str | bank name, or 市場 (market) for market rates |
+        | `tenor` | str | tenor |
+        | `rate_method` | str | fixed / floating for time deposits, empty string for market rates |
+        | `annual_rate` | float64 | annual rate in % |
+
+#### Fetch all rate types at once without data_id
+
+!!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_interest_rate(
+            start_date='2026-11-01',
+            end_date='2026-11-30',
+        )
+        print(df.head())
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+        url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # Refer to login to obtain the token
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "TaiwanInterestRate",
+            "start_date": "2026-11-01",
+            "end_date": "2026-11-30",
+        }
+        resp = requests.get(url, headers=headers, params=parameter)
+        data = resp.json()
+        df = pd.DataFrame(data["data"])
+        print(df.head())
+
+        ```
+    === "R"
+        ```R
+        library(httr)
+        token = "" # Refer to login to obtain the token
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        response = httr::GET(
+            url = url,
+            query = list(
+                dataset="TaiwanInterestRate",
+                start_date="2026-11-01",
+                end_date="2026-11-30"
+            ),
+            add_headers(Authorization = paste("Bearer", token))
+        )
+        data = content(response)
+        df = do.call('rbind', lapply(data$data, as.data.frame))
+        head(df, 5)
+
+        ```
+
+!!! output
+    === "DataFrame"
+        |    | date | rate_type | institution | tenor | rate_method | annual_rate |
+        |---:|:---|:---|:---|:---|:---|---:|
+        |  0 | 2026-11-30 | BondRepoSecondary | 市場 | 1-30D |  | 1.379 |
+        |  1 | 2026-11-30 | BondRepoSecondary | 市場 | 31-90D |  | 1.41 |
+        |  2 | 2026-11-30 | BondRepoSecondary | 市場 | 91-180D |  | 1.491 |
+        |  3 | 2026-11-30 | CommercialPaperPrimary | 市場 | 1-30D |  | 1.91 |
+        |  4 | 2026-11-30 | CommercialPaperPrimary | 市場 | 31-90D |  | 1.98 |
+    === "Schema"
+        ```
+        {
+            date: str, # last day of the data month
+            rate_type: str, # rate type
+            institution: str, # bank name, or 市場 (market) for market rates
+            tenor: str, # tenor
+            rate_method: str, # fixed / floating for time deposits, empty string for market rates
+            annual_rate: float64 # annual rate in %
+        }
+        ```
+    === "Column description"
+        | Column | Type | Description |
+        |:---|:---|:---|
+        | `date` | str | last day of the data month |
+        | `rate_type` | str | rate type |
+        | `institution` | str | bank name, or 市場 (market) for market rates |
+        | `tenor` | str | tenor |
+        | `rate_method` | str | fixed / floating for time deposits, empty string for market rates |
+        | `annual_rate` | float64 | annual rate in % |

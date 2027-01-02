@@ -1,4 +1,4 @@
-In the Taiwan financial market, we have 102 datasets, as listed below:
+In the Taiwan financial market, we have 103 datasets, as listed below:
 
 #### Technical
 
@@ -125,5 +125,6 @@ In the Taiwan financial market, we have 102 datasets, as listed below:
 - [Taiwan Monthly Business Indicator Table TaiwanBusinessIndicator](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-monthly-business-indicator-table-taiwanbusinessindicator-only-available-to-backersponsor-members)
 - [Per-Company Industry Chain TaiwanStockIndustryChain](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#per-company-industry-chain-taiwanstockindustrychain-only-available-to-backersponsor-members)
 - [Taiwan Gold Spot Daily Price TaiwanGoldSpotPrice](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-gold-spot-daily-price-taiwangoldspotprice)
+- [Taiwan Interest Rate TaiwanInterestRate](https://finmind.github.io/en/tutor/TaiwanMarket/Others/#taiwan-interest-rate-taiwaninterestrate)
 
 For detailed schemas, please refer to [finmind](https://finmindtrade.com/analysis/#/data/document)
