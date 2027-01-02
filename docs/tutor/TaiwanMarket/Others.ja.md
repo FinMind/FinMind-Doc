@@ -20,7 +20,7 @@
         # api.login_by_token(api_token='token')
         df = api.taiwan_stock_news(
             stock_id='2330',
-            start_date='2026-04-01',
+            start_date='2026-12-01',
         )
         ```
     === "Python"
@@ -33,7 +33,7 @@
         parameter = {
             "dataset": "TaiwanStockNews",
             "data_id":"2330",
-            "start_date": "2020-04-01",
+            "start_date": "2026-12-01",
         }
         data = requests.get(url, headers=headers, params=parameter)
         data = data.json()
@@ -52,7 +52,7 @@
             query = list(
                 dataset="TaiwanStockNews",
                 data_id="2330",
-                start_date= "2020-04-01"
+                start_date= "2026-12-01"
             ),
             add_headers(Authorization = paste("Bearer", token))
         )
@@ -62,19 +62,18 @@
         ```
 !!! output
     === "DataFrame"
-        | date | stock_id             | description     | link         | source                | title |
-        |-----:|:---------------------|----------------:|:-------------:|:--------------------:|:------|
-        | 0    | 2020-04-01 00:00:00  |   2330          | &lt;a href="https://tw.news.yahoo.com/%E9%9B%B...  | https://tw.news.yahoo.com/%E9%9B%BB%E5%AD%90%E...    | Yahoo奇摩新聞  | 電子時報：台積電3奈米照走，三星衝擊大，蘋果下修5奈米訂單，NVIDIA補位 - Yahoo...
-        | 1    | 2020-04-01 00:57:33  |   2330          | &lt;a href="https://udn.com/news/story/6850/44...  | https://udn.com/news/story/6850/4458587              | udn 聯合新聞網                             | 世芯中國伺服器需求增 - udn 聯合新聞網
-        | 2    | 2020-04-01 00:58:42  |   2330          | &lt;a href="https://finance.technews.tw/2020/0...  | https://finance.technews.tw/2020/04/01/tsmc-wa...    | 科技新報 TechNews             | 台積電發展工業廢水再生技術，南科工程明年啟動 - 科技新報 TechNews
-        | 3    | 2020-04-01 00:59:38  |   2330          | &lt;a href="https://tw.news.yahoo.com/%E5%8F%B...  | https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E...    | Yahoo奇摩股市     | 台積電ADR31日下跌0.03美元跌幅0.06%折台股289.17元 - Yahoo奇摩股市
-        | 4    | 2020-04-01 02:40:00  |   2330          | &lt;a href="https://fnc.ebc.net.tw/FncNews/Con...  | https://fnc.ebc.net.tw/FncNews/Content/117374        | 東森財經新聞        | 外資:半導體庫存面臨修正台積電營收成長、目標價遭雙降｜東森財經新聞 - 東森財經新聞
+        |    | date | stock_id | link | source | title |
+        |---:|:---|:---|:---|:---|:---|
+        |  0 | 2026-12-01 01:03:00 | 2330 | https://finance.ettoday.net/news/3281262 | ETtoday財經雲 | 台積電跌5元至2275　台股翻紅漲百點 - ETtoday財經雲 |
+        |  1 | 2026-12-01 01:09:56 | 2330 | https://news.pchome.com.tw/finance/nownews/20261201/index-79... | PChome Online 新聞 | 台股開盤下跌不到1點 台積電跌10元 - PChome Online 新聞 |
+        |  2 | 2026-12-01 01:18:45 | 2330 | https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%... | Yahoo新聞 | 台股開盤下跌不到1點 台積電跌10元 - Yahoo新聞 |
+        |  3 | 2026-12-01 01:28:35 | 2330 | https://tw.stock.yahoo.com/news/%E4%B8%8D%E6%80%95%E9%BB%83%... | Yahoo股市 | 不怕黃仁勳聽證會亂流？台積電力守平盤價2280元 分析師看好上攻2370元 - Yahoo股市 |
+        |  4 | 2026-12-01 01:54:16 | 2330 | https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E5%8F%B0%E8%82... | Yahoo新聞 | 快訊／台股翻紅上漲近300點 台積電小漲5元 - Yahoo新聞 |
     === "Schema"
         ```
         {
             date: str, # 日付
             stock_id: str, # 銘柄コード
-            description: str, # 概要
             link: str, # リンク
             source: str, # 出典
             title: str # タイトル

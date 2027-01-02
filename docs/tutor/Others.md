@@ -23,12 +23,14 @@
         import pandas as pd
 
         url = "https://api.finmindtrade.com/api/v4/data"
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
         form_data = {
             "dataset": "CnnFearGreedIndex",
             "start_date": "2021-01-01",
             "end_date": "2021-01-10",
         }
-        res = requests.get(url, params=form_data)
+        res = requests.get(url, headers=headers, params=form_data)
         temp = res.json()
         data = pd.DataFrame(temp["data"])
         print(data)
