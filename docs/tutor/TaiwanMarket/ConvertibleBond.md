@@ -619,6 +619,18 @@
 - 資料維護紀錄：[查看 TaiwanStockConvertibleBondMonthlyAnalysis 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockConvertibleBondMonthlyAnalysis)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_stock_convertible_bond_monthly_analysis(
+            cb_id='13166',
+            start_date='2026-05-01',
+            end_date='2026-06-01',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -777,6 +789,18 @@
 - 資料維護紀錄：[查看 TaiwanAssetSwapFixedIncomeDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanAssetSwapFixedIncomeDaily)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_asset_swap_fixed_income_daily(
+            stock_id='17172',
+            start_date='2026-06-15',
+            end_date='2026-06-30',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -913,6 +937,18 @@
 - 資料維護紀錄：[查看 TaiwanAssetSwapOptionDaily 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanAssetSwapOptionDaily)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_asset_swap_option_daily(
+            stock_id='17172',
+            start_date='2026-06-15',
+            end_date='2026-06-30',
+        )
+        ```
     === "Python-request"
         ```python
         import requests

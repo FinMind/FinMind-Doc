@@ -964,8 +964,8 @@ All prices in TWD (New Taiwan Dollars). One-time payment, no auto-renewal; the p
 
 ### TaiwanStockNews (相關新聞)
 - Tier: Free
-- Params: dataset=TaiwanStockNews, data_id=2330, start_date=2020-04-01
-- Columns: date, stock_id, description, link, source, title
+- Params: dataset=TaiwanStockNews, data_id=2330, start_date=2026-12-01
+- Columns: date, stock_id, link, source, title
 - Note: Single day per request.
 
 ### TaiwanBusinessIndicator (台灣每月景氣對策信號表)

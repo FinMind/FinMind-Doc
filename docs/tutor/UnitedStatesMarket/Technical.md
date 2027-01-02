@@ -15,21 +15,30 @@
 - 資料維護紀錄：[查看 USStockInfo 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockInfo)
 
 !!! example
-    ```python
-    import requests
-    import pandas as pd
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
 
-    url = 'https://api.finmindtrade.com/api/v4/data'
-    token = "" # 參考登入，獲取金鑰
-    headers = {"Authorization": f"Bearer {token}"}
-    parameter = {
-        "dataset": "USStockInfo"
-    }
-    data = requests.get(url, headers=headers, params=parameter)
-    data = data.json()
-    data = pd.DataFrame(data['data'])
-    print(data.head())
-    ```
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.us_stock_info()
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "USStockInfo"
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+        ```
 
 !!! output
     === "DataFrame"
@@ -104,24 +113,37 @@
 - 資料維護紀錄：[查看 USStockPrice 歷次資料校正與補上](https://finmindtrade.com/analysis/#/data/data_quality/corrections/USStockPrice)
 
 !!! example
-    ```python
-    import requests
-    import pandas as pd
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
 
-    url = 'https://api.finmindtrade.com/api/v4/data'
-    token = "" # 參考登入，獲取金鑰
-    headers = {"Authorization": f"Bearer {token}"}
-    parameter = {
-        "dataset": "USStockPrice",
-        "data_id": "^DJI",
-        "start_date": "2020-06-16",
-        "end_date": "2021-06-16",
-    }
-    data = requests.get(url, headers=headers, params=parameter)
-    data = data.json()
-    data = pd.DataFrame(data['data'])
-    print(data.head())
-    ```
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.us_stock_price(
+            stock_id='^DJI',
+            start_date='2020-06-16',
+            end_date='2021-06-16',
+        )
+        ```
+    === "Python-request"
+        ```python
+        import requests
+        import pandas as pd
+
+        url = 'https://api.finmindtrade.com/api/v4/data'
+        token = "" # 參考登入，獲取金鑰
+        headers = {"Authorization": f"Bearer {token}"}
+        parameter = {
+            "dataset": "USStockPrice",
+            "data_id": "^DJI",
+            "start_date": "2020-06-16",
+            "end_date": "2021-06-16",
+        }
+        data = requests.get(url, headers=headers, params=parameter)
+        data = data.json()
+        data = pd.DataFrame(data['data'])
+        print(data.head())
+        ```
 !!! output
     === "DataFrame"
         |    | date       | stock_id   |   Adj_Close |   Close |    High |     Low |    Open |    Volume |

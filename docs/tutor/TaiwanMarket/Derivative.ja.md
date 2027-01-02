@@ -497,6 +497,17 @@
 - signed URL で 1 日分の parquet をダウンロードするため、銘柄ごとの検索は不要です。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_kbar(
+            date='2024-01-02',
+            use_object=True,
+        )
+        ```
     === "Python-request"
         ```python
         import io
@@ -2960,6 +2971,17 @@
 - データメンテナンス記録：[TaiwanOptionVix の校正・補完履歴を見る](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionVix)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_option_vix(
+            start_date='2026-06-01',
+            end_date='2026-06-02',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -3030,6 +3052,17 @@
     - 大口取引がなかった日にはデータがありません。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_block_trading_daily_report(
+            futures_id='TX', # 省略可。省略すると当日の全商品を返します
+            date='2026-12-24',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -3115,6 +3148,17 @@
     - 大口取引がなかった日にはデータがありません。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_option_block_trading_daily_report(
+            option_id='TXO', # 省略可。省略すると当日の全商品を返します
+            date='2026-12-24',
+        )
+        ```
     === "Python-request"
         ```python
         import requests

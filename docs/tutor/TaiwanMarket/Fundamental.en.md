@@ -1651,6 +1651,14 @@ In Taiwan stock fundamental data, we have 13 datasets, as follows:
 - Data maintenance log: [View past TaiwanStockSplitPrice corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanStockSplitPrice)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        # api.login_by_token(api_token='token')
+        df = api.taiwan_stock_split_price()
+        ```
     === "Python-request"
         ```python
         import requests
