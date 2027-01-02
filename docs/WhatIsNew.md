@@ -1,4 +1,4 @@
-#### 2027-01-09
+#### 2027-01-02
 * 新增 [期貨標的價與基差 TaiwanFuturesBasis](https://finmind.github.io/tutor/TaiwanMarket/Derivative/#taiwanfuturesbasis-backersponsor)，資料區間 1999-01-05 ~ now
 
 #### 2027-01-01

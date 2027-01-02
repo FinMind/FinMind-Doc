@@ -1,4 +1,4 @@
-#### 2027-01-09
+#### 2027-01-02
 * Added [Futures Underlying Price and Basis TaiwanFuturesBasis](https://finmind.github.io/en/tutor/TaiwanMarket/Derivative/#futures-underlying-price-and-basis-taiwanfuturesbasis-available-only-to-backer-sponsor-members), data range 1999-01-05 ~ now
 
 #### 2027-01-01
