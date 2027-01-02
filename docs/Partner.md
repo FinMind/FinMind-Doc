@@ -64,7 +64,7 @@ Sponsor Pro 的使用範圍見[商業使用 Q&A](CommercialUse.md)。
 ## 經銷商須遵守
 
 - 須有自己的網站、App、軟體產品或課程並提供加值服務，不能單純轉售 FinMind 帳號或方案。
-- 你的用戶須同意 FinMind [服務條款](PrivacyPolicy.md)。
+- 你的用戶須同意 FinMind [使用條款](PrivacyPolicy.md)。
 - 一位用戶一個帳號，不能多人共用帳號或 token。
 - 資料只提供給該用戶本人，不公開呈現、不轉散布。
 - 即時資料在用戶操作時查詢，不用推播主動推送。

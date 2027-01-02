@@ -1,6 +1,6 @@
 # Disclaimer & Data Licensing
 
-**Version date**: 2026-12-31
+**Version date**: 2027-01-02
 
 ---
 
@@ -44,7 +44,7 @@ If you use data obtained through this service for external-facing purposes, you 
 ## 4. Disclaimer
 
 1. All data provided by this service is **for reference only** and does not constitute investment advice, an offer, or a recommendation of any financial product. You bear all risks and consequences of any decision made based on data from this service.
-2. FinMind makes no warranty as to the accuracy, completeness, or timeliness of the data beyond the form in which it was originally disclosed. Data may change due to corrections, supplementary filings, or format adjustments by the original providers; for critical use cases, we recommend reconciling against the original sources.
+2. FinMind does not warrant the accuracy, completeness, or timeliness of the data. Data may change due to corrections, supplementary filings, or format adjustments by the original providers; for critical use cases, we recommend reconciling against the original sources.
 3. This service may be suspended, interrupted, or adjusted due to system maintenance, changes at data sources, or force majeure. FinMind assumes no liability for damages arising therefrom.
 4. This document does not constitute legal advice. You should assess the suitability and legality of your own use case.
 
