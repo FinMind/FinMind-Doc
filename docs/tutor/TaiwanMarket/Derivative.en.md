@@ -496,6 +496,17 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Downloads the whole-day parquet via a signed URL — no need to query contract by contract.
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_kbar(
+            date='2024-01-02',
+            use_object=True,
+        )
+        ```
     === "Python-request"
         ```python
         import io
@@ -2957,6 +2968,17 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
 - Data maintenance log: [View past TaiwanOptionVix corrections and backfills](https://finmindtrade.com/analysis/#/data/data_quality/corrections/TaiwanOptionVix)
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_option_vix(
+            start_date='2026-06-01',
+            end_date='2026-06-02',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -3027,6 +3049,17 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
     - Days without block trades have no data.
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_block_trading_daily_report(
+            futures_id='TX', # optional; omit it to get all products for that day
+            date='2026-12-24',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
@@ -3112,6 +3145,17 @@ In Taiwan stock derivatives data, we have 21 datasets, as follows:
     - Days without block trades have no data.
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_option_block_trading_daily_report(
+            option_id='TXO', # optional; omit it to get all products for that day
+            date='2026-12-24',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
