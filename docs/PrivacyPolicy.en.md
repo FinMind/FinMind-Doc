@@ -1,6 +1,6 @@
 # Terms of Use & Privacy Policy
 
-This document governs your use of the FinMind service and consists of two parts: the Terms of Use and the Privacy Policy. By using the service, you are deemed to have read, understood, and agreed to the entire contents of this document.
+This document governs your use of the FinMind service provided by FinMind Data Co., Ltd. (芬麥數據股份有限公司, "we" or "us") and consists of two parts: the Terms of Use and the Privacy Policy. By using the service, you are deemed to have read, understood, and agreed to the entire contents of this document.
 
 ## Part I — Terms of Use {#terms}
 
@@ -46,7 +46,7 @@ The above data is used only for the following purposes:
 
 ### 8. What We Do Not Do
 
-- We do not provide your personal data to third parties for commercial purposes
+- We do not provide your personal data to third parties, except as required by laws and regulations, or as necessary to provide and operate the service (for example, processing by payment, email delivery, or website analytics providers). [Taiwan stock real-time data user information](#realtime-profile) is governed by its own article
 - We do not use the data for purposes unrelated to the service
 
 ### 9. Third-Party Platforms
