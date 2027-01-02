@@ -3221,6 +3221,18 @@ In Taiwan stock derivatives data, we have 22 datasets, as follows:
     - Not included: adjusted contracts (e.g. `CD1`), spread combinations, the after-hours session, and futures on foreign indices, currencies and commodities.
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_basis(
+            futures_id='TX',
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+        )
+        ```
     === "Python-request"
         ```python
         import requests

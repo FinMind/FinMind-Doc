@@ -3223,6 +3223,18 @@
     - 対象外：調整後の契約（例：`CD1`）、スプレッドの組み合わせ、夜間取引、海外指数・為替・商品の先物。
 
 !!! example
+    === "Package"
+        ```python
+        from FinMind.data import DataLoader
+
+        api = DataLoader()
+        api.login_by_token(api_token='token')
+        df = api.taiwan_futures_basis(
+            futures_id='TX',
+            start_date='2026-12-01',
+            end_date='2026-12-31',
+        )
+        ```
     === "Python-request"
         ```python
         import requests
